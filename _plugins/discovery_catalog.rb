@@ -10,6 +10,7 @@ module ScienceOfGifts
     priority :low
 
     AMAZON_TAG = 'scienceofgift-20'
+    PHOTO_PLACEHOLDER = '/assets/unified/product-photo-placeholder.svg'
 
     def generate(site)
       source_dir = site.source
@@ -22,6 +23,7 @@ module ScienceOfGifts
       all_asins = Set.new
 
       raw_items = []
+      placeholder_items = []
       site.posts.docs.each do |doc|
         fm = doc.data
         next unless fm['layout'] == 'approved-gift-guide'
@@ -31,14 +33,12 @@ module ScienceOfGifts
         recs.each do |r|
           collect_asins(r, all_asins)
           id = r['id'].to_s
-          next if unresolved_keys.include?("#{guide_file}::#{id}")
-
           img_url = r.dig('image', 'url').to_s
-          next if img_url.empty?
-
-          next unless catalog_image?(source_dir, img_url)
-
-          raw_items << normalize_raw_item(r, fm, img_url)
+          if img_url.empty? || unresolved_keys.include?("#{guide_file}::#{id}")
+            placeholder_items << normalize_raw_item(r, fm, PHOTO_PLACEHOLDER)
+          elsif catalog_image?(source_dir, img_url)
+            raw_items << normalize_raw_item(r, fm, img_url)
+          end
         end
       end
 
@@ -55,16 +55,18 @@ module ScienceOfGifts
         end
       end
 
-      catalog = dedup.values
-      men_catalog = catalog.select { |i| %w[men both].include?(i['audience']) }
-      women_catalog = catalog.select { |i| %w[women both].include?(i['audience']) }
-
       by_lookup = {}
-      catalog.each do |item|
+      dedup.each_value do |item|
         by_lookup[item['title'].downcase] = item
         by_lookup[item['id'].downcase] = item
         item['aliases'].each { |a| by_lookup[a.downcase] = item }
       end
+
+      # Keep existing curated selections and real photographs on duplicate products.
+      placeholder_items.each { |item| dedup[item['canonicalKey']] ||= item }
+      catalog = dedup.values
+      men_catalog = catalog.select { |i| %w[men both].include?(i['audience']) }
+      women_catalog = catalog.select { |i| %w[women both].include?(i['audience']) }
 
       site.data['discovery_catalog'] = {
         'all' => catalog,
@@ -259,7 +261,7 @@ module ScienceOfGifts
         'reviewHref' => "#{guide_url}##{id}",
         'reviewIsExternal' => false,
         'imageSrc' => img_url,
-        'imageAlt' => r.dig('image', 'alt').to_s.strip.empty? ? title : r.dig('image', 'alt').to_s.strip,
+        'imageAlt' => img_url == PHOTO_PLACEHOLDER ? '' : (r.dig('image', 'alt').to_s.strip.empty? ? title : r.dig('image', 'alt').to_s.strip),
         'editorialNote' => editorial_note,
         'description' => r['description'].to_s.strip,
         'bestFor' => r['bestFor'].to_s.strip,

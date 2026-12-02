@@ -13,7 +13,7 @@
     </header>
     <div class="quickview-body">
       <div class="quickview-layout">
-        {% if has_resolved_photo %}<div class="quickview-photo">{% include guide/photo.html pick=preview %}</div>{% endif %}
+        <div class="quickview-photo">{% include guide/photo.html pick=preview %}</div>
         <div class="quickview-content">
           {% if preview.description %}<div class="quickview-listing">{{ preview.description | escape }}</div>{% endif %}
           {% assign first_paragraph = include.prose | split: '<p>' %}

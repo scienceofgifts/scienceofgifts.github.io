@@ -8,7 +8,7 @@
   <li class="alt-product-card">
     <a class="alt-product-link" href="#{{ match.id | escape }}">
       {% include guide/resolve-photo.html pick=match %}
-      {% if has_resolved_photo %}<span class="alt-product-thumb">{% include guide/photo.html pick=match %}</span>{% endif %}
+      <span class="alt-product-thumb">{% include guide/photo.html pick=match %}</span>
       <span class="alt-product-copy">
         <strong>{{ match.headline | escape }}</strong>
         {% if alternative.note %}<span class="alt-product-note">{{ alternative.note | escape }}</span>{% endif %}

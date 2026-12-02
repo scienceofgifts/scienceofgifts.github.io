@@ -2,9 +2,9 @@
 {% if lead %}
 <section class="editors-pick" id="editors-pick" aria-labelledby="editors-pick-heading">
   <div class="editors-pick-head"><span class="kicker">Editor's Pick</span>{% if editorial.editorsPick.editionLabel %}<span class="editors-pick-edition">{{ editorial.editorsPick.editionLabel | escape }}</span>{% endif %}</div>
-  <div class="editors-pick-grid"{% if lead.orientation %} data-media-orientation="{{ lead.orientation | escape }}"{% endif %}>
-    {% include guide/resolve-photo.html pick=lead %}
-    {% if has_resolved_photo %}<a class="editors-pick-media" href="{% if lead.link %}{{ lead.link | relative_url | escape }}{% else %}#{{ lead.id | escape }}{% endif %}">{% include guide/photo.html pick=lead loading='eager' %}</a>{% endif %}
+  {% include guide/resolve-photo.html pick=lead %}
+  <div class="editors-pick-grid"{% if lead.orientation and has_resolved_photo %} data-media-orientation="{{ lead.orientation | escape }}"{% endif %}>
+    {% if has_resolved_photo %}<a class="editors-pick-media" href="{% if lead.link %}{{ lead.link | relative_url | escape }}{% else %}#{{ lead.id | escape }}{% endif %}">{% include guide/photo.html pick=lead loading='eager' %}</a>{% else %}<div class="editors-pick-media">{% include guide/photo.html pick=lead loading='eager' %}</div>{% endif %}
     <div class="editors-pick-body">
       <h2 id="editors-pick-heading"><a href="#{{ lead.id | escape }}">{{ lead.headline | escape }}</a></h2>
       {% if editorial.editorsPick.rationale %}<div class="editors-pick-rationale prose">{{ editorial.editorsPick.rationale | markdownify }}</div>{% endif %}
@@ -20,7 +20,7 @@
   {% if candidate %}
   <li class="quick-pick-card">
     {% include guide/resolve-photo.html pick=candidate %}
-    {% if has_resolved_photo %}<a class="quick-pick-media" href="#{{ candidate.id | escape }}">{% include guide/photo.html pick=candidate %}</a>{% endif %}
+    {% if has_resolved_photo %}<a class="quick-pick-media" href="#{{ candidate.id | escape }}">{% include guide/photo.html pick=candidate %}</a>{% else %}<div class="quick-pick-media">{% include guide/photo.html pick=candidate %}</div>{% endif %}
     <div class="quick-pick-copy">
       {% if quick.label %}<span class="quick-pick-label">{{ quick.label | escape }}</span>{% endif %}
       <h3><a href="#{{ candidate.id | escape }}">{{ candidate.headline | escape }}</a></h3>

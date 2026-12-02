@@ -98,7 +98,7 @@ function renderExplorerCard(item, pageSlug) {
   const media = el('div', '', 'disc-media disc-media--square');
   const img = document.createElement('img');
   img.src = item.imageSrc;
-  img.alt = item.imageAlt || item.title;
+  img.alt = item.imageAlt ?? item.title;
   img.loading = 'lazy';
   img.decoding = 'async';
   media.append(img);
