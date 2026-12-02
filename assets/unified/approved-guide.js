@@ -36,6 +36,11 @@ if (guide) {
       const dialog = document.getElementById('quickview-' + trigger.dataset.approvedQuickview);
       if (dialog && !dialog.open) {
         if (dialog.closest('.gift-entry').hidden) guide.querySelector('[data-recipient-filter="all"]')?.click();
+        for (const img of dialog.querySelectorAll('img[data-qv-src]')) {
+          if (img.dataset.qvSrcset) { img.srcset = img.dataset.qvSrcset; img.removeAttribute('data-qv-srcset'); }
+          img.src = img.dataset.qvSrc;
+          img.removeAttribute('data-qv-src');
+        }
         dialog.showModal();
         window.sogDialog?.lockBodyScroll();
       }

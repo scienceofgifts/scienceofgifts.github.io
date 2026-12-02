@@ -95,6 +95,81 @@ module ApprovedGuide
     )
   end
 
+  IMAGE_META_CACHE = {}
+
+  def self.read_image_dimensions(path)
+    return nil unless File.file?(path)
+    ext = File.extname(path).downcase
+    File.open(path, "rb") do |f|
+      case ext
+      when ".png"
+        head = f.read(24)
+        return nil unless head && head.bytesize >= 24 && head[0, 8].b == "\x89PNG\r\n\x1a\n".b
+        head[16, 8].unpack("NN")
+      when ".webp"
+        head = f.read(30)
+        return nil unless head && head.bytesize >= 30 && head[0, 4] == "RIFF" && head[8, 4] == "WEBP"
+        chunk = head[12, 4]
+        if chunk == "VP8 "
+          w, h = head[26, 4].unpack("vv")
+          [w & 0x3fff, h & 0x3fff]
+        elsif chunk == "VP8L"
+          bits = head[21, 4].unpack1("V")
+          [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1]
+        elsif chunk == "VP8X"
+          b = head[24, 6].unpack("C6")
+          [1 + b[0] + (b[1] << 8) + (b[2] << 16), 1 + b[3] + (b[4] << 8) + (b[5] << 16)]
+        end
+      when ".jpg", ".jpeg"
+        return nil unless f.read(2)&.b == "\xff\xd8".b
+        while (marker = f.read(2))
+          break unless marker.bytesize == 2 && marker.getbyte(0) == 0xff
+          code = marker.getbyte(1)
+          code = f.read(1)&.getbyte(0) while code == 0xff
+          break if code.nil? || code == 0xd9 || code == 0xda
+          next if (0xd0..0xd8).include?(code) || code == 0x01
+          len_bytes = f.read(2)
+          break unless len_bytes && len_bytes.bytesize == 2
+          len = len_bytes.unpack1("n")
+          break if len < 2
+          if [0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf].include?(code)
+            sof = f.read(5)
+            break unless sof && sof.bytesize == 5
+            h, w = sof[1, 4].unpack("nn")
+            return [w, h]
+          end
+          f.seek(len - 2, IO::SEEK_CUR)
+        end
+        nil
+      end
+    end
+  rescue StandardError
+    nil
+  end
+
+  def self.image_meta(site_source, url)
+    return {} unless url.is_a?(String) && url.start_with?("/")
+    key = "#{site_source}|#{url}"
+    return IMAGE_META_CACHE[key] if IMAGE_META_CACHE.key?(key)
+
+    rel = url.sub(%r{\A/+}, "")
+    full = File.join(site_source, rel)
+    dims = read_image_dimensions(full)
+    ext = File.extname(rel)
+    base = rel.sub(/#{Regexp.escape(ext)}\z/, "")
+    w320 = "/#{base}-320w.webp"
+    w480 = "/#{base}-480w.webp"
+    webp = "/#{base}.webp"
+    meta = {
+      "width" => dims&.at(0),
+      "height" => dims&.at(1),
+      "photo_320w" => File.file?(File.join(site_source, "#{base}-320w.webp")) ? w320 : nil,
+      "photo_480w" => File.file?(File.join(site_source, "#{base}-480w.webp")) ? w480 : nil,
+      "photo_webp" => ext.downcase != ".webp" && File.file?(File.join(site_source, "#{base}.webp")) ? webp : nil
+    }
+    IMAGE_META_CACHE[key] = meta
+  end
+
   def self.adapt(document)
     return unless document.data["layout"] == "approved-gift-guide"
 
@@ -258,6 +333,8 @@ module ApprovedGuide
     end
     data["approved_picks"] = entries.each_with_index.map do |item, index|
       image = item["image"] || {}
+      photo_url = image["url"] || (item["img"] ? "/assets/#{item['img']}.jpg" : nil)
+      meta = image_meta(document.site.source, photo_url)
       body = render_curator_tips(item["description"], document.site)
       commerce({
         "id" => item.fetch("id"), "rank" => index + 1,
@@ -265,13 +342,27 @@ module ApprovedGuide
         "source" => item["retailer"] || (item["affiliate"] ? nil : "scienceofgifts"),
         "description" => item["subtitle"], "body" => body, "sectionLead" => item["sectionLead"],
         "gg" => item["consideration"], "ideal" => item["bestFor"],
-        "photo" => image["url"], "img-alt" => image["alt"], "width" => image["width"], "height" => image["height"],
+        "photo" => image["url"], "img-alt" => image["alt"],
+        "width" => image["width"] || meta["width"], "height" => image["height"] || meta["height"],
+        "photo_320w" => meta["photo_320w"],
         "imageFromProduct" => item["imageFromProduct"], "priceLabel" => item["priceLabel"], "price" => item["price"],
         "button" => item["button"], "asin" => item["asin"], "retailers" => item["retailers"],
         "curatorTip" => item["curatorTip"] || item["tip"],
         "orientation" => image["orientation"], "similarPicks" => item["similarPicks"],
         "recipients" => item["recipients"], "quickView" => item["quickView"], "specifications" => item["specifications"], "buyingConsiderations" => item["buyingConsiderations"]
       })
+    end
+    hero_url = data.dig("heroImage", "url")
+    if hero_url.nil? && data["alt-text"] && data["permalink"]
+      slug = data["permalink"].to_s.gsub("/", "")
+      hero_url = "/assets/#{slug}.jpg" unless slug.empty?
+    end
+    if hero_url
+      hero_meta = image_meta(document.site.source, hero_url)
+      data["heroImageWidth"] = data.dig("heroImage", "width") || hero_meta["width"]
+      data["heroImageHeight"] = data.dig("heroImage", "height") || hero_meta["height"]
+      data["heroImageWebp"] = hero_meta["photo_webp"]
+      data["heroImage480w"] = hero_meta["photo_480w"]
     end
     highlights = Array(data["quickPicks"]).map do |pick|
       target = pick["target"]

@@ -68,9 +68,9 @@
   {% endif %}
   <script type="module" src="{{ '/assets/unified/site.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/unified/amazon-offers.js' | relative_url }}"></script>
-  {% if site.data.website.features.cart %}<script type="module" src="{{ '/assets/pilot/pilot.js' | relative_url }}"></script>{% endif %}
+  {% if site.data.website.features.cart and page.layout == 'merchandise-product' %}<script type="module" src="{{ '/assets/pilot/pilot.js' | relative_url }}"></script>{% endif %}
 </head>
-<body class="sog-pilot{% if page.layout == 'approved-gift-guide' or page.layout == 'discovery-collection' %} approved-guide-page{% endif %}" data-page-slug="{{ page.page_slug | default: '' }}" data-search-index="{{ '/content-search.json' | relative_url }}"{% unless site.data.website.features.search %} data-search-disabled{% endunless %}{% unless site.data.website.features.saved %} data-saved-disabled{% endunless %}>
+<body class="sog-pilot{% if page.layout == 'approved-gift-guide' or page.layout == 'discovery-collection' %} approved-guide-page{% endif %}" data-page-slug="{{ page.page_slug | default: '' }}" data-search-index="{{ '/content-search.json' | relative_url }}"{% if site.data.website.features.cart %} data-pilot-script="{{ '/assets/pilot/pilot.js' | relative_url }}"{% endif %}{% unless site.data.website.features.search %} data-search-disabled{% endunless %}{% unless site.data.website.features.saved %} data-saved-disabled{% endunless %}>
   <a class="pilot-skip" href="#main-content">Skip to content</a>
   {% include unified/header.html %}
   {{ content }}

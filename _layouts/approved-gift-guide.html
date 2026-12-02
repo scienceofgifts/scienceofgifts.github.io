@@ -31,7 +31,16 @@ layout: unified-base
       {% if hero %}
       {% assign hero_alt = page.heroImage.alt | default: page.alt-text %}
       <figure class="editorial-hero">
-        <div class="editorial-hero-frame"><img src="{{ hero | relative_url | escape }}" alt="{{ hero_alt | escape }}" fetchpriority="high" loading="eager"></div>
+        <div class="editorial-hero-frame">
+          {% if page.heroImageWebp %}
+          <picture>
+            <source type="image/webp" srcset="{% if page.heroImage480w %}{{ page.heroImage480w | relative_url | escape }} 480w, {% endif %}{{ page.heroImageWebp | relative_url | escape }} {{ page.heroImageWidth | default: 800 }}w" sizes="(max-width: 760px) calc(100vw - 32px), 760px">
+            <img src="{{ hero | relative_url | escape }}" alt="{{ hero_alt | escape }}"{% if page.heroImageWidth and page.heroImageHeight %} width="{{ page.heroImageWidth }}" height="{{ page.heroImageHeight }}"{% endif %} fetchpriority="high" loading="eager" decoding="async">
+          </picture>
+          {% else %}
+          <img src="{{ hero | relative_url | escape }}" alt="{{ hero_alt | escape }}"{% if page.heroImageWidth and page.heroImageHeight %} width="{{ page.heroImageWidth }}" height="{{ page.heroImageHeight }}"{% endif %} fetchpriority="high" loading="eager" decoding="async">
+          {% endif %}
+        </div>
         {% assign caption = page.heroImage.caption | default: hero_alt %}{% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
       </figure>
       {% endif %}

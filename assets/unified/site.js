@@ -651,3 +651,26 @@ document.addEventListener('click', event => {
     pick.hidden = recipient !== 'all' && !pick.dataset.guideRecipientPick.split(',').includes(recipient);
   }
 });
+
+const pilotSrc = document.body?.dataset.pilotScript;
+if (pilotSrc) {
+  let pilotPromise;
+  const loadPilot = () => (pilotPromise ||= import(pilotSrc));
+  if (document.querySelector('[data-purchase], [data-gallery]')) {
+    loadPilot().catch(() => {});
+  } else {
+    let pilotReady = false;
+    document.addEventListener('click', async event => {
+      const opener = event.target.closest('[data-cart-open]');
+      if (!opener || pilotReady) return;
+      event.preventDefault();
+      try {
+        await loadPilot();
+        pilotReady = true;
+        opener.click();
+      } catch {
+        pilotPromise = null;
+      }
+    });
+  }
+}
