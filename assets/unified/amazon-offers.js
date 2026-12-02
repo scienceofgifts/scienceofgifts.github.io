@@ -45,11 +45,12 @@ async function showOffer(element) {
   const expiry = Date.parse(item?.expiresAt);
   const now = Date.now();
   const notices = data?.notices;
+  const maxCacheMs = Math.min(Number(data?.policy?.maxCacheSeconds) || 3600, 86400) * 1000;
   if (data?.marketplace !== 'www.amazon.com' || data.policy?.priceComparisonAllowed !== false ||
       item?.asin !== asin || item.status !== 'available' || offer?.price?.currency !== 'USD' ||
       !['in_stock', 'in_stock_scarce', 'lead_time', 'preorder'].includes(offer.availability) ||
       !Number.isFinite(offer.price.amount) || offer.price.amount <= 0 ||
-      !(refreshed <= now && expiry > now && expiry - refreshed <= 3600000) ||
+      !(refreshed <= now && expiry > now && expiry - refreshed <= maxCacheMs) ||
       !['price', 'content', 'affiliate'].every(key => typeof notices?.[key] === 'string' && notices[key].trim())) return;
 
   const formattedPrice = priceFormatter.format(offer.price.amount);
