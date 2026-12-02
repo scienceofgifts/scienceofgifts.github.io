@@ -5,22 +5,52 @@ if (guide) {
     link,
     section: document.getElementById(link.hash.slice(1)),
   })));
+  const rail = guide.querySelector('.editorial-rail');
   const progress = guide.querySelector('[data-approved-progress]');
   const bar = document.querySelector('[data-approved-progress-bar]');
+  const lastActive = new Array(groups.length).fill(null);
+  let lastProgressText = '';
+  let lastTransform = '';
   let pending = false;
 
   function syncScroll() {
     pending = false;
+    // Batch all DOM/layout reads before any DOM writes to avoid forced reflow.
     const distance = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const ratio = Math.max(0, Math.min(1, scrollY / distance));
-    if (progress) progress.textContent = Math.round(ratio * 100) + '%';
-    if (bar) bar.style.transform = 'scaleX(' + ratio + ')';
-    for (const entries of groups) {
-      const active = entries.findLast(({ section }) => section && !section.hidden && section.getBoundingClientRect().top <= 160);
-      for (const entry of entries) {
-        if (entry === active) entry.link.setAttribute('aria-current', 'location');
-        else entry.link.removeAttribute('aria-current');
+    const railVisible = Boolean(rail && rail.offsetParent !== null);
+    const nextActives = railVisible ? groups.map(entries => {
+      let match = null;
+      for (let i = entries.length - 1; i >= 0; i--) {
+        const { section } = entries[i];
+        if (section && !section.hidden && section.getBoundingClientRect().top <= 160) {
+          match = entries[i];
+          break;
+        }
       }
+      return match;
+    }) : null;
+
+    // Batch all DOM writes after reads.
+    const nextProgressText = Math.round(ratio * 100) + '%';
+    if (progress && nextProgressText !== lastProgressText) {
+      lastProgressText = nextProgressText;
+      progress.textContent = nextProgressText;
+    }
+    const nextTransform = 'scaleX(' + ratio + ')';
+    if (bar && nextTransform !== lastTransform) {
+      lastTransform = nextTransform;
+      bar.style.transform = nextTransform;
+    }
+    if (nextActives) {
+      groups.forEach((entries, idx) => {
+        const next = nextActives[idx];
+        const prev = lastActive[idx];
+        if (next === prev) return;
+        if (prev) prev.link.removeAttribute('aria-current');
+        if (next) next.link.setAttribute('aria-current', 'location');
+        lastActive[idx] = next;
+      });
     }
   }
 
@@ -72,5 +102,5 @@ if (guide) {
 
   addEventListener('scroll', scheduleScrollSync, { passive: true });
   addEventListener('resize', scheduleScrollSync);
-  syncScroll();
+  scheduleScrollSync();
 }

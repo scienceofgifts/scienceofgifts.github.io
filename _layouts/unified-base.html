@@ -43,27 +43,18 @@
   {% else %}
     {% include unified/metadata.html %}
   {% endif %}
-    <link rel="stylesheet" href="{{ '/assets/pilot/pilot.css' | relative_url }}">
+    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/unified/fonts/plus-jakarta-sans-normal-6.woff2' | relative_url }}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/unified/fonts/fraunces-normal-2.woff2' | relative_url }}" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/unified/site.min.css' | relative_url }}">
   {% include analytics.html %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {% if page.layout == 'approved-gift-guide' or page.layout == 'discovery-collection' %}
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,0..100,400..600;1,9..144,0..100,400..500&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  {% else %}
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/unified/design.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/unified/compatibility.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/unified/components.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/unified/bulk.css' | relative_url }}">
   {% if page.layout == 'approved-gift-guide' %}
-    <link rel="stylesheet" href="{{ '/assets/unified/approved-guide.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/unified/approved-guide.min.css' | relative_url }}">
     <script type="module" src="{{ '/assets/unified/approved-guide.js' | relative_url }}"></script>
   {% elsif page.layout == 'discovery-collection' %}
-    <link rel="stylesheet" href="{{ '/assets/unified/approved-guide.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/unified/discovery.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/unified/approved-guide.min.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/unified/discovery.min.css' | relative_url }}">
     <script type="module" src="{{ '/assets/unified/discovery.js' | relative_url }}"></script>
   {% endif %}
   <script type="module" src="{{ '/assets/unified/site.js' | relative_url }}"></script>
