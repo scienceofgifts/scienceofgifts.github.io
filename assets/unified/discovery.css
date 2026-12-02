@@ -297,15 +297,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem;
-  min-height: 290px;
+  padding: 0;
+  aspect-ratio: 3 / 4;
+  max-height: 380px;
+  overflow: hidden;
 }
 
 .disc-hero-spotlight-media img {
   width: 100%;
-  max-height: 360px;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -374,14 +376,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem;
+  padding: 0;
+  aspect-ratio: 3 / 4;
+  max-height: 380px;
+  overflow: hidden;
 }
 
 .disc-triptych-lead-media img {
   width: 100%;
-  max-height: 350px;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -413,13 +418,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
 }
 
 .disc-vignette-media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 .disc-vignette-body {
@@ -454,7 +461,7 @@
 
 .disc-card--borderless .disc-media {
   background: var(--sog-paper);
-  border: 1px solid var(--sog-rule);
+  border: 0;
   border-radius: var(--sog-radius-sm);
 }
 
@@ -464,27 +471,34 @@
   align-items: center;
   justify-content: center;
   background: var(--sog-paper);
-  padding: clamp(0.85rem, 1.6vw, 1.35rem);
-  aspect-ratio: 4 / 3;
+  padding: 0;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
 }
 
 .disc-media--square {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
 }
 
 .disc-media--tall {
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 3 / 4;
 }
 
 .disc-media img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
   transition: transform 320ms var(--sog-ease);
+}
+
+.disc-media img[src*="product-photo-placeholder.svg"],
+.disc-horizontal-media img[src*="product-photo-placeholder.svg"],
+.disc-feature-media img[src*="product-photo-placeholder.svg"] {
+  object-fit: contain;
+  padding: 12%;
+  background: var(--sog-surface-warm);
 }
 
 .disc-card:hover .disc-media img,
@@ -497,12 +511,12 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 0.65rem;
-  padding: 1.15rem 1.25rem 1.25rem;
+  gap: 0.5rem;
+  padding: 0.9rem 1.15rem 1.1rem;
 }
 
 .disc-card--borderless .disc-card-body {
-  padding: 0.95rem 0.15rem 0;
+  padding: 0.75rem 0 0;
 }
 
 .disc-meta-line {
@@ -555,12 +569,16 @@
 .disc-card-note {
   margin: 0;
   font-size: 0.90625rem;
-  line-height: 1.6;
+  line-height: 1.58;
   color: var(--sog-ink-secondary);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.disc-feature-lead .disc-card-note {
+  -webkit-line-clamp: 5;
 }
 
 .disc-card-bestfor {
@@ -579,11 +597,11 @@
 
 .disc-card-footer {
   margin-top: auto;
-  padding-top: 0.85rem;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--sog-rule);
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .disc-card-primary-row {
@@ -722,29 +740,34 @@
 /* Men: Lead Horizontal Split + 2-column Dossier Grid */
 .disc-lead-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(1.5rem, 3.5vw, 3rem);
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
   background: var(--sog-paper);
   border: 1px solid var(--sog-rule);
   border-radius: var(--sog-radius-sm);
-  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding: clamp(1.25rem, 2.2vw, 1.85rem);
   align-items: center;
   margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
 }
 
 .disc-lead-split-media {
+  width: 100%;
+  min-width: 0;
   background: var(--sog-paper);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem;
+  padding: 0;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--sog-radius-xs);
+  overflow: hidden;
 }
 
 .disc-lead-split-media img {
   width: 100%;
-  max-height: 360px;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .disc-lead-split-body {
@@ -791,19 +814,23 @@
 }
 
 .disc-horizontal-media {
+  width: 100%;
+  min-width: 0;
   background: var(--sog-paper);
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.35rem;
+  padding: 0;
+  border-radius: var(--sog-radius-xs);
   overflow: hidden;
 }
 
 .disc-horizontal-media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   transition: transform 300ms var(--sog-ease);
 }
 
@@ -835,34 +862,38 @@
   border: 1px solid var(--sog-rule);
   border-radius: var(--sog-radius-sm);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
 }
 
 .disc-feature-media {
-  padding: clamp(1.25rem, 2.4vw, 2rem);
+  width: 100%;
+  min-width: 0;
+  padding: 0;
   background: var(--sog-paper);
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
 }
 
 .disc-feature-media img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   transition: transform 320ms var(--sog-ease);
 }
 
 .disc-feature-body {
-  padding: 1.35rem 1.5rem 1.5rem;
-  border-top: 1px solid var(--sog-rule);
+  min-width: 0;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border-left: 1px solid var(--sog-rule);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .disc-companion-stack {
@@ -878,15 +909,35 @@
   gap: clamp(1.25rem, 2.4vw, 1.85rem);
 }
 
-/* Layout C: Asymmetric Salon Grid (Lead Spans 2 cols + 3 vertical companions) */
+/* Layout C: Asymmetric Salon Grid (Full-width horizontal Lead + 3 vertical companions) */
 .disc-salon-asymmetric {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  align-items: stretch;
 }
 
 .disc-salon-asymmetric > :first-child {
-  grid-column: span 2;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  align-items: center;
+}
+
+.disc-salon-asymmetric > :first-child .disc-media {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+}
+
+.disc-salon-asymmetric > :first-child .disc-card-body {
+  min-width: 0;
+  height: auto;
+  padding: clamp(1.15rem, 2.2vw, 1.75rem);
+}
+
+.disc-salon-asymmetric > :first-child .disc-card-note {
+  -webkit-line-clamp: unset;
 }
 
 /* Layout D: Calm 4-Plate Atelier Strip (Borderless plates on warm canvas) */
@@ -1416,6 +1467,17 @@
 
   .disc-salon-asymmetric > :first-child {
     grid-column: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .disc-feature-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .disc-feature-body {
+    border-left: 0;
+    border-top: 1px solid var(--sog-rule);
   }
 
   .disc-horizontal-card,
@@ -1453,4 +1515,222 @@
   .disc-lens-btn {
     min-height: 44px;
   }
+}
+
+/* ==========================================================================
+ * DISCOVERY QUICK VIEW MODAL
+ * ========================================================================== */
+
+dialog.quickview-modal[data-discovery-quickview-modal] {
+  width: min(94vw, 760px);
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--sog-rule-strong);
+  border-radius: var(--sog-radius-sm);
+  background: var(--sog-paper);
+  color: var(--sog-ink-body);
+  box-shadow: 0 24px 64px rgba(17, 24, 39, 0.22);
+  overflow: hidden;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal]::backdrop {
+  background: rgba(17, 24, 39, 0.52);
+  backdrop-filter: blur(2px);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+  overflow: hidden;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.35rem;
+  border-bottom: 1px solid var(--sog-rule);
+  background: var(--sog-surface-warm);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-kicker {
+  font-family: var(--sog-font-body);
+  font-size: var(--sog-size-kicker, 0.72rem);
+  font-weight: 600;
+  letter-spacing: var(--sog-tracking-kicker, 0.08em);
+  text-transform: uppercase;
+  color: var(--sog-navy);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] [data-qv-close] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--sog-rule-strong);
+  background: var(--sog-paper);
+  color: var(--sog-ink-strong);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--sog-duration-fast) var(--sog-ease), border-color var(--sog-duration-fast) var(--sog-ease);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] [data-qv-close]:hover,
+dialog.quickview-modal[data-discovery-quickview-modal] [data-qv-close]:focus-visible {
+  background: var(--sog-surface-warm);
+  border-color: var(--sog-ink-strong);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.35rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  dialog.quickview-modal[data-discovery-quickview-modal] .quickview-body {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-photo {
+  width: min(100%, 220px);
+  margin-inline: auto;
+  aspect-ratio: 3 / 4;
+  background: var(--sog-paper);
+  border-radius: var(--sog-radius-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-title {
+  margin: 0;
+  font-family: var(--sog-font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 480;
+  line-height: 1.24;
+  color: var(--sog-ink-strong);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--sog-ink-body);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-curator {
+  padding: 0.85rem 1rem;
+  background: var(--sog-surface-warm);
+  border-top: 1px solid var(--sog-rule);
+  border-bottom: 1px solid var(--sog-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-curator-item {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--sog-ink-secondary);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-curator-item strong {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sog-ink-strong);
+  margin-bottom: 0.15rem;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-curator-item p {
+  margin: 0;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .quickview-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  padding-top: 0.4rem;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .pick-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--sog-radius-sm);
+  border: 1px solid var(--sog-rule-strong);
+  background: var(--sog-paper);
+  color: var(--sog-ink-strong);
+  font-family: var(--sog-font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--sog-duration-fast) var(--sog-ease), border-color var(--sog-duration-fast) var(--sog-ease);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .pick-save-btn:hover,
+dialog.quickview-modal[data-discovery-quickview-modal] .pick-save-btn:focus-visible {
+  background: var(--sog-surface-warm);
+  border-color: var(--sog-ink-strong);
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .pick-save-btn[aria-pressed="true"],
+dialog.quickview-modal[data-discovery-quickview-modal] .pick-save-btn.is-saved {
+  background: var(--sog-navy);
+  border-color: var(--sog-navy);
+  color: #FFFFFF;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .text-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sog-link);
+  text-decoration: none;
+}
+
+dialog.quickview-modal[data-discovery-quickview-modal] .text-link-arrow:hover,
+dialog.quickview-modal[data-discovery-quickview-modal] .text-link-arrow:focus-visible {
+  color: var(--sog-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

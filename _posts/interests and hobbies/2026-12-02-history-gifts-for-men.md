@@ -717,14 +717,14 @@ faqs:
     is worth considering.
   href: '#history-buff-university-hoodie-vintage-collegiate-design'
 relatedGuides:
-- title: Gifts for History Buffs
-  url: https://shop.scienceofgifts.com/pages/history-gifts
-- title: Funny History Gifts
-  url: https://shop.scienceofgifts.com/pages/funny-history-gifts
-- title: Greek Mythology Gifts
-  url: https://shop.scienceofgifts.com/pages/greek-mythology-gifts
-- title: WW2 Gifts
-  url: https://shop.scienceofgifts.com/pages/ww2-gifts
+- title: 20 Best Gifts for Roman History Lovers
+  url: /roman-history-gifts/
+- title: The Best Viking Gifts for Norse Mythology Buffs
+  url: /viking-gifts/
+- title: The Best Greek Gods Gifts
+  url: /greek-god-gifts/
+- title: Beyond the Battles — World War II History Gifts
+  url: /ww2-gifts/
 - title: Cool Gifts for Men
   url: /cool-gifts-for-men/
 - title: Gifts for Readers

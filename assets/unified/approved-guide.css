@@ -3307,11 +3307,6 @@ dialog:not([open]),
     flex-shrink: 1;
   }
 
-  .site-brand-logo {
-    height: 19px;
-    max-width: 142px;
-  }
-
   .site-tools {
     gap: 0.125rem;
   }
@@ -3466,14 +3461,6 @@ dialog:not([open]),
   padding-block: 4px;
 }
 
-.site-brand-logo {
-  display: block;
-  width: auto;
-  height: 22px;
-  max-width: 185px;
-  object-fit: contain;
-}
-
 .site-nav {
   display: none;
   align-items: center;
@@ -3617,11 +3604,6 @@ dialog:not([open]),
     gap: 2rem;
   }
 
-  .site-brand-logo {
-    height: 26px;
-    max-width: 220px;
-  }
-
   .site-nav {
     display: flex;
   }
@@ -3720,13 +3702,8 @@ h4 {
 
 
 .approved-guide-page .approved-masthead .saved-count { min-width: 0; }
-.approved-guide-page .approved-masthead .site-brand-logo { max-width: 185px; }
-@media (min-width: 980px) {
-  .approved-guide-page .approved-masthead .site-brand-logo { height: 26px; max-width: 220px; }
-}
 @media (max-width: 479px) {
   .approved-guide-page .approved-masthead .site-header-inner { gap: .5rem; }
-  .approved-guide-page .approved-masthead .site-brand-logo { max-width: min(35vw, 185px); }
   .approved-guide-page .approved-masthead .site-tools { gap: .2rem; }
   .approved-guide-page .approved-masthead .icon-btn { min-width: 34px; padding-inline: .3rem; }
 }

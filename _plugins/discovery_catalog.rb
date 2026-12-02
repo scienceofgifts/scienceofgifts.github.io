@@ -124,12 +124,18 @@ module ScienceOfGifts
 
     def extract_recommendations(fm, paris_json)
       recs = []
-      if fm['editorsPick'].is_a?(Hash)
-        ep = fm['editorsPick']
+      ep = fm['editorsPick'].is_a?(Hash) ? fm['editorsPick'] : nil
+      ep_target = ep && ep['target'].to_s.strip
+      if ep && ep['title'].to_s.strip != ''
         recs << ep.merge('id' => ep['id'] || 'featured-pick', '_is_editors_pick' => true)
       end
       Array(fm['sections']).each do |sec|
-        Array(sec['recommendations']).each { |r| recs << r }
+        Array(sec['recommendations']).each do |r|
+          next if r['title'].to_s.strip.empty?
+
+          r_item = (ep_target && !ep_target.empty? && r['id'].to_s == ep_target) ? r.merge('_is_editors_pick' => true) : r
+          recs << r_item
+        end
       end
       if recs.empty? && fm['guideEditorial'] == 'paris'
         (1..30).each do |i|

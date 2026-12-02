@@ -7,9 +7,10 @@
       {% assign image = link.image | default: doc.heroImage %}
       <li><a class="related-card" href="{{ link.url | relative_url | escape }}">
         {% if image.url %}<span class="related-card-thumb">{% include pilot/image.html image=image %}</span>
-        {% elsif doc %}<span class="related-card-thumb">{% include unified/legacy-card-image.html doc=doc %}</span>{% endif %}
+        {% elsif doc %}<span class="related-card-thumb">{% include unified/legacy-card-image.html doc=doc %}</span>
+        {% else %}<span class="related-card-thumb"><img class="product-photo-placeholder" src="{{ '/assets/unified/product-photo-placeholder.svg' | relative_url }}" alt="" loading="lazy" decoding="async"></span>{% endif %}
         <strong>{{ link.title | escape }}</strong>
-        {% assign excerpt = link.description | default: doc.excerpt %}
+        {% assign excerpt = link.description | default: doc.excerpt | default: doc.display-excerpt | default: doc.subtitle | default: doc.description %}
         {% if excerpt %}<small>{{ excerpt | strip_html | normalize_whitespace | truncate: 135 | escape }}</small>{% endif %}
       </a></li>
       {% endfor %}

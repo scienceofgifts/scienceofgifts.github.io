@@ -186,7 +186,7 @@ function renderExplorerCard(item, pageSlug) {
     reviewLink.target = '_blank';
     reviewLink.rel = 'noopener';
   }
-  reviewLink.append(el('span', 'Read Review'), createSvg(['M5 12h14', 'm12 5 7 7-7 7'], 13, 13));
+  reviewLink.append(el('span', 'Read More'), createSvg(['M5 12h14', 'm12 5 7 7-7 7'], 13, 13));
   utilRow.append(reviewLink);
 
   const utilActions = el('div', '', 'disc-utility-actions');
@@ -324,11 +324,13 @@ async function initDiscoveryExplorer() {
 
   const qvModal = document.querySelector('[data-discovery-quickview-modal]');
   if (qvModal && !window.__sogEditorial?.openQuickView) {
+    let lastQuickViewTrigger = null;
     document.addEventListener('click', (event) => {
       const btn = event.target.closest('[data-quickview]');
       if (!btn) return;
       const entry = qvMap[btn.dataset.quickview];
       if (!entry) return;
+      lastQuickViewTrigger = btn;
       const img = qvModal.querySelector('[data-qv-img]');
       const title = qvModal.querySelector('[data-qv-title]');
       const cat = qvModal.querySelector('[data-qv-category]');
@@ -355,9 +357,16 @@ async function initDiscoveryExplorer() {
         save.dataset.image = entry.imageSrc;
       }
       window.__sogEditorial?.syncSaveUi?.();
-      if (!qvModal.open) { qvModal.showModal(); window.sogDialog?.lockBodyScroll?.(); }
+      if (!qvModal.open) {
+        qvModal.showModal();
+        window.sogDialog?.lockBodyScroll?.();
+        qvModal.querySelector('[data-qv-close]')?.focus({ preventScroll: true });
+      }
     });
-    qvModal.addEventListener('close', () => window.sogDialog?.unlockBodyScrollIfUnused?.());
+    qvModal.addEventListener('close', () => {
+      window.sogDialog?.unlockBodyScrollIfUnused?.();
+      if (lastQuickViewTrigger?.isConnected) lastQuickViewTrigger.focus({ preventScroll: true });
+    });
     qvModal.addEventListener('click', (e) => { if (e.target === qvModal) qvModal.close(); });
     qvModal.querySelector('[data-qv-close]')?.addEventListener('click', () => qvModal.close());
   }

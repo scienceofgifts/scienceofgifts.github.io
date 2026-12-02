@@ -132,8 +132,8 @@
   display: block;
   width: auto;
   height: auto;
-  max-width: min(100%, var(--sog-logo-mobile-w, 200px));
-  max-height: var(--sog-logo-mobile-h, 26px);
+  max-width: min(100%, var(--sog-logo-mobile-w, 220px));
+  max-height: var(--sog-logo-mobile-h, 30px);
   object-fit: contain;
   object-position: left center;
 }
@@ -144,8 +144,8 @@
   }
 
   .site-header-row {
-    --desktop-logo-slot: max(var(--sog-logo-desktop-w, 235px), var(--sog-logo-compact-w, 200px));
-    grid-template-columns: minmax(0, min(var(--desktop-logo-slot), 25%)) minmax(0, 1fr) max-content;
+    --desktop-logo-slot: max(var(--sog-logo-desktop-w, 265px), var(--sog-logo-compact-w, 220px));
+    grid-template-columns: minmax(0, min(var(--desktop-logo-slot), 28%)) minmax(0, 1fr) max-content;
   }
 
   .site-header-center {
@@ -188,8 +188,8 @@
   }
 
   .site-brand-logo {
-    max-width: min(100%, var(--sog-logo-desktop-w, 235px));
-    max-height: var(--sog-logo-desktop-h, 32px);
+    max-width: min(100%, var(--sog-logo-desktop-w, 265px));
+    max-height: var(--sog-logo-desktop-h, 38px);
   }
 
   #site-header[data-scrolled='true'] .site-header-surface {
@@ -198,8 +198,8 @@
   }
 
   #site-header[data-scrolled='true'] .site-brand-logo {
-    max-width: min(100%, var(--sog-logo-compact-w, 200px));
-    max-height: var(--sog-logo-compact-h, 29px);
+    max-width: min(100%, var(--sog-logo-compact-w, 220px));
+    max-height: var(--sog-logo-compact-h, 32px);
   }
 
   .site-header-wordmark {

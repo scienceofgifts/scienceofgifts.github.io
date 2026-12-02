@@ -1,5 +1,7 @@
 {% assign stem = include.doc.url | remove: '/' %}
 {% assign thumb = stem | prepend: '/assets/' | append: '-thumb.jpg' %}
 {% assign img = site.static_files | where: 'path', thumb | first %}
+{% unless img %}{% assign fallback_gal = stem | prepend: '/assets/' | append: '-gallery.webp' %}{% assign img = site.static_files | where: 'path', fallback_gal | first %}{% endunless %}
 {% unless img %}{% assign fallback = stem | prepend: '/assets/' | append: '.jpg' %}{% assign img = site.static_files | where: 'path', fallback | first %}{% endunless %}
-{% if img %}<img src="{{ img.path | relative_url | escape }}" alt="{{ include.doc.alt-text | default: '' | escape }}" loading="lazy" decoding="async">{% endif %}
+{% unless img %}{% assign fallback_webp = stem | prepend: '/assets/' | append: '.webp' %}{% assign img = site.static_files | where: 'path', fallback_webp | first %}{% endunless %}
+{% if img %}<img src="{{ img.path | relative_url | escape }}" alt="{{ include.doc.alt-text | default: '' | escape }}" loading="lazy" decoding="async">{% else %}<img class="product-photo-placeholder" src="{{ '/assets/unified/product-photo-placeholder.svg' | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}

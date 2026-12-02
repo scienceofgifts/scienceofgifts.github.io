@@ -61,7 +61,7 @@ layout: unified-base
                     <span class="disc-hero-ledger-meta">0{{ forloop.index }} · {{ entry.label | escape }}{% if litem.verifiedPriceLabel %} · {{ litem.verifiedPriceLabel | escape }}{% endif %}</span>
                     <p class="disc-hero-ledger-name">{{ litem.title | escape }}</p>
                   </div>
-                  <button type="button" class="disc-hero-ledger-btn" data-quickview="{{ litem.id | escape }}">Inspect</button>
+                  <button type="button" class="disc-hero-ledger-btn" data-quickview="{{ litem.id | escape }}">View Gift</button>
                 </li>
                 {% endif %}
               {% endfor %}
@@ -93,7 +93,7 @@ layout: unified-base
               {% endif %}
             </div>
             <div class="disc-card-utility-row">
-              <a class="disc-review-link" href="{{ spot.reviewHref | relative_url | escape }}"><span>Read Review</span>{{ icon_arrow_right }}</a>
+              <a class="disc-review-link" href="{{ spot.reviewHref | relative_url | escape }}"><span>Read More</span>{{ icon_arrow_right }}</a>
               <div class="disc-utility-actions">
                 <button type="button" class="disc-icon-action" data-quickview="{{ spot.id | escape }}" aria-label="Quick view: {{ spot.title | escape }}">{{ icon_eye }}<span>Quick View</span></button>
                 <button type="button" class="disc-icon-action" data-save data-url="{{ spot.reviewHref | relative_url | escape }}" data-title="{{ spot.title | escape }}" data-image="{{ spot.imageSrc | relative_url | escape }}" data-kind="{% if spot.isOriginal %}Original Gift{% else %}Gift Pick{% endif %}" data-price="{{ spot.verifiedPriceLabel | default: '' | escape }}">{{ icon_bookmark }}<span data-save-label>Save</span></button>
@@ -146,7 +146,7 @@ layout: unified-base
                   {% endif %}
                 </div>
                 <div class="disc-card-utility-row">
-                  <a class="disc-review-link" href="{{ lead.reviewHref | relative_url | escape }}"><span>Read Review</span>{{ icon_arrow_right }}</a>
+                  <a class="disc-review-link" href="{{ lead.reviewHref | relative_url | escape }}"><span>Read More</span>{{ icon_arrow_right }}</a>
                   <div class="disc-utility-actions">
                     <button type="button" class="disc-icon-action" data-quickview="{{ lead.id | escape }}" aria-label="Quick view: {{ lead.title | escape }}">{{ icon_eye }}<span>Quick View</span></button>
                     <button type="button" class="disc-icon-action" data-save data-url="{{ lead.reviewHref | relative_url | escape }}" data-title="{{ lead.title | escape }}" data-image="{{ lead.imageSrc | relative_url | escape }}" data-kind="{% if lead.isOriginal %}Original Gift{% else %}Gift Pick{% endif %}" data-price="{{ lead.verifiedPriceLabel | default: '' | escape }}">{{ icon_bookmark }}<span data-save-label>Save</span></button>
@@ -176,7 +176,7 @@ layout: unified-base
                   <h3 class="disc-card-title disc-card-title--vignette">{{ vitem.title | escape }}</h3>
                   <div class="disc-card-utility-row disc-vignette-utils">
                     <button type="button" class="disc-icon-action disc-icon-action--flush" data-quickview="{{ vitem.id | escape }}">{{ icon_eye }}<span>Quick View</span></button>
-                    <a class="disc-review-link" href="{{ vitem.reviewHref | relative_url | escape }}">Read Review {{ icon_arrow_right }}</a>
+                    <a class="disc-review-link" href="{{ vitem.reviewHref | relative_url | escape }}">Read More {{ icon_arrow_right }}</a>
                   </div>
                 </div>
               </article>
@@ -227,7 +227,7 @@ layout: unified-base
                 {% endif %}
               </div>
               <div class="disc-card-utility-row">
-                <a class="disc-review-link" href="{{ ed_lead.reviewHref | relative_url | escape }}"><span>Read Review</span>{{ icon_arrow_right }}</a>
+                <a class="disc-review-link" href="{{ ed_lead.reviewHref | relative_url | escape }}"><span>Read More</span>{{ icon_arrow_right }}</a>
                 <div class="disc-utility-actions">
                   <button type="button" class="disc-icon-action" data-quickview="{{ ed_lead.id | escape }}" aria-label="Quick view: {{ ed_lead.title | escape }}">{{ icon_eye }}<span>Quick View</span></button>
                   <button type="button" class="disc-icon-action" data-save data-url="{{ ed_lead.reviewHref | relative_url | escape }}" data-title="{{ ed_lead.title | escape }}" data-image="{{ ed_lead.imageSrc | relative_url | escape }}" data-kind="Gift Pick" data-price="{{ ed_lead.verifiedPriceLabel | default: '' | escape }}">{{ icon_bookmark }}<span data-save-label>Save</span></button>
