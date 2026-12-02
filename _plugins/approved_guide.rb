@@ -247,9 +247,14 @@ module ApprovedGuide
       end
     end
     featured = data["editorsPick"]
-    if featured && featured["title"]
+    if featured.is_a?(Hash) && featured["target"]
+      featured_id = featured["target"]
+      target_item = entries.find { |e| e["id"] == featured_id }
+      featured_rationale = featured["rationale"] || featured["description"] || target_item&.dig("description")
+    elsif featured && featured["title"]
       featured_id = featured.fetch("id", "featured-pick")
       entries = [featured.merge("id" => featured_id)] + entries
+      featured_rationale = featured["rationale"] || featured["description"]
     end
     data["approved_picks"] = entries.each_with_index.map do |item, index|
       image = item["image"] || {}
@@ -279,7 +284,7 @@ module ApprovedGuide
     data["approved_editorial"] = {
       "category" => data["category"], "recipients" => data["recipients"],
       "quickPicks" => { "items" => highlights },
-      "editorsPick" => featured_id && { "anchorId" => featured_id, "rationale" => featured["description"] }
+      "editorsPick" => featured_id && { "anchorId" => featured_id, "rationale" => featured_rationale }
     }
   end
 end
