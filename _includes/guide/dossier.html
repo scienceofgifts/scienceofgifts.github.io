@@ -1,0 +1,19 @@
+{% assign details = include.pick %}
+{% if details.specifications.size > 0 or details.buyingConsiderations.size > 0 %}
+<div class="product-dossier" aria-label="Product details">
+  {% if details.specifications.size > 0 %}
+  <div class="dossier-block">
+    <h3 class="dossier-heading">Specifications</h3>
+    <dl class="product-specs">
+      {% for spec in details.specifications %}<div class="product-spec-row"><dt>{{ spec.label | escape }}</dt><dd>{{ spec.value | escape }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+  {% endif %}
+  {% if details.buyingConsiderations.size > 0 %}
+  <div class="dossier-block">
+    <h3 class="dossier-heading">Buying Considerations</h3>
+    <ul class="buying-considerations">{% for note in details.buyingConsiderations %}<li>{{ note | escape }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+</div>
+{% endif %}

@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "The Art of Seductive Gift Giving"
 search-title: "How to Seduce Your Recipient With Thoughtful Gifts"
 
@@ -19,6 +19,7 @@ share-option: true
 alt-text: Ancient Picture
 tags: [gifts, blog, seduction, suggested]
 excerpt: Gifts are important in seduction. A well thought out & planned gift can make a great impression on your target. Learn how to find gifts that steal their hearts.
+legacy_layout: article
 ---
 
 <div class="quote">
@@ -60,7 +61,7 @@ This is crucial in seduction because the gesture says something important about 
 This gives you an edge in seduction. The information which most people dismiss as irrelevant and forget, you know is important and can use to get them something special. And by something special I don't mean expensive. Giving them something thoughtful and meaningful to them is much more important than the cost.
 
 
-## Use Words to Heighten the Effect of Your Gifts {#H1}
+## Use Words to Heighten the Effect of Your Gifts {#heighten-the-effect}
 <div class="right-image">
     <img itemprop="image" src="../assets/gift-feather-pen.jpg" loading="lazy" width="400" height="400" alt="A cat covered in gifts"/>
     <span class="caption"> 
@@ -83,7 +84,7 @@ This is a line from Leo Tolstoy’s *Anna Karenina.* This is perfect because the
 <br>
 
 
-## Don't Go Overboard {#H1}
+## Don't Go Overboard {#dont-go-overboard}
 <div class="right-image">
     <img itemprop="image" src="../assets/cat-trapped-too-many-gifts.jpg" loading="lazy" width="400" height="400" alt="A cat covered in gifts"/>
     <span class="caption"> 

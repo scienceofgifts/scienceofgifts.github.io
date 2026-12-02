@@ -27,12 +27,24 @@
 {% assign ideal = page[key_ideal] %}
 {% assign so = page[key_so] %}
 {% assign tc = page[key_tc] %}
+{% assign recommendation = page.legacy_recommendations | where: 'rank', i | first %}
+{% if recommendation %}
+  {% assign description = recommendation.description %}
+  {% assign gg = recommendation.gg %}
+  {% assign ideal = recommendation.ideal %}
+  {% assign so = recommendation.so %}
+  {% assign tc = recommendation.tc %}
+  {% assign headline = recommendation.headline %}
+{% endif %}
 
 <section class="gift-item" id="item{{ i }}">
   <h2 class="gi-heading">
     {{ headline }}
   </h2>
 
+{% if recommendation %}
+  {% include unified/recommendation-card.html pick=recommendation show_product=true show_price=true %}
+{% else %}
   {% assign final_link = link %}
 {% if source == "amazon" %}
   {% capture final_link %}{{ link }}{% include amazon.html %}{% endcapture %}
@@ -85,12 +97,13 @@
     </div>
   </div>
 </a>
+{% endif %}
 </section>
 
-{% if gg %}
+{% if gg or ideal or so or tc %}
 <div class="gi-specs">
 
-  {% if gg != false %}
+  {% if gg %}
   <div class="gi-spec-row">
     <div class="gi-spec-label">Why it makes a great gift</div>
     <div class="gi-spec-value">

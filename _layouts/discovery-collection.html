@@ -1,0 +1,646 @@
+---
+layout: unified-base
+---
+{% assign ed_key = page.discovery_edition | default: 'men' %}
+{% assign cfg = site.data.curated_discovery[ed_key] %}
+{% assign by_lookup = site.data.discovery_catalog.by_lookup %}
+{% assign ed_catalog = site.data.discovery_catalog[ed_key] %}
+{% assign catalog_json_url = '/assets/unified/discovery-catalog-' | append: ed_key | append: '.json' %}
+{% assign first_chapter = cfg.chapters.first %}
+
+{% capture icon_arrow_right %}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>{% endcapture %}
+{% capture icon_external %}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>{% endcapture %}
+{% capture icon_eye %}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>{% endcapture %}
+{% capture icon_bookmark %}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>{% endcapture %}
+
+<main id="main-content" class="discovery-page">
+  <div class="disc-container">
+    <div class="disc-edition-strip" aria-label="Edition navigation">
+      <div class="disc-edition-meta">
+        <span>{% if ed_key == 'women' %}EDITION 02{% else %}EDITION 01{% endif %}</span>
+        <span aria-hidden="true">·</span>
+        <span>{% if ed_key == 'women' %}WOMEN’S SALON &amp; ATELIER{% else %}MEN’S CURATED INDEX{% endif %}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ ed_catalog.size }} VERIFIED ITEMS</span>
+      </div>
+      <nav class="disc-jump-links" aria-label="Jump to section">
+        <a href="#editors-selections">Editor’s Selections</a>
+        <a href="#{{ first_chapter.id | default: 'chapter-sound' }}">Collections</a>
+        <a href="#unusual-discoveries">{% if ed_key == 'women' %}Unexpected{% else %}Unusual{% endif %}</a>
+        <a href="#budget-spectrum">By Budget</a>
+        <a href="#studio-originals">{% if ed_key == 'women' %}Studio Originals{% else %}Originals{% endif %}</a>
+        <a href="#explorer">Filter Archive</a>
+      </nav>
+    </div>
+
+    {% if ed_key == 'men' %}
+      {% assign spot_key = cfg.hero_spotlight | downcase %}
+      {% assign spot = by_lookup[spot_key] %}
+      <section class="disc-hero-men" aria-labelledby="hero-title">
+        <div class="disc-hero-men-copy">
+          <span class="disc-kicker">Science of Gifts · Men’s Editorial Discovery</span>
+          <h1 class="disc-hero-title" id="hero-title">Gifts for Men,<br>Chosen for Permanence</h1>
+          <p class="disc-hero-deck">An editorial index of objects worth keeping—spanning listening rooms, honest workshop tools, cocktail craft, archival books, and independent studio pieces. Every recommendation links back to a candid full review.</p>
+          <div class="disc-hero-actions">
+            <a class="btn-editorial-primary" href="#explorer">Filter All {{ ed_catalog.size }} Picks {{ icon_arrow_right }}</a>
+            <a class="text-link-arrow" href="#editors-selections">Start with Editor’s Selections</a>
+          </div>
+
+          <div class="disc-hero-ledger" aria-label="Featured edition highlights">
+            <p class="disc-hero-ledger-title">Inside This Edition</p>
+            <ul class="disc-hero-ledger-list">
+              {% for entry in cfg.hero_ledger %}
+                {% assign lk = entry.title | downcase %}
+                {% assign litem = by_lookup[lk] %}
+                {% if litem %}
+                <li class="disc-hero-ledger-item">
+                  <div class="disc-hero-ledger-thumb">
+                    <img src="{{ litem.imageSrc | relative_url | escape }}" alt="{{ litem.imageAlt | escape }}" loading="eager">
+                  </div>
+                  <div>
+                    <span class="disc-hero-ledger-meta">0{{ forloop.index }} · {{ entry.label | escape }}{% if litem.verifiedPriceLabel %} · {{ litem.verifiedPriceLabel | escape }}{% endif %}</span>
+                    <p class="disc-hero-ledger-name">{{ litem.title | escape }}</p>
+                  </div>
+                  <button type="button" class="disc-hero-ledger-btn" data-quickview="{{ litem.id | escape }}">Inspect</button>
+                </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        {% if spot %}
+        {% assign spot_primary = spot.primaryOffer %}
+        <article class="disc-hero-spotlight" aria-label="Hero editorial spotlight">
+          <div class="disc-hero-spotlight-top">
+            <span class="disc-kicker">Cover Feature · Editor’s Pick</span>
+            <span>{% if spot.verifiedPriceLabel %}{{ spot.verifiedPriceSource | default: spot.retailerLabel | escape }} · {{ spot.verifiedPriceLabel | escape }}{% else %}{{ spot.retailerLabel | escape }}{% endif %}</span>
+          </div>
+          <div class="disc-hero-spotlight-media">
+            <img src="{{ spot.imageSrc | relative_url | escape }}" alt="{{ spot.imageAlt | escape }}" fetchpriority="high" loading="eager">
+          </div>
+          <div>
+            <h2 class="disc-hero-spotlight-title">{{ spot.title | escape }}</h2>
+            {% if spot.editorialNote %}<p class="disc-hero-spotlight-note disc-hero-spotlight-note--spaced">{{ spot.editorialNote | escape }}</p>{% endif %}
+          </div>
+          <div class="disc-card-footer">
+            <div class="disc-card-primary-row">
+              {% if spot_primary and spot_primary.url %}
+              <a class="disc-cta-primary" href="{{ spot_primary.url | escape }}" target="_blank" rel="{{ spot_primary.rel | escape }}">
+                <span{% if spot_primary.isAmazon and spot.asin %} data-disc-amazon-cta="{{ spot.asin | escape }}"{% endif %}>{{ spot_primary.ctaLabel | escape }}</span>
+                {{ icon_external }}
+              </a>
+              {% endif %}
+            </div>
+            <div class="disc-card-utility-row">
+              <a class="disc-review-link" href="{{ spot.reviewHref | relative_url | escape }}"><span>Read Review</span>{{ icon_arrow_right }}</a>
+              <div class="disc-utility-actions">
+                <button type="button" class="disc-icon-action" data-quickview="{{ spot.id | escape }}" aria-label="Quick view: {{ spot.title | escape }}">{{ icon_eye }}<span>Quick View</span></button>
+                <button type="button" class="disc-icon-action" data-save data-url="{{ spot.reviewHref | relative_url | escape }}" data-title="{{ spot.title | escape }}" data-image="{{ spot.imageSrc | relative_url | escape }}" data-kind="{% if spot.isOriginal %}Original Gift{% else %}Gift Pick{% endif %}" data-price="{{ spot.verifiedPriceLabel | default: '' | escape }}">{{ icon_bookmark }}<span data-save-label>Save</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endif %}
+      </section>
+    {% else %}
+      {% assign lead_key = cfg.hero_lead | downcase %}
+      {% assign lead = by_lookup[lead_key] %}
+      <section class="disc-hero-women" aria-labelledby="hero-title">
+        <div class="disc-hero-women-header">
+          <div>
+            <span class="disc-kicker">Science of Gifts · Women’s Editorial Discovery</span>
+            <h1 class="disc-hero-title disc-hero-title--offset" id="hero-title">Gifts for Women,<br>Curated Like a Gallery</h1>
+          </div>
+          <div class="disc-hero-women-aside">
+            <p class="disc-hero-deck">Thoughtful objects across city monographs, artisan jewelry, literary desks, tea rituals, and independent studio originals—selected for beauty, utility, and personal resonance.</p>
+            <div class="disc-hero-actions">
+              <a class="btn-editorial-primary" href="#explorer">Filter All {{ ed_catalog.size }} Picks {{ icon_arrow_right }}</a>
+              <a class="text-link-arrow" href="#editors-selections">Browse Editor’s Selections</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="disc-hero-triptych">
+          {% if lead %}
+          {% assign lead_primary = lead.primaryOffer %}
+          <article class="disc-triptych-lead" aria-label="Cover feature gift">
+            <div class="disc-triptych-lead-media">
+              <img src="{{ lead.imageSrc | relative_url | escape }}" alt="{{ lead.imageAlt | escape }}" fetchpriority="high" loading="eager">
+            </div>
+            <div class="disc-triptych-lead-copy">
+              <span class="disc-kicker">Cover Feature · Science of Gifts Original</span>
+              <div class="disc-meta-line">
+                <span{% if lead.isOriginal %} class="disc-meta-origin"{% endif %}>{{ lead.verifiedPriceSource | default: lead.retailerLabel | escape }}</span>
+                {% if lead.verifiedPriceLabel %}<span class="disc-meta-sep" aria-hidden="true">·</span><span class="disc-meta-price">{{ lead.verifiedPriceLabel | escape }}</span>{% endif %}
+              </div>
+              <h2 class="disc-hero-spotlight-title">{{ lead.title | escape }}</h2>
+              {% if lead.editorialNote %}<p class="disc-hero-spotlight-note">{{ lead.editorialNote | escape }}</p>{% endif %}
+              <div class="disc-card-footer">
+                <div class="disc-card-primary-row">
+                  {% if lead_primary and lead_primary.url %}
+                  <a class="disc-cta-primary" href="{{ lead_primary.url | escape }}" target="_blank" rel="{{ lead_primary.rel | escape }}">
+                    <span{% if lead_primary.isAmazon and lead.asin %} data-disc-amazon-cta="{{ lead.asin | escape }}"{% endif %}>{{ lead_primary.ctaLabel | escape }}</span>
+                    {{ icon_external }}
+                  </a>
+                  {% endif %}
+                </div>
+                <div class="disc-card-utility-row">
+                  <a class="disc-review-link" href="{{ lead.reviewHref | relative_url | escape }}"><span>Read Review</span>{{ icon_arrow_right }}</a>
+                  <div class="disc-utility-actions">
+                    <button type="button" class="disc-icon-action" data-quickview="{{ lead.id | escape }}" aria-label="Quick view: {{ lead.title | escape }}">{{ icon_eye }}<span>Quick View</span></button>
+                    <button type="button" class="disc-icon-action" data-save data-url="{{ lead.reviewHref | relative_url | escape }}" data-title="{{ lead.title | escape }}" data-image="{{ lead.imageSrc | relative_url | escape }}" data-kind="{% if lead.isOriginal %}Original Gift{% else %}Gift Pick{% endif %}" data-price="{{ lead.verifiedPriceLabel | default: '' | escape }}">{{ icon_bookmark }}<span data-save-label>Save</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          {% endif %}
+
+          <div class="disc-triptych-stack">
+            {% for v in cfg.hero_vignettes %}
+              {% assign vk = v.title | downcase %}
+              {% assign vitem = by_lookup[vk] %}
+              {% if vitem %}
+              {% assign v_num = forloop.index | plus: 1 %}
+              <article class="disc-vignette-card">
+                <div class="disc-vignette-media">
+                  <img src="{{ vitem.imageSrc | relative_url | escape }}" alt="{{ vitem.imageAlt | escape }}" loading="eager">
+                </div>
+                <div class="disc-vignette-body">
+                  <span class="disc-kicker">0{{ v_num }} · {{ v.label | escape }}</span>
+                  <div class="disc-meta-line">
+                    <span{% if vitem.isOriginal %} class="disc-meta-origin"{% endif %}>{{ vitem.verifiedPriceSource | default: vitem.retailerLabel | escape }}</span>
+                    {% if vitem.verifiedPriceLabel %}<span class="disc-meta-sep" aria-hidden="true">·</span><span class="disc-meta-price">{{ vitem.verifiedPriceLabel | escape }}</span>{% endif %}
+                  </div>
+                  <h3 class="disc-card-title disc-card-title--vignette">{{ vitem.title | escape }}</h3>
+                  <div class="disc-card-utility-row disc-vignette-utils">
+                    <button type="button" class="disc-icon-action disc-icon-action--flush" data-quickview="{{ vitem.id | escape }}">{{ icon_eye }}<span>Quick View</span></button>
+                    <a class="disc-review-link" href="{{ vitem.reviewHref | relative_url | escape }}">Read Review {{ icon_arrow_right }}</a>
+                  </div>
+                </div>
+              </article>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 1: EDITOR'S SELECTIONS -->
+  <section class="disc-section" id="editors-selections" aria-labelledby="editors-heading">
+    <div class="disc-container">
+      <div class="disc-section-head">
+        <div>
+          <span class="disc-kicker">01 · {% if ed_key == 'women' %}Curatorial Shortlist{% else %}Editorial Shortlist{% endif %}</span>
+          <h2 class="disc-section-title" id="editors-heading">Editor’s Selections</h2>
+        </div>
+        <p class="disc-section-deck">{% if ed_key == 'women' %}Six expressive gifts balancing sentiment, visual craft, and everyday pleasure—each backed by an independent review.{% else %}Six standout gifts selected for craft, staying power, and the quiet clarity of knowing exactly who they fit.{% endif %}</p>
+      </div>
+
+      {% if ed_key == 'men' %}
+        {% assign ed_lead_key = cfg.editors_lead | downcase %}
+        {% assign ed_lead = by_lookup[ed_lead_key] %}
+        {% if ed_lead %}
+        {% assign ed_lead_primary = ed_lead.primaryOffer %}
+        <article class="disc-lead-split">
+          <div class="disc-lead-split-media">
+            <img src="{{ ed_lead.imageSrc | relative_url | escape }}" alt="{{ ed_lead.imageAlt | escape }}" loading="lazy">
+          </div>
+          <div class="disc-lead-split-body">
+            <div class="disc-meta-line">
+              <span class="disc-meta-index">01</span><span class="disc-meta-sep" aria-hidden="true">·</span>
+              <span>{{ ed_lead.verifiedPriceSource | default: ed_lead.retailerLabel | escape }}</span>
+              {% if ed_lead.verifiedPriceLabel %}<span class="disc-meta-sep" aria-hidden="true">·</span><span class="disc-meta-price">{{ ed_lead.verifiedPriceLabel | escape }}</span>{% endif %}
+            </div>
+            <h3 class="disc-card-title disc-card-title--lg">{{ ed_lead.title | escape }}</h3>
+            {% if ed_lead.editorialNote %}<p class="disc-card-note disc-card-note--full">{{ ed_lead.editorialNote | escape }}</p>{% endif %}
+            {% if ed_lead.bestFor %}<p class="disc-card-bestfor"><strong>Best for:</strong> {{ ed_lead.bestFor | escape }}</p>{% endif %}
+            <div class="disc-card-footer">
+              <div class="disc-card-primary-row">
+                {% if ed_lead_primary and ed_lead_primary.url %}
+                <a class="disc-cta-primary" href="{{ ed_lead_primary.url | escape }}" target="_blank" rel="{{ ed_lead_primary.rel | escape }}">
+                  <span{% if ed_lead_primary.isAmazon and ed_lead.asin %} data-disc-amazon-cta="{{ ed_lead.asin | escape }}"{% endif %}>{{ ed_lead_primary.ctaLabel | escape }}</span>
+                  {{ icon_external }}
+                </a>
+                {% endif %}
+              </div>
+              <div class="disc-card-utility-row">
+                <a class="disc-review-link" href="{{ ed_lead.reviewHref | relative_url | escape }}"><span>Read Review</span>{{ icon_arrow_right }}</a>
+                <div class="disc-utility-actions">
+                  <button type="button" class="disc-icon-action" data-quickview="{{ ed_lead.id | escape }}" aria-label="Quick view: {{ ed_lead.title | escape }}">{{ icon_eye }}<span>Quick View</span></button>
+                  <button type="button" class="disc-icon-action" data-save data-url="{{ ed_lead.reviewHref | relative_url | escape }}" data-title="{{ ed_lead.title | escape }}" data-image="{{ ed_lead.imageSrc | relative_url | escape }}" data-kind="Gift Pick" data-price="{{ ed_lead.verifiedPriceLabel | default: '' | escape }}">{{ icon_bookmark }}<span data-save-label>Save</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endif %}
+
+        <div class="disc-dossier-grid">
+          {% for t in cfg.editors_dossier %}
+            {% assign k = t | downcase %}
+            {% assign item = by_lookup[k] %}
+            {% if item %}
+              {% assign idx_num = forloop.index | plus: 1 %}
+              {% capture idx_str %}0{{ idx_num }}{% endcapture %}
+              {% include discovery/card.html item=item variant='horizontal' index_label=idx_str show_best_for=true %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="disc-salon-pair">
+          {% for t in cfg.editors_top_pair %}
+            {% assign k = t | downcase %}
+            {% assign item = by_lookup[k] %}
+            {% if item %}
+              {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+              {% include discovery/card.html item=item variant='vertical' index_label=idx_str large_title=true media_class='disc-media--tall' %}
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="disc-folio-quad">
+          {% for t in cfg.editors_folio %}
+            {% assign k = t | downcase %}
+            {% assign item = by_lookup[k] %}
+            {% if item %}
+              {% assign idx_num = forloop.index | plus: 2 %}
+              {% capture idx_str %}0{{ idx_num }}{% endcapture %}
+              {% include discovery/card.html item=item variant='horizontal' index_label=idx_str show_best_for=true %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- SECTION 2: FOUR DISTINCT EDITORIAL CHAPTERS -->
+  {% for chapter in cfg.chapters %}
+    {% assign mod2 = forloop.index0 | modulo: 2 %}
+    <section class="disc-section{% if mod2 == 1 %} disc-section--warm{% endif %}" id="{{ chapter.id | escape }}" aria-labelledby="{{ chapter.id | escape }}-heading">
+      <div class="disc-container">
+        <div class="disc-section-head">
+          <div>
+            <span class="disc-kicker"><span class="disc-chapter-index">{{ chapter.num | escape }}</span><span aria-hidden="true">· </span>Curated Collection</span>
+            <h2 class="disc-section-title" id="{{ chapter.id | escape }}-heading">{{ chapter.title | escape }}</h2>
+          </div>
+          <p class="disc-section-deck">{{ chapter.deck | escape }}</p>
+        </div>
+
+        {% if chapter.layout == 'split' or chapter.layout == 'split-reverse' %}
+          {% assign is_rev = false %}
+          {% if chapter.layout == 'split-reverse' %}{% assign is_rev = true %}{% endif %}
+          {% assign ch_lead_key = chapter.items.first | downcase %}
+          {% assign ch_lead = by_lookup[ch_lead_key] %}
+          <div class="disc-chapter-split{% if is_rev %} disc-chapter-split--reverse{% endif %}">
+            {% if is_rev %}
+              <div class="disc-companion-stack">
+                {% for t in chapter.items offset:1 %}
+                  {% assign k = t | downcase %}
+                  {% assign item = by_lookup[k] %}
+                  {% if item %}
+                    {% assign idx_num = forloop.index | plus: 1 %}
+                    {% capture idx_str %}0{{ idx_num }}{% endcapture %}
+                    {% include discovery/card.html item=item variant='horizontal' index_label=idx_str %}
+                  {% endif %}
+                {% endfor %}
+              </div>
+              {% if ch_lead %}{% include discovery/card.html item=ch_lead variant='feature' index_label='01' %}{% endif %}
+            {% else %}
+              {% if ch_lead %}{% include discovery/card.html item=ch_lead variant='feature' index_label='01' %}{% endif %}
+              <div class="disc-companion-stack">
+                {% for t in chapter.items offset:1 %}
+                  {% assign k = t | downcase %}
+                  {% assign item = by_lookup[k] %}
+                  {% if item %}
+                    {% assign idx_num = forloop.index | plus: 1 %}
+                    {% capture idx_str %}0{{ idx_num }}{% endcapture %}
+                    {% include discovery/card.html item=item variant='horizontal' index_label=idx_str %}
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% elsif chapter.layout == 'broadsheet' %}
+          <div class="disc-broadsheet">
+            {% for t in chapter.items %}
+              {% assign k = t | downcase %}
+              {% assign item = by_lookup[k] %}
+              {% if item %}
+                {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+                {% include discovery/card.html item=item variant='horizontal' index_label=idx_str show_best_for=true %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% elsif chapter.layout == 'salon-asymmetric' %}
+          <div class="disc-salon-asymmetric">
+            {% for t in chapter.items %}
+              {% assign k = t | downcase %}
+              {% assign item = by_lookup[k] %}
+              {% if item %}
+                {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+                {% if forloop.first %}
+                  {% include discovery/card.html item=item variant='vertical' index_label=idx_str large_title=true media_class='disc-media--tall' compact=false %}
+                {% else %}
+                  {% include discovery/card.html item=item variant='vertical' index_label=idx_str media_class='disc-media--square' compact=true %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="disc-atelier-strip">
+            {% for t in chapter.items %}
+              {% assign k = t | downcase %}
+              {% assign item = by_lookup[k] %}
+              {% if item %}
+                {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+                {% include discovery/card.html item=item variant='vertical' index_label=idx_str borderless=true media_class='disc-media--square' show_best_for=false compact=true %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  {% endfor %}
+
+  <!-- SECTION 3: UNUSUAL DISCOVERIES -->
+  <section class="disc-section {% if ed_key == 'women' %}disc-band--parchment{% else %}disc-band--ink{% endif %}" id="unusual-discoveries" aria-labelledby="unusual-heading">
+    <div class="disc-container">
+      <div class="disc-section-head">
+        <div>
+          <span class="disc-kicker">{% if ed_key == 'women' %}Curiosities &amp; Playful Craft{% else %}Off the Obvious Path{% endif %}</span>
+          <h2 class="disc-section-title" id="unusual-heading">{% if ed_key == 'women' %}Unexpected &amp; Creative Finds{% else %}Unusual &amp; Unexpected Discoveries{% endif %}</h2>
+        </div>
+        <p class="disc-section-deck">{% if ed_key == 'women' %}Delightful detours—wind-up music boxes, architectural puzzles, and illustrated art pieces with unmistakable charm.{% else %}Conversation-starting objects with genuine craft behind the novelty—made for the hard-to-shop-for recipient.{% endif %}</p>
+      </div>
+      {% if ed_key == 'women' %}
+        <div class="disc-atelier-strip">
+          {% for t in cfg.unusual %}
+            {% assign k = t | downcase %}
+            {% assign item = by_lookup[k] %}
+            {% if item %}
+              {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+              {% include discovery/card.html item=item variant='vertical' index_label=idx_str media_class='disc-media--square' show_best_for=false compact=true %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="disc-broadsheet">
+          {% for t in cfg.unusual %}
+            {% assign k = t | downcase %}
+            {% assign item = by_lookup[k] %}
+            {% if item %}
+              {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+              {% include discovery/card.html item=item variant='horizontal' index_label=idx_str show_best_for=true %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- SECTION 4: BUDGET SPECTRUM -->
+  <section class="disc-section" id="budget-spectrum" aria-labelledby="budget-heading">
+    <div class="disc-container">
+      <div class="disc-section-head">
+        <div>
+          <span class="disc-kicker">By Budget &amp; Occasion</span>
+          <h2 class="disc-section-title" id="budget-heading">{% if ed_key == 'women' %}Under-$45 Gems &amp; Considered Keepsakes{% else %}Everyday Finds &amp; Investment Pieces{% endif %}</h2>
+        </div>
+        <p class="disc-section-deck">{% if ed_key == 'women' %}Whether you are bringing a small dinner-host token or marking a milestone birthday, every tier carries the same editorial standard.{% else %}Verified under-$45 staples paired side by side with milestone editions and enthusiast upgrades.{% endif %}</p>
+      </div>
+
+      {% if ed_key == 'men' %}
+        <div class="disc-diptych">
+          <div class="disc-diptych-col">
+            <div class="disc-subhead">
+              <span class="disc-kicker">Verified Under $45</span>
+              <h3>Thoughtful &amp; Accessible</h3>
+              <p>Sharp, well-priced picks that punch well above their tag.</p>
+            </div>
+            {% for t in cfg.affordable %}
+              {% assign k = t | downcase %}
+              {% assign item = by_lookup[k] %}
+              {% if item %}
+                {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+                {% include discovery/card.html item=item variant='horizontal' index_label=idx_str show_best_for=false %}
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="disc-diptych-col">
+            <div class="disc-subhead">
+              <span class="disc-kicker">Milestone &amp; Collector Grade</span>
+              <h3>Premium &amp; Heirloom Craft</h3>
+              <p>Substantial editions and hobby upgrades built for milestone moments.</p>
+            </div>
+            {% for t in cfg.premium %}
+              {% assign k = t | downcase %}
+              {% assign item = by_lookup[k] %}
+              {% if item %}
+                {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+                {% include discovery/card.html item=item variant='horizontal' index_label=idx_str show_best_for=false %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <div class="disc-budget-stack-group">
+          <div class="disc-subhead">
+            <span class="disc-kicker">Verified Under $45</span>
+            <h3>Small Luxuries &amp; Accessible Finds</h3>
+            <p>Refined candles, custom keychains, and daily studio pieces under $45.</p>
+          </div>
+          <div class="disc-broadsheet">
+            {% for t in cfg.affordable %}
+              {% assign k = t | downcase %}
+              {% assign item = by_lookup[k] %}
+              {% if item %}
+                {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+                {% include discovery/card.html item=item variant='horizontal' index_label=idx_str show_best_for=false %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="disc-budget-stack-group">
+          <div class="disc-subhead">
+            <span class="disc-kicker">Collector &amp; Milestone Pieces</span>
+            <h3>Considered Keepsakes ($40–$60+)</h3>
+            <p>Large-format photography books, crossbody travel bags, and lasting apparel.</p>
+          </div>
+          <div class="disc-atelier-strip">
+            {% for t in cfg.keepsakes %}
+              {% assign k = t | downcase %}
+              {% assign item = by_lookup[k] %}
+              {% if item %}
+                {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+                {% include discovery/card.html item=item variant='vertical' index_label=idx_str borderless=true media_class='disc-media--square' show_best_for=false compact=true %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- SECTION 5: SCIENCE OF GIFTS STUDIO ORIGINALS -->
+  <section class="disc-section disc-section--warm" id="studio-originals" aria-labelledby="originals-heading">
+    <div class="disc-container">
+      <div class="disc-originals-banner">
+        <div>
+          <span class="disc-kicker">Designed In-House · Official Shop</span>
+          <h2 class="disc-section-title" id="originals-heading">Science of Gifts Studio Originals</h2>
+          <p>{% if ed_key == 'women' %}Painterly drinkware, knitwear, and everyday pieces illustrated and produced exclusively for the Science of Gifts shop.{% else %}Small-run textiles and graphic apparel conceived by our own design studio—available exclusively through the Science of Gifts shop.{% endif %}</p>
+        </div>
+        <a class="disc-cta-secondary" href="https://shop.scienceofgifts.com/" target="_blank" rel="noopener">Visit Official Shop {{ icon_external }}</a>
+      </div>
+      <div class="disc-atelier-strip">
+        {% for t in cfg.originals %}
+          {% assign k = t | downcase %}
+          {% assign item = by_lookup[k] %}
+          {% if item %}
+            {% capture idx_str %}0{{ forloop.index }}{% endcapture %}
+            {% include discovery/card.html item=item variant='vertical' index_label=idx_str media_class='disc-media--square' show_best_for=false compact=true %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: INTERACTIVE PROGRESSIVE EXPLORER -->
+  <section class="disc-section" id="explorer" aria-labelledby="explorer-heading">
+    <div class="disc-container" data-discovery-explorer data-catalog-url="{{ catalog_json_url | relative_url | escape }}" data-edition-label="{{ cfg.edition_label | escape }}">
+      <div class="disc-section-head">
+        <div>
+          <span class="disc-kicker">Interactive Archive · {{ ed_catalog.size }} Verified Picks</span>
+          <h2 class="disc-section-title" id="explorer-heading">Explore the Full Curated Index</h2>
+        </div>
+        <p class="disc-section-deck">{{ cfg.explorer_deck | escape }}</p>
+      </div>
+
+      <div class="disc-explorer-panel" role="region" aria-label="Filter curated gifts">
+        <div class="disc-lens-row" role="group" aria-label="Quick discovery lenses">
+          <button type="button" class="disc-lens-btn" data-lens="all" aria-pressed="true">All Curated</button>
+          <button type="button" class="disc-lens-btn" data-lens="practical" aria-pressed="false">Practical</button>
+          <button type="button" class="disc-lens-btn" data-lens="unusual" aria-pressed="false">Unusual &amp; Creative</button>
+          <button type="button" class="disc-lens-btn" data-lens="under-45" aria-pressed="false">Under $45</button>
+          <button type="button" class="disc-lens-btn" data-lens="premium" aria-pressed="false">Premium &amp; Craft</button>
+          <button type="button" class="disc-lens-btn" data-lens="original" aria-pressed="false">Original Studio</button>
+        </div>
+
+        <div class="disc-filter-grid">
+          <div class="disc-field">
+            <label for="{{ ed_key }}-exp-interest">Interest &amp; Hobby</label>
+            <select class="disc-select" id="{{ ed_key }}-exp-interest" data-filter-interest><option value="all">All interests</option></select>
+          </div>
+          <div class="disc-field">
+            <label for="{{ ed_key }}-exp-appeal">Personality</label>
+            <select class="disc-select" id="{{ ed_key }}-exp-appeal" data-filter-appeal><option value="all">All personalities</option></select>
+          </div>
+          <div class="disc-field">
+            <label for="{{ ed_key }}-exp-gifttype">Gift Format</label>
+            <select class="disc-select" id="{{ ed_key }}-exp-gifttype" data-filter-gifttype><option value="all">All gift formats</option></select>
+          </div>
+          <div class="disc-field">
+            <label for="{{ ed_key }}-exp-budget">Budget</label>
+            <select class="disc-select" id="{{ ed_key }}-exp-budget" data-filter-budget>
+              <option value="all">Any budget</option>
+              <option value="under-25">Under $25 (Verified)</option>
+              <option value="under-45">Under $45 (Verified)</option>
+              <option value="25-50">$25 – $50 (Verified)</option>
+              <option value="50-100">$50 – $100 (Verified)</option>
+              <option value="over-100">$100+ (Verified)</option>
+              <option value="live-amazon">Live Amazon Price</option>
+            </select>
+          </div>
+          <div class="disc-field">
+            <label for="{{ ed_key }}-exp-query">Keyword</label>
+            <input type="search" class="disc-input" id="{{ ed_key }}-exp-query" data-filter-query placeholder="e.g. leather, coffee, Paris…">
+          </div>
+        </div>
+
+        <div class="disc-explorer-status">
+          <span class="disc-explorer-count" data-explorer-count role="status" aria-live="polite">Loading curated catalog…</span>
+          <div class="disc-sort-controls">
+            <label for="{{ ed_key }}-exp-sort" class="disc-kicker disc-sort-label">Sort</label>
+            <select class="disc-select disc-select--compact" id="{{ ed_key }}-exp-sort" data-filter-sort>
+              <option value="curated">Editorial Selection</option>
+              <option value="price-asc">Verified Price: Low to High</option>
+              <option value="price-desc">Verified Price: High to Low</option>
+            </select>
+            <button type="button" class="disc-reset-btn" data-explorer-reset hidden>Reset filters</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="disc-explorer-grid" data-explorer-grid></div>
+
+      <div class="disc-load-more-wrap" data-explorer-load-wrap hidden>
+        <button type="button" class="disc-load-more-btn" data-explorer-load-more>Show more discoveries</button>
+        <span class="disc-load-more-note" data-explorer-load-note></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: SPECIALIST GUIDES & EDITION SWITCH -->
+  <section class="disc-section" id="guides" aria-labelledby="related-guides-heading">
+    <div class="disc-container">
+      <div class="disc-section-head disc-section-head--compact">
+        <div>
+          <span class="disc-kicker">Deep-Dive Specialist Guides</span>
+          <h2 class="disc-section-title" id="related-guides-heading">Continue by Interest &amp; Craft</h2>
+        </div>
+        <p class="disc-section-deck">Each discovery above links back to its full editorial review inside a dedicated specialist guide.</p>
+      </div>
+      <ul class="disc-guides-grid">
+        {% for g in cfg.related_guides %}
+        <li>
+          <a class="disc-guide-card" href="{{ g.url | relative_url | escape }}">
+            <div>
+              <span class="disc-kicker">{{ g.kicker | escape }}</span>
+              <h3 class="disc-guide-title">{{ g.title | escape }}</h3>
+              <p class="disc-guide-desc">{{ g.description | escape }}</p>
+            </div>
+            <span class="disc-guide-cta">Read Guide {{ icon_arrow_right }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <aside class="disc-edition-switch" aria-label="Switch discovery edition">
+        <div>
+          <span class="disc-kicker">{{ cfg.companion.kicker | escape }}</span>
+          <h3>{{ cfg.companion.title | escape }}</h3>
+          <p>{{ cfg.companion.description | escape }}</p>
+        </div>
+        <a class="btn-editorial-primary" href="{{ cfg.companion.href | relative_url | escape }}">{{ cfg.companion.cta | escape }} {{ icon_arrow_right }}</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<dialog class="quickview-modal" data-discovery-quickview-modal aria-label="Product Quick View">
+  <div class="quickview-shell">
+    <div class="quickview-head">
+      <span class="quickview-kicker" data-qv-category></span>
+      <button type="button" class="icon-btn" data-qv-close aria-label="Close quick view">✕</button>
+    </div>
+    <div class="quickview-body">
+      <div class="quickview-photo"><img data-qv-img src="" alt=""></div>
+      <div class="quickview-content">
+        <h2 class="quickview-title" data-qv-title></h2>
+        <p class="quickview-summary" data-qv-summary></p>
+        <div class="quickview-curator">
+          <div class="quickview-curator-item"><strong>Why it Makes a Great Gift</strong><p data-qv-why></p></div>
+          <div class="quickview-curator-item"><strong>Ideal For</strong><p data-qv-ideal></p></div>
+        </div>
+        <div class="quickview-footer-bar">
+          <a class="disc-cta-primary" data-qv-cta href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+          <button type="button" class="pick-save-btn" data-save data-qv-save data-url="" data-title="" data-image=""><span>Save to shortlist</span></button>
+          <a class="text-link-arrow" data-qv-review href="#">Read full review in guide</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

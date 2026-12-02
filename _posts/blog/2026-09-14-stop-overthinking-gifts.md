@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Why You Overthink Gifts, and How to Stop" 
 search-title: "How to Avoid Overthinking Gift Decisions"
 permalink: "/avoid-overthinking-gift-decisions/"
@@ -42,6 +42,7 @@ source6: "Givi, Julian, Jeff Galak, and Christopher Y. Olivola. (2021). [The tho
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

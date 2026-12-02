@@ -1,5 +1,5 @@
 ---
-layout: product-page
+layout: unified-affiliate-product
 title:  "Japanese Style Apron For Women"
 permalink: "gifts/japanese-apron/"
 date:  2019-11-12
@@ -25,6 +25,10 @@ not-to-gift-1: Women who never cook
 not-to-gift-2: false
 not-to-gift-3: false
 excerpt: A Japanese style apron for the women in your life who love to cook. Gift them this stylish apron as a refreshing change from the regular, boring ones.
+legacy_layout: product-page
+noindex: true
+ideal_recipients: ["Women who like Japanese Culture", "Women who cook", "Chefs"]
+unsuitable_recipients: ["Women who never cook"]
 ---
 
 If you’re looking for a gift for a woman who likes to cook, then this can be an impressive gift. Japanese traditional clothing has a quality to it that makes the one wearing it feel elegant. The designs are simple yet attractive. A minimalist’s dream. While you can’t casually walk around in a kimono without getting stares this apron is cool enough to pass off as a new fashion trend in the kitchen. 

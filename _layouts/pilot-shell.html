@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% assign canonical = page.url | absolute_url %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.seo.seoTitle | escape }}</title>
+  <meta name="description" content="{{ page.seo.metaDescription | escape }}">
+  <link rel="canonical" href="{{ canonical | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.seo.metaDescription | escape }}">
+  <meta property="og:url" content="{{ canonical | escape }}">
+  <meta property="og:type" content="{{ page.ogType | default: 'article' }}">
+  {% assign image = page.heroImage | default: page.images.first %}
+  {% if image.url %}<meta property="og:image" content="{{ image.url | absolute_url | escape }}">{% endif %}
+  {% include pilot/schema.html %}
+  <link rel="stylesheet" href="{{ '/assets/pilot/astro-reference.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/pilot/pilot.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/pilot/pilot.js' | relative_url }}"></script>
+</head>
+<body class="sog-pilot bg-[#FAF9F6] text-[#24282B] font-sans">
+  <a class="pilot-skip" href="#main-content">Skip to content</a>
+  {% include pilot/header.html %}
+  {{ content }}
+  <footer class="pilot-footer border-t border-[#E3E1DB]">
+    <div class="pilot-wide"><a class="pilot-brand" href="/">Science of Gifts</a>
+    <nav aria-label="Footer"><a href="/about/">About</a><a href="/affiliate-disclosure/">Affiliate Disclosure</a><a href="/contact/">Contact</a></nav></div>
+  </footer>
+  {% include pilot/cart.html %}
+</body>
+</html>
+

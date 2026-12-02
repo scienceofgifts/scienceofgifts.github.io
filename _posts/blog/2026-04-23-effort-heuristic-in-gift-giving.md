@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "The Effort Heuristic in Gift-Giving (Why Effort Matters)" 
 search-title: "Why Effort Matters More Than Price in Gift-Giving"
 permalink: "/effort-heuristic-in-gift-giving/"
@@ -32,6 +32,7 @@ source3: "Dubé, Jean-Pierre, Xueming Luo, and Zheng Fang. [Self-signaling and p
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

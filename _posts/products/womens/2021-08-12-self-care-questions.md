@@ -1,5 +1,5 @@
 ---
-layout: product-page
+layout: unified-affiliate-product
 title:  "Self Care Questions Cards"
 permalink: "gifts/self-care-questions/"
 date:  2021-08-12
@@ -25,6 +25,10 @@ not-to-gift-1: People with serious mental issues that need professional help
 not-to-gift-2: false
 not-to-gift-3: false
 excerpt: A set of self care questions cards to gift to a friend you care about. A thoughtful gift for any woman in you life. 
+legacy_layout: product-page
+noindex: true
+ideal_recipients: ["Women who practice yoga & meditation", "Any girl who deals with anxiety", "To Moms on Mother's day"]
+unsuitable_recipients: ["People with serious mental issues that need professional help"]
 ---
 
 

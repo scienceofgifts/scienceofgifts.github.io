@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "How to Choose a Gift Someone Will Actually Use" 
 search-title: "How to Choose a Gift Someone Will Actually Use (Practical Guide)"
 permalink: "/how-to-choose-a-gift-they-will-use/"
@@ -71,6 +71,7 @@ bookmark12: A small recalibration
 bookmark12-link: "#H12"
 bookmark13: FAQ
 bookmark13-link: "#H13"
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

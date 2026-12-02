@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Please Don’t Buy the Teacher Another Mug" 
 search-title: "What to Give a Teacher (and What Not To)"
 permalink: "/teacher-gift-giving/"
@@ -30,6 +30,7 @@ source1: "Teigen, K. H., Olsen, M. V. G., & Solås, O. E. (2005). [Giver-receive
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

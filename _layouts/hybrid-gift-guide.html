@@ -1,0 +1,75 @@
+---
+layout: unified-base
+---
+<main id="main-content">
+  <header class="pilot-guide-hero">
+    <div class="pilot-wide">
+      {% include pilot/breadcrumb.html %}
+      <div class="pilot-guide-intro">
+        <div>
+          <p class="theme-kicker">Gift Guide{% if page.category %} · {{ page.category | escape }}{% endif %}</p>
+          <h1 class="theme-page-title">{{ page.title | escape }}</h1>
+          {% if page.subtitle %}<p class="theme-intro-text">{{ page.subtitle | escape }}</p>{% endif %}
+          <nav aria-label="Guide shortcuts" class="pilot-actions">
+            {% if page.quickPicks.size > 0 %}<a class="pilot-button pilot-primary" href="#quick-picks">Quick Picks →</a>{% endif %}
+            {% if page.sections.size > 0 %}<a class="pilot-button" href="#{{ page.sections.first.id | escape }}">Ranked Gifts</a>{% endif %}
+          </nav>
+          <div class="pilot-byline">{% include unified/save.html label='guide' %} {% if page.author %}<strong>{{ page.author | escape }}</strong>{% endif %}{% if page.readTimeMinutes %}<span>{{ page.readTimeMinutes }} min read</span>{% endif %}</div>
+        </div>
+        {% if page.heroImage.url %}<figure class="hybrid-hero"{% if page.hero-position %} style="--editorial-image-position: {{ page.hero-position | escape }}"{% endif %}>{% include pilot/image.html image=page.heroImage priority=true sizes="(min-width: 1024px) 40vw, 95vw" %}{% if page.heroImage.caption %}<figcaption>{{ page.heroImage.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+      </div>
+    </div>
+  </header>
+  <div class="pilot-wide pilot-guide-grid" data-save-guide>
+    <aside class="pilot-guide-sidebar">
+      <nav class="guide-desktop-nav" aria-label="On this page">
+        <p class="theme-kicker">In this guide</p>
+        {% include pilot/guide-nav.html %}
+        <div class="guide-saved"><span class="guide-saved-label">{% include pilot/astro-icon.html name='heart' %}<span>Saved in this guide</span></span><small data-guide-saved-count aria-live="polite">0</small></div>
+      </nav>
+      <details class="guide-mobile-nav">
+        <summary><strong>In this guide</strong><span><span data-guide-saved-count>0</span> saved</span></summary>
+        <nav aria-label="Guide sections">{% include pilot/guide-nav.html %}</nav>
+      </details>
+    </aside>
+    <article class="pilot-guide-article">
+      <div class="pilot-copy">{{ page.intro | markdownify }}{{ content }}</div>
+      {% if page.affiliateDisclosure %}<p class="pilot-disclosure">{{ page.affiliateDisclosure | escape }} <a href="/affiliate-disclosure/">Affiliate disclosure</a></p>{% endif %}
+      {% if page.quickPicks.size > 0 %}
+      <section id="quick-picks" class="pilot-guide-section">
+        <h2 class="theme-section-heading">Quick Picks</h2>
+        <div class="pilot-quick-picks">
+          {% for pick in page.quickPicks %}
+          <div><div class="pilot-quick-image">{% include pilot/image.html image=pick.image sizes="64px" %}</div>
+          <div><p class="theme-kicker">{{ pick.label | escape }}</p><h3 class="theme-product-title"><a href="#{{ pick.target | escape }}">{{ pick.title | escape }}</a></h3></div>
+          <p>{{ pick.reason | escape }}</p><a class="pilot-button" href="#{{ pick.target | escape }}">See pick ↓</a></div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% if page.editorsPick %}{% include pilot/recommendation.html item=page.editorsPick featured=true %}{% endif %}
+      {% for note in page.curatorNotes %}
+      <aside class="pilot-note">{% include pilot/icon.html name="note" %}<div><h2 class="theme-subsection-heading">Curator’s Note</h2><div class="pilot-copy">{{ note | markdownify }}</div></div></aside>
+      {% endfor %}
+      {% include pilot/guide-extras.html %}
+      {% for section in page.sections %}
+      <section id="{{ section.id | escape }}" class="pilot-guide-section">
+        <h2 class="theme-section-heading">{{ section.title | escape }}</h2>
+        {% if section.intro %}<div class="pilot-copy">{{ section.intro | markdownify }}</div>{% endif %}
+        {% for item in section.recommendations %}{% include pilot/recommendation.html item=item %}{% endfor %}
+      </section>
+      {% endfor %}
+      {% include pilot/comparison.html %}
+      {% if page.buyingAdvice.size > 0 %}
+      <section id="buying-advice" class="pilot-guide-section">
+        <h2 class="theme-section-heading">Buying Advice</h2>
+        {{ page.buyingAdviceIntro | markdownify }}
+        <div class="pilot-advice">{% for advice in page.buyingAdvice %}<div><h3 class="theme-subsection-heading">{{ advice.label | escape }}</h3><div class="pilot-copy">{{ advice.body | markdownify }}</div></div>{% endfor %}</div>
+      </section>
+      {% endif %}
+      {% include pilot/buyers-guide.html %}
+      {% include pilot/faq.html faqs=page.faqs %}
+      {% include pilot/related.html links=page.relatedGuides %}
+    </article>
+  </div>
+</main>

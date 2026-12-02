@@ -1,0 +1,3 @@
+{%- assign published_date = page.date-published-content | default: page.date-published | default: page.date -%}
+{%- assign modified_date = page.last_modified_at | default: page.date-content -%}
+{%- assign display_date = modified_date | default: published_date -%}

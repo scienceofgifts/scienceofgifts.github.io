@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Cash Gifts Etiquette: When To Give & When to Avoid"
 search-title: "Is It Okay to Give Cash as a Gift? The Etiquette and Meaning Behind It"
 permalink: "/is-money-a-good-gift/"
@@ -58,6 +58,7 @@ bookmark3: When is it Acceptable to Give Cash Gifts
 bookmark3-link: "#H3"
 bookmark4: Summary
 bookmark4-link: "#H4"
+legacy_layout: article
 ---
 
 <div class="quote">

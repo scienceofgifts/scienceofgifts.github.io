@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Money Can't Buy Love: How to Convey Affection Through Gifts"
 search-title: "Why Money & Gifts Can't Buy Love - Science of Gifts"
 permalink: "/gifts-cannot-buy-love/"
@@ -51,6 +51,7 @@ bookmark3: A Better Way to Give
 bookmark3-link: "#H3"
 bookmark4: Summary
 bookmark4-link: "#H4"
+legacy_layout: article
 ---
 
 <div class="quote">

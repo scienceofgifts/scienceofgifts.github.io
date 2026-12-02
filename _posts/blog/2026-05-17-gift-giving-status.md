@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "The Hidden Status Game Inside Every Gift Exchange" 
 search-title: "The Unspoken Competition Behind the Gifts You Give and Receive"
 permalink: "/gift-giving-status-psychology/"
@@ -40,6 +40,7 @@ source3: "Bulte, Erwin, Ruixin Wang, and Xiaobo Zhang, [Forced gifts: The burden
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

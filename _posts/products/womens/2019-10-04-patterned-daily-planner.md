@@ -1,5 +1,5 @@
 ---
-layout: product-page
+layout: unified-affiliate-product
 title:  "Patterned Daily Planner"
 permalink: "gifts/patterned-daily-planner/"
 date:  2019-11-12
@@ -25,6 +25,10 @@ not-to-gift-1: Messy People
 not-to-gift-2: false
 not-to-gift-3: false
 excerpt: A daily planner with a beautiful cover is a charming gift for women who are neat and organized. It’s a practical gift for a practical woman.  
+legacy_layout: product-page
+noindex: true
+ideal_recipients: ["Freelancers", "Organized women", "College students"]
+unsuitable_recipients: ["Messy People"]
 ---
 
 Some people keep daily planner. It’s a good habit to have. Order is essential to productivity and a healthy mind. Without a game plan you face chaos. A little spontaneity is important for creative inspiration but for the most part having no plan leaves you aimless and causes procrastination. 

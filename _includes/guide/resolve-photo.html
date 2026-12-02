@@ -1,0 +1,9 @@
+{% assign _photo_pick = include.pick %}
+{% assign _photo_guide_file = page.path | split: '/' | last %}
+{% assign _photo_key = _photo_guide_file | append: '::' | append: _photo_pick.id %}
+{% assign has_resolved_photo = false %}
+{% if _photo_pick.photo or _photo_pick.img or _photo_pick.imageFromProduct %}
+  {% unless site.data.unresolved_images[_photo_key] %}
+    {% assign has_resolved_photo = true %}
+  {% endunless %}
+{% endif %}

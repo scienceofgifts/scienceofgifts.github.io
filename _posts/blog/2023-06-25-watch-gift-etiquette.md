@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Why Watches Make Great Gifts - Etiquette & Cultural Meaning"
 search-title: "Watch Giving Etiquette: Why Watches Make Great Gifts"
 permalink: "/gifting-a-watch-etiquette/"
@@ -42,6 +42,7 @@ bookmark2: The Etiquette of Giving Watches in Different Cultures
 bookmark2-link: "#H2"
 bookmark3: Final Thoughts
 bookmark3-link: "#H3"
+legacy_layout: article
 ---
 
 <div class="quote">

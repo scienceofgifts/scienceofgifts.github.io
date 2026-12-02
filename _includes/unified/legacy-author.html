@@ -1,0 +1,6 @@
+<aside class="{% if include.approved %}author-colophon{% else %}legacy-author{% endif %}" aria-label="About the author">
+  <img src="{{ '/assets/dattaraj.jpg' | relative_url }}" alt="{% if include.approved %}Dattaraj Pai{% endif %}" width="{% if include.approved %}64{% else %}72{% endif %}" height="{% if include.approved %}64{% else %}72{% endif %}" loading="lazy">
+  <div>{% if include.approved %}<span class="kicker">About the Author</span>{% endif %}<h2><a rel="author" href="{{ '/about/' | relative_url }}">Dattaraj Pai</a></h2>
+  <p>I'm the founder of Science of Gifts, a website dedicated to helping people find meaningful and thoughtful gifts. With years of experience researching the psychology of gift-giving, I explore how gifts communicate emotions, strengthen relationships, and create lasting memories.</p>
+  <p>Beyond writing about gifts, I have a background in storytelling and filmmaking, which fuels my passion for exploring the cultural impact of meaningful gestures.</p></div>
+</aside>

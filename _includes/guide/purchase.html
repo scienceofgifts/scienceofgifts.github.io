@@ -1,0 +1,57 @@
+{% assign offer_pick = include.pick %}
+{% include guide/resolve-price.html pick=offer_pick %}
+{% assign single_offer = nil %}
+{% if offer_pick.retailers.size == 1 %}{% assign single_offer = offer_pick.retailers.first %}{% endif %}
+{% assign offer_url = single_offer.url | default: offer_pick.link %}
+{% assign offer_source = single_offer.name | default: offer_pick.source %}
+{% assign offer_button = single_offer.label | default: offer_pick.button %}
+{% assign offer_asin = resolved_asin %}
+{% assign offer_retailer = single_offer.retailer | default: offer_pick.source %}
+{% if offer_pick.retailers.size > 1 %}
+<div class="where-to-buy" aria-label="Where to buy this exact product">
+  {% if offer_pick.description %}<div class="gift-listing-ref where-to-buy-ref">{{ offer_pick.description | escape }}</div>{% endif %}
+  <div class="where-to-buy-head"><span class="where-to-buy-title">Where to Buy</span><span class="where-to-buy-sub">Same product · {{ offer_pick.retailers.size }} retailers</span></div>
+  <ul class="retailer-rows">
+  {% for offer in offer_pick.retailers %}
+    {% assign offer_price_label = offer.priceLabel %}
+    {% if offer_price_label == nil and offer.url contains 'shop.scienceofgifts.com' %}
+      {% assign _offer_slug = offer.url | split: '/products/' | last | split: '?' | first | split: '/' | first %}
+      {% assign offer_price_label = site.data.store_a_prices[_offer_slug].priceLabel %}
+    {% endif %}
+    <li class="retailer-row">
+      <div class="retailer-identity"><div class="retailer-name-line"><span class="retailer-name">{{ offer.name | escape }}</span>{% if offer.note %}<span class="meta-sep" aria-hidden="true">·</span><span class="retailer-note">{{ offer.note | escape }}</span>{% endif %}{% if offer_price_label %}<span class="meta-sep" aria-hidden="true">·</span><span class="retailer-price">{{ offer_price_label | escape }}</span>{% endif %}</div></div>
+      <div class="retailer-offer-actions{% if offer.asin %} guide-price-actions{% endif %}">
+        {% if offer.asin %}{% include unified/amazon-offer.html asin=offer.asin compact=true %}{% endif %}
+        {% if offer.url %}<a class="retailer-cta retailer-cta--{% if forloop.first %}primary{% else %}secondary{% endif %}" href="{{ offer.url | escape }}" rel="sponsored nofollow noopener">{% if offer.asin or offer.retailer == "amazon" %}<span{% if offer.asin %} data-amazon-cta{% endif %}>Check Price</span>{% elsif offer_price_label %}<span>{{ offer.label | default: 'View' | escape }} · {{ offer_price_label | escape }}</span>{% else %}{{ offer.label | default: 'Check Price' | escape }}{% endif %} {% include guide/icon.html name='external' %}</a>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+  </ul>
+</div>
+{% elsif offer_pick.link and offer_pick.source == 'scienceofgifts' %}
+{% assign _merch_slug = resolved_shop_url | split: '/products/' | last | split: '?' | first | split: '/' | first %}
+{% assign _merch_live = site.data.store_a_prices[_merch_slug] %}
+<div class="merch-purchase-bar" data-merch-box>
+  <div class="merch-purchase-top"><div class="gift-listing-stack"><div class="merch-origin-line"><span class="merch-origin-label">Science of Gifts Original</span>{% if resolved_price and _merch_live %}<span class="meta-sep" aria-hidden="true">·</span><span class="merch-price">{{ resolved_price | escape }}</span>{% endif %}</div>{% if offer_pick.description and include.compact != true %}<div class="gift-listing-ref">{{ offer_pick.description | escape }}</div>{% endif %}</div></div>
+  <div class="merch-actions">{% if resolved_shop_url contains 'shop.scienceofgifts.com' and _merch_live == nil %}<span class="merch-unavailable-note" role="status">Currently unavailable in official shop</span>{% else %}<a class="merch-add-btn" href="{{ resolved_shop_url | relative_url | escape }}"{% if resolved_shop_url contains '://' %} rel="noopener"{% endif %}>{% include guide/icon.html name='bag' %}<span>Shop{% if resolved_price %} · {{ resolved_price | escape }}{% endif %}</span></a>{% endif %}</div>
+</div>
+{% elsif offer_url %}
+<div class="gift-purchase-bar">
+  <div class="gift-listing-stack">
+    {% if offer_source or resolved_price or offer_asin %}
+    <div class="merch-origin-line">
+      {% if offer_source %}<span class="merch-origin-label">{{ offer_source | capitalize | escape }}</span>{% endif %}
+      {% if resolved_price %}{% if offer_source %}<span class="meta-sep" aria-hidden="true">·</span>{% endif %}<span class="merch-price">{{ resolved_price | escape }}</span>
+      {% elsif offer_asin %}{% if offer_source %}<span class="meta-sep" aria-hidden="true" hidden data-amazon-price-sep="{{ offer_asin | escape }}">·</span>{% endif %}<span class="merch-price" hidden data-amazon-price-meta="{{ offer_asin | escape }}"></span>{% endif %}
+    </div>
+    {% endif %}
+    {% if offer_pick.description and include.compact != true %}<div class="gift-listing-ref">{{ offer_pick.description | escape }}</div>{% endif %}
+  </div>
+  {% if offer_asin %}<div class="retailer-offer-actions guide-price-actions">{% include unified/amazon-offer.html asin=offer_asin compact=true %}{% endif %}
+  <a class="gift-buy-cta" href="{{ offer_url | relative_url | escape }}" rel="sponsored nofollow noopener">
+    <span{% if offer_asin %} data-amazon-cta{% endif %}>{% if offer_asin or offer_retailer == "amazon" %}Check Price{% elsif resolved_price %}{% if offer_button %}{{ offer_button | escape }}{% elsif offer_source %}View on {{ offer_source | capitalize | escape }}{% else %}Check Price{% endif %} · {{ resolved_price | escape }}{% elsif offer_button %}{{ offer_button | escape }}{% else %}Check Price{% endif %}</span>
+    {% include guide/icon.html name='external' %}
+  </a>
+  {% if offer_asin %}</div>{% endif %}
+</div>
+{% endif %}

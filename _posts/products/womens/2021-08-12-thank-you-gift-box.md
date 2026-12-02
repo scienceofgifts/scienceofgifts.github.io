@@ -1,5 +1,5 @@
 ---
-layout: product-page
+layout: unified-affiliate-product
 title:  "Thank You Gift Box"
 permalink: "gifts/thank-you-gift-box/"
 date:  2021-08-12
@@ -11,7 +11,7 @@ img: thank-you-gift-box
 alt-text: Gift Box
 newsletter: false
 suggested: true
-buy-link-etsy: https://www.awin1.com/cread.php?awinmid=10690&awinaffid=646091&ued=https%3A%2F%2Fwww.etsy.com%2Flisting%2F661278750%2Fthank-you-gift-box-for-friend-thank-you
+buy-link-etsy: https://www.etsy.com/listing/661278750/thank-you-gift-box-for-friend-thank-you
 buy-text: Shop Now
 share-option: true
 tags: [ products, womens, gift box, friends, mothers day]
@@ -25,6 +25,10 @@ not-to-gift-1: People who don't own a bathtub
 not-to-gift-2: false
 not-to-gift-3: false
 excerpt: A lovely gift set you can gift to any dear friend who enjoys a relaxing bath. This gift is a great way of saying thank you.
+legacy_layout: product-page
+noindex: true
+ideal_recipients: ["Any loving friend who loves a good bath", "To Mom on Mother's day"]
+unsuitable_recipients: ["People who don't own a bathtub"]
 ---
 
 We come across people in our lives who say things they don't really mean. Words have their place but if not followed through by actions they lose their meaning. It doesn't take much effort to utter a few words of gratitude while never doing anything meaningful. 

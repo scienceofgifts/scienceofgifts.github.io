@@ -1,0 +1,19 @@
+{%- assign pick = include.pick -%}
+{%- assign destination = pick.link | strip -%}
+{%- assign cta = pick.buy-text | default: pick.source -%}
+<div class="item recommendation-card">
+  {% if destination != '' %}<a class="recommendation-body" href="{{ destination | escape }}"{% if pick.source != 'scienceofgifts' %} rel="nofollow"{% endif %}>{% else %}<div class="recommendation-body">{% endif %}
+    {% if pick.img %}
+      <span class="item-img"><picture>
+        <source srcset="{{ pick.img | prepend: '/assets/' | append: '.webp' | relative_url }}" type="image/webp">
+        <img src="{{ pick.img | prepend: '/assets/' | append: '.jpg' | relative_url }}" alt="{{ pick.img-alt | escape }}" width="260" height="260" loading="lazy">
+      </picture></span>
+    {% endif %}
+    <div class="item-click">
+      {% if include.show_product and pick.product %}<strong>{{ pick.product }}</strong>{% endif %}
+      {% if include.show_price and pick.buy-text %}<span class="recommendation-price">{{ pick.buy-text | split: "|" | last | strip }}</span>{% endif %}
+      {% if pick.description %}<div class="item-link">{{ pick.description }}{% if include.show_source and pick.source %} - {{ pick.source | capitalize }}.com{% endif %}</div>{% endif %}
+      {% if destination != '' %}<span class="buy-button">{% include buy-button-text.html -%}{{ cta | capitalize }}</span>{% endif %}
+    </div>
+  {% if destination != '' %}</a>{% else %}</div>{% endif %}
+</div>

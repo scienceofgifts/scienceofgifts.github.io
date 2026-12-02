@@ -1,5 +1,5 @@
 ---
-layout: product-page
+layout: unified-affiliate-product
 title:  "Paris Themed Music Box"
 permalink: "gifts/paris-music-box/"
 date:  2019-11-12
@@ -25,6 +25,10 @@ not-to-gift-1: Women who hate cliches
 not-to-gift-2: false
 not-to-gift-3: false
 excerpt: This Eiffel Tower themed music box is a romantic gift you can gift a girlfriend or wife. A woman will adore this seductive gesture. 
+legacy_layout: product-page
+noindex: true
+ideal_recipients: ["Women who love Paris", "Girlfriend or Wife"]
+unsuitable_recipients: ["Women who hate cliches"]
 ---
 The Eiffel Tower has been a symbol of romance at its most romantic for women all over the world. Movies have romanticized it for decades. 
 

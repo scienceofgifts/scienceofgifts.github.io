@@ -1,0 +1,26 @@
+{% capture pick_links %}
+{% for item in picks %}
+<li><a href="#{{ item.id | escape }}"><span class="rail-index-num">{{ item.rank | prepend: '0' | slice: -2, 2 }}</span><span>{{ item.headline | escape }}</span></a></li>
+{% endfor %}
+{% endcapture %}
+{% capture sections %}
+{% if editorial.editorsPick %}editors-pick|Editor’s Pick{% endif %};
+{% if editorial.quickPicks.items.size > 0 %}quick-picks|Quick Picks{% endif %};
+{% if editorial.recipients.size > 0 %}browse-recipients|Browse by Recipient{% endif %};
+{% if picks.size > 0 %}{{ picks.first.id }}|Curated Picks ({{ picks.size }}){% endif %};
+{% if page.approved_buyer %}{{ page.approved_buyer.id }}|Buyer’s Guide{% endif %};
+{% if page.approved_final_title %}H3|{{ page.approved_final_title }}{% endif %};
+{% if page.approved_faq_id %}{{ page.approved_faq_id }}|FAQ{% endif %}
+{% endcapture %}
+{% assign sections = sections | split: ';' %}
+{% assign section_index = 0 %}
+{% capture guide_links %}{% for section in sections %}{% assign nav = section | strip | split: '|' %}{% if nav.size == 2 %}<li><a href="#{{ nav.first | escape }}">{{ nav.last | escape }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+{% capture rail_links %}
+{% for section in sections %}
+  {% assign nav = section | strip | split: '|' %}
+  {% if nav.size == 2 %}
+    {% assign section_index = section_index | plus: 1 %}
+    <li><a href="#{{ nav.first | escape }}"><span class="rail-index-num">{{ section_index | prepend: '0' | slice: -2, 2 }}</span><span>{{ nav.last | escape }}</span></a></li>
+  {% endif %}
+{% endfor %}
+{% endcapture %}

@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "The Case for Upgrading Everyday Items as Gifts" 
 search-title: "Why Upgrading Everyday Items Makes Such Good Gifts"
 permalink: "/upgrading-everyday-items-as-gifts/"
@@ -69,6 +69,7 @@ bookmark12: A small recalibration
 bookmark12-link: "#H12"
 bookmark13: FAQ
 bookmark13-link: "#H13"
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

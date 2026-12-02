@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Finding the Ideal Decor Gift: A Thoughtful Approach"
 search-title: "The Guide to Picking Perfect Decor Gifts - Science of Gifts"
 permalink: "/how-to-pick-decor-gifts/"
@@ -60,6 +60,7 @@ bookmark7: Respect Their Preferences
 bookmark7-link: "#H7"
 bookmark8: Final Thoughts
 bookmark8-link: "#H8"
+legacy_layout: article
 ---
 
 <div class="quote">

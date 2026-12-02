@@ -1,5 +1,5 @@
 ---
-layout: list-article
+layout: unified-article
 title:  "The Psychology of Aesthetics & Perception in Gift Giving"
 search-title: "Why Presentation Matters: The Psychology of Gift Aesthetics & Perception"
 permalink: "/gift-perception/"
@@ -29,6 +29,7 @@ a2-link: "#H2"
 q3: Does Price Matter way too Much?
 a3: Economists have long been puzzling over the strange nature of gift exchange.
 a3-link: "#H3"
+legacy_layout: list-article
 ---
 
 <div class="quote">

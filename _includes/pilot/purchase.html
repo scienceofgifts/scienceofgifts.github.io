@@ -1,0 +1,65 @@
+{% assign purchase_product = include.product | default: page %}
+{% assign purchase_id = include.id | default: "purchase" %}
+<section id="{{ purchase_id | escape }}" class="pilot-purchase" data-purchase data-slug="{{ purchase_product.storefrontSlug | escape }}" aria-labelledby="{{ purchase_id | escape }}-title">
+  <h2 class="sr-only" id="{{ purchase_id | escape }}-title">Price, options, and purchase</h2>
+  <div class="pilot-price-row">
+    <p class="pilot-price" data-price>{{ purchase_product.commerceSnapshot.priceLabel | escape }}</p>
+    <span class="pilot-price-badge">Listed price</span>
+  </div>
+  <p class="pilot-meta-line">
+    {% if purchase_product.vendor %}<span>{{ purchase_product.vendor | escape }} <span aria-hidden="true">·</span></span>{% endif %}
+    <span class="pilot-muted" data-availability>Select your options for live availability.</span>
+  </p>
+  {% assign colors = purchase_product.commerceSnapshot.variants | map: 'color' | uniq %}
+  {% assign sizes = purchase_product.commerceSnapshot.variants | map: 'size' | uniq %}
+  {% if colors.size > 0 or sizes.size > 0 %}
+  <div class="pilot-variants-group">
+    {% if colors.size == 1 %}
+    <p class="pilot-single-option">
+      <strong>Color</strong> {{ colors.first | escape }}
+      <input type="radio" name="{{ purchase_id | escape }}-color" data-store-option="color" value="{{ colors.first | escape }}" checked class="sr-only">
+    </p>
+    {% elsif colors.size > 1 %}
+    <fieldset data-options="color">
+      <legend>Color<span class="pilot-option-state" data-option-label="color"> (Select)</span></legend>
+      <div class="pilot-options">
+      {% for color in colors %}<label><input type="radio" name="{{ purchase_id | escape }}-color" data-store-option="color" value="{{ color | escape }}"><span>{{ color | escape }}</span></label>{% endfor %}
+      </div>
+    </fieldset>
+    {% endif %}
+    {% if sizes.size == 1 %}
+    <p class="pilot-single-option">
+      <strong>Size</strong> {{ sizes.first | escape }}
+      <input type="radio" name="{{ purchase_id | escape }}-size" data-store-option="size" value="{{ sizes.first | escape }}" checked class="sr-only">
+    </p>
+    {% elsif sizes.size > 1 %}
+    <fieldset data-options="size">
+      <legend>Size<span class="pilot-option-state" data-option-label="size"> (Select)</span></legend>
+      <div class="pilot-options">
+      {% for size in sizes %}<label><input type="radio" name="{{ purchase_id | escape }}-size" data-store-option="size" value="{{ size | escape }}"><span>{{ size | escape }}</span></label>{% endfor %}
+      </div>
+    </fieldset>
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="pilot-quantity-row">
+    <label for="{{ purchase_id | escape }}-quantity">Quantity</label>
+    <div class="pilot-stepper">
+      <button type="button" data-quantity-minus aria-label="Decrease quantity">{% include pilot/astro-icon.html name='minus' %}</button>
+      <input id="{{ purchase_id | escape }}-quantity" data-quantity type="number" min="1" max="10" value="1" inputmode="numeric">
+      <button type="button" data-quantity-plus aria-label="Increase quantity">{% include pilot/astro-icon.html name='plus' %}</button>
+    </div>
+  </div>
+  <div class="profile-purchase-actions">
+    <button type="button" data-add disabled class="pilot-button pilot-primary">{% include pilot/icon.html name="bag" %} <span>Add to Cart</span></button>
+    {% if site.data.website.features.saved %}
+    <button type="button" class="pilot-save-btn" data-save data-title="{{ purchase_product.title | escape }}" data-url="{{ purchase_product.url | relative_url }}" aria-label="Save Gift" aria-pressed="false">{% include pilot/astro-icon.html name='heart' %}<span>Save Gift</span></button>
+    {% endif %}
+  </div>
+  <script type="application/json" data-variant-options>{{ purchase_product.commerceSnapshot.variants | jsonify | replace: "<", "\u003c" }}</script>
+  <p data-purchase-status role="status" class="pilot-status"></p>
+  <div class="pilot-purchase-caption">
+    <p>Price and availability can change.</p>
+    <p>Science of Gifts merchandise.</p>
+  </div>
+</section>

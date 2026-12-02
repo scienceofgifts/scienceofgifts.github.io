@@ -1,0 +1,22 @@
+{% if include.approved %}
+<section class="newsletter-band" aria-labelledby="legacy-newsletter-title">
+  <span class="kicker">Weekly Dispatch</span>
+  <h2 id="legacy-newsletter-title">Sign up to become a better gifter</h2>
+  <p>Get expert gift ideas, exclusive deals, and thoughtful gifting tips delivered weekly to your inbox.</p>
+  <form method="POST" action="https://formspree.io/scienceofgifts@gmail.com">
+    <input type="hidden" name="_next" value="{{ page.url | absolute_url | escape }}">
+    <label class="sr-only" for="editorial-newsletter-email">Email address</label>
+    <div class="newsletter-form-row"><input id="editorial-newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit" class="btn-editorial-primary">Subscribe</button></div>
+    <p class="newsletter-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+{% else %}
+<section class="legacy-newsletter" aria-labelledby="legacy-newsletter-title">
+  <div><h2 id="legacy-newsletter-title">Sign up to become a better gifter</h2><p>Get expert gift ideas, exclusive deals, and thoughtful gifting tips delivered weekly to your inbox.</p></div>
+  <form method="POST" action="https://formspree.io/scienceofgifts@gmail.com">
+    <input type="hidden" name="_next" value="{{ page.url | absolute_url | escape }}">
+    <label class="sr-only" for="editorial-newsletter-email">Email address</label>
+    <div><input id="editorial-newsletter-email" name="email" type="email" autocomplete="email" placeholder="Email address" required><button type="submit" class="pilot-button pilot-primary">Subscribe</button></div>
+  </form>
+</section>
+{% endif %}

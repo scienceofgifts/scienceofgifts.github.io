@@ -1,0 +1,32 @@
+{% capture alternatives %}
+{% for alternative in include.pick.similarPicks %}
+  {% assign match = picks | where: 'id', alternative.target | first %}
+  {% if match == nil and alternative.target == 'editors-pick' %}
+    {% assign match = picks | where: 'id', editorial.editorsPick.anchorId | first %}
+  {% endif %}
+  {% if match %}
+  <li class="alt-product-card">
+    <a class="alt-product-link" href="#{{ match.id | escape }}">
+      {% include guide/resolve-photo.html pick=match %}
+      {% if has_resolved_photo %}<span class="alt-product-thumb">{% include guide/photo.html pick=match %}</span>{% endif %}
+      <span class="alt-product-copy">
+        <strong>{{ match.headline | escape }}</strong>
+        {% if alternative.note %}<span class="alt-product-note">{{ alternative.note | escape }}</span>{% endif %}
+        <span class="alt-product-foot">
+          {% include guide/resolve-price.html pick=match %}
+          {% if match.source %}<span class="alt-product-meta">{% if match.source == 'scienceofgifts' %}Science of Gifts Shop{% else %}{{ match.source | capitalize }}{% endif %}{% if resolved_price %} · {{ resolved_price | escape }}{% elsif resolved_asin %}<span hidden data-amazon-price-sep="{{ resolved_asin | escape }}"> · </span><span hidden data-amazon-price-meta="{{ resolved_asin | escape }}"></span>{% endif %}</span>{% endif %}
+          <span class="alt-product-action">Jump to pick {% include guide/icon.html name='arrowRight' %}</span>
+        </span>
+      </span>
+    </a>
+  </li>
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign alternatives = alternatives | strip %}
+{% if alternatives != '' %}
+<aside class="similar-alternatives" aria-label="Similar alternative products">
+  <div class="similar-alternatives-head"><span class="similar-alternatives-title">Similar Alternatives</span><span class="similar-alternatives-sub">Different products worth considering</span></div>
+  <ul class="similar-alternatives-grid">{{ alternatives }}</ul>
+</aside>
+{% endif %}

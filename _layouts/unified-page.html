@@ -1,0 +1,7 @@
+---
+layout: unified-base
+---
+<main id="main-content" class="sog-legacy"><article>
+  {% unless content contains '<h1' %}<h1>{{ page.title | default: 'Affiliate Disclosure' | escape }}</h1>{% endunless %}
+  <div class="body">{{ content }}</div>
+</article></main>

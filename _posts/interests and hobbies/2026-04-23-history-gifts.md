@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "How to Choose a Gift for a History Buff (That They’ll Actually Use)"
 home-title: "How to Choose a Gift for a History Buff (That They’ll Actually Use)"
 search-title: "How to Choose a Gift for a History Buff"
@@ -27,6 +27,7 @@ display-excerpt: History lovers rarely want the same thing—and they almost cer
 featured-image: true
 
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

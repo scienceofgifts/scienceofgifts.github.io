@@ -1,8 +1,12 @@
+{% if page.layout == 'unified-article' or page.layout == 'unified-affiliate-guide' %}
+{% include post-article-new.html %}
+{% else %}
 {% include author-bio.html %}
 <div class="newsletter">
 	{% if page.newsletter %}{% include newsletter.html %}{% endif %}
 </div>
 {% include related-gifts-posts.html %}
+{% endif %}
 
 
      

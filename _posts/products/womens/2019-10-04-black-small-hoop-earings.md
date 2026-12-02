@@ -1,5 +1,5 @@
 ---
-layout: product-page
+layout: unified-affiliate-product
 title:  "Small Hoop Earrings"
 permalink: "gifts/black-small-hoop-earrings/"
 date:  2019-11-12
@@ -11,7 +11,7 @@ img: small-hoop-earrings
 alt-text: Eaarings
 newsletter: false
 suggested: true
-buy-link-etsy: https://www.awin1.com/cread.php?awinmid=10690&awinaffid=646091&ued=https%3A%2F%2Fwww.etsy.com%2Flisting%2F493652915%2Fsmall-hoop-earrings-huggie-hoops
+buy-link-etsy: https://www.etsy.com/listing/493652915/small-hoop-earrings-huggie-hoops
 buy-text: Shop Now
 share-option: true
 tags: [gifts, products, womens]
@@ -25,6 +25,10 @@ not-to-gift-1: Women who prefer formal jewelry
 not-to-gift-2: false
 not-to-gift-3: false
 excerpt: A perfect gift for women who love minimalistic jewelry. Impress them with these handmade black hoop earrings. 
+legacy_layout: product-page
+noindex: true
+ideal_recipients: ["Women who wear minimalistic jewelry", "College girls", "Artists"]
+unsuitable_recipients: ["Women who prefer formal jewelry"]
 ---
 
 Most men think that finding a gift for a woman is complicated. But all you really have to do is find something they feel is a romantic gesture. 

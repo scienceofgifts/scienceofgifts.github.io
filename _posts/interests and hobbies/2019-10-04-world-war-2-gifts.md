@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Beyond the Battles: What Actually Fascinates a World War II History Buff"
 home-title:  "What Actually Fascinates a World War II History Buff"
 search-title: "What Actually Fascinates a World War II History Buff"
@@ -22,6 +22,7 @@ alt-text: world war 2 gifts graphic
 tags: [collections, ww2, war, interest, history]
 excerpt:  Explore what fascinates World War II history buffs beyond famous battles, from military aviation and Churchill's leadership to wartime propaganda and Bletchley Park intelligence  
 display-excerpt:  From Spitfires and grand strategy to Bletchley Park codebreakers, no two World War II enthusiasts are alike. Discover the three types of WWII history buffs and what actually draws them to the era.
+legacy_layout: gift-guide
 ---
 <div class="quote">
 	<div class="first-line">

@@ -1,0 +1,228 @@
+men:
+  page_slug: discovery-men
+  edition_label: Gifts for Men
+  kicker: "Editorial Discovery · Men's Edition"
+  title: "Curated Gifts for Men — Monograph & Craft"
+  deck: "An opinionated, editorial survey of the finest gifts across sound, workshop craft, cocktail culture, cinema, and studio originals—every piece linked to its full review."
+  hero_spotlight: "Pink Floyd: All The Songs"
+  hero_ledger:
+    - label: Everyday Carry
+      title: "Bellroy Hide & Seek Wallet"
+    - label: Listening Room
+      title: "Marshall Portable Speaker"
+    - label: Sim & Flight
+      title: "Logitech G Saitek Pro Flight Yoke System"
+  editors_lead: "Bellroy Hide & Seek Wallet"
+  editors_dossier:
+    - "Abe Lincoln 'Good Books Build Character' WPA Poster"
+    - "Logitech G Saitek Pro Flight Yoke System"
+    - "New Orleans Cocktails by Sarah Baird"
+    - "Marshall Portable Speaker"
+    - "A History of Hawaii"
+  chapters:
+    - id: chapter-sound
+      num: Chapter I
+      title: "Sound, Vinyl & Listening Rooms"
+      deck: "Monograph box sets, tactile leather studio carry, and warm analog-minded objects built for serious listeners."
+      layout: split
+      items:
+        - "Bob Dylan: The Original Mono Recordings (9-CD Box Set)"
+        - "Leather Drum Stick Case"
+        - "Amazon Echo Pop Smart Speaker"
+        - "Personalized Sheet Music Leather Print"
+    - id: chapter-workshop
+      num: Chapter II
+      title: "Workshop, Carry & Everyday Craft"
+      deck: "Durable, no-nonsense tools and shop essentials chosen for ergonomics, longevity, and daily utility."
+      layout: broadsheet
+      items:
+        - "3M WorkTunes Connect Wireless Hearing Protector"
+        - "101 Piece Magnetic Screwdriver Set"
+        - "Mechanic Stool"
+        - "Personalized Spanner Keychain"
+    - id: chapter-spirits
+      num: Chapter III
+      title: "Spirits, Table & Late-Night Rituals"
+      deck: "Cocktail literature, quiet tea rituals, and handsome vessels meant to anchor a home bar or study."
+      layout: salon-asymmetric
+      items:
+        - "Paris Cocktails, Second Edition"
+        - "Police Officer Globe Decanter"
+        - "Jerry Can Shaped Flask"
+        - "Japanese Design Tea Pot And Cups"
+    - id: chapter-study
+      num: Chapter IV
+      title: "Cinema, Strategy & The Collector’s Study"
+      deck: "Archival film correspondence, tactile heirloom chess sets, and deep-dive nonfiction for unhurried weekends."
+      layout: atelier
+      items:
+        - "The Real Charlie Chaplin [DVD]"
+        - "Letters from Hollywood"
+        - "HPL American Civil War Generals Chess Set"
+        - "The Crime Book"
+  unusual:
+    - "9-in-1 Wooden Brain Teaser Puzzle Set"
+    - "Catch Co Mystery Tackle Box (Bass Fishing Kit)"
+    - "Motorcycle Chain Ashtray"
+    - "Metallica: Master of Puppets Tankard Mug"
+  affordable:
+    - "Wrench Key Rack"
+    - "High Five Heavy Duty Backpack"
+    - "Wolf Geometric Wall Art"
+    - "Super Mechanic Cotton T-Shirt"
+  premium:
+    - "Wild Elephants Photobook"
+    - "Attack on Titan: The Last Stand Board Game"
+    - "Car Themed Wrist Watch"
+    - "Racing Seats"
+  originals:
+    - "Greek Mythology Trident Emblem Luxury Throw"
+    - "Lone Star Focus Premium Hoodie"
+    - "Soccer Crest Hoodie"
+    - "I Make Stuff Up T-shirt"
+  explorer_deck: "Filter the full verified men’s archive by interest, personality, format, or budget—revealed progressively at your own pace."
+  companion:
+    kicker: Companion Edition
+    title: Explore Gifts for Women
+    description: "Browse our Atelier edition spanning literary salons, travel keepsakes, artisan jewelry, and mindful rituals."
+    href: /gifts-for-women/
+    cta: "Open Women’s Edition"
+  related_guides:
+    - kicker: Hands-On Craft
+      title: Gifts for Mechanics
+      description: "Shop-tested tools, clever garage accessories, and durable gear built for grease and daily work."
+      url: /gifts-for-mechanics/
+    - kicker: Travel & Culture
+      title: The Best Gifts for Paris Lovers
+      description: "Books, cocktail editions, and original design pieces rooted in Parisian craft and architecture."
+      url: /paris-themed-gifts/
+    - kicker: Collector Edition
+      title: Dinosaur Lover Gift Guide
+      description: "Original studio apparel, illustrated books, and fossil-inspired picks across every age."
+      url: /dinosaur-gifts/
+    - kicker: Motorsport
+      title: Racing & Motorsport Gifts
+      description: "Cockpit hardware, track-inspired timepieces, and enthusiast collectibles."
+      url: /racing-gifts/
+    - kicker: Outdoors
+      title: Fisherman Gift Guide
+      description: "Field-ready tackle kits, lake essentials, and practical weekend gear."
+      url: /fisherman-gifts/
+    - kicker: Music & Audio
+      title: Gifts for Guitar Players & Musicians
+      description: "Studio companions, music history volumes, and personalized performance pieces."
+      url: /gifts-for-guitar-players/
+
+women:
+  page_slug: discovery-women
+  edition_label: Gifts for Women
+  kicker: "Editorial Discovery · Women's Edition"
+  title: "Curated Gifts for Women — Salon & Atelier"
+  deck: "An editorial collection of thoughtful gifts across literary salons, architectural travel, artisan keepsakes, and studio originals—every piece linked to its full review."
+  hero_lead: "Paris Themed Watercolor Style Backpack"
+  hero_vignettes:
+    - label: Artisan Keepsake
+      title: "Custom Name Stethoscope Necklace"
+    - label: Culinary Salon
+      title: "My Paris Kitchen"
+  editors_top_pair:
+    - "Custom Name Stethoscope Necklace"
+    - "My Paris Kitchen"
+  editors_folio:
+    - "Eiffel Tower Personalized Jewelry Dish"
+    - "Dog Lover Keepsake Box"
+    - "The Little Museums of Paris"
+    - "Eiffel Tower Themed Necklace"
+  chapters:
+    - id: chapter-travel
+      num: Chapter I
+      title: "Travel, Architecture & City Keepsakes"
+      deck: "Illustrated monographs, architectural essays, and etched glassware celebrating places that stay with you."
+      layout: split-reverse
+      items:
+        - "Paris in Color by Nichole Robertson"
+        - "Paris by Design"
+        - "Streets of Paris"
+        - "Paris Skyline Glass"
+    - id: chapter-literary
+      num: Chapter II
+      title: "Literary Salon & The Writing Desk"
+      deck: "Tactile notebooks, sculptural bookends, and compelling narrative nonfiction for dedicated readers and writers."
+      layout: salon-asymmetric
+      items:
+        - "Eiffel Tower Notebook"
+        - "Eiffel Tower Bookends"
+        - "Elephant Company"
+        - "Learn French with Short Stories"
+    - id: chapter-atelier
+      num: Chapter III
+      title: "Artisan Objects, Textiles & Studio Decor"
+      deck: "Woven throws, carved candle holders, and personalized leather prints chosen for warmth and visual calm."
+      layout: broadsheet
+      items:
+        - "Shigen Art Reversible Woven Throw Blanket with Tassels"
+        - "Elephants Love Candle Holder Statue"
+        - "Personalized Sheet Music Leather Print"
+        - "Ed Sheeran: A Visual Journey Paperback"
+    - id: chapter-rituals
+      num: Chapter IV
+      title: "Kitchen, Tea & Mindful Rituals"
+      deck: "Japanese tea service, recipe companions, and unhurried evening rituals built around hospitality and rest."
+      layout: atelier
+      items:
+        - "Japanese Design Tea Pot And Cups"
+        - "Tasting Paris - Recipe Book"
+        - "Yoga Dice"
+        - "New Orleans Cocktails by Sarah Baird"
+  unusual:
+    - "Eiffel Tower Themed Music Box"
+    - "Paris Model Puzzle"
+    - "Mudpuppy Dinosaurs Illuminated 500-Piece Puzzle"
+    - "Beach Themed Wall Clock"
+  affordable:
+    - "Paris Art Themed Candle"
+    - "Personalized Sea Turtle Monogram Keychain"
+    - "Eiffel Tower Laptop Sleeve"
+    - "French Flash Cards"
+  premium:
+    - "Wild Elephants Photobook"
+    - "Traveler Themed Crossbody Bag"
+    - "Paris is Always a Good Idea Hoodie"
+    - "Letters from Hollywood"
+  originals:
+    - "Van Gogh Style Paris Water Bottle"
+    - "Paris Themed Tumbler"
+    - "Dinosaur Themed Knitted Cardigan"
+    - "Panda Feelings Sweatshirt"
+  explorer_deck: "Filter the verified women’s archive by interest, personality, format, or price—revealed progressively at your own pace."
+  companion:
+    kicker: Companion Edition
+    title: Explore Gifts for Men
+    description: "Browse our Monograph edition spanning listening rooms, workshop craft, spirits, cinema, and studio originals."
+    href: /gifts-for-men/
+    cta: "Open Men’s Edition"
+  related_guides:
+    - kicker: City & Culture
+      title: The Best Gifts for Paris Lovers
+      description: "Our signature hybrid guide pairing Parisian design books, Etsy keepsakes, and original Science of Gifts pieces."
+      url: /paris-themed-gifts/
+    - kicker: Original Studio
+      title: Dinosaur Lover Gift Guide
+      description: "Thoughtful books, puzzles, and studio-designed pieces for curious minds."
+      url: /dinosaur-gifts/
+    - kicker: Craft & Tea
+      title: Japanese Gifts & Objects
+      description: "Ceramics, tea rituals, and design-forward everyday essentials inspired by Japanese craft."
+      url: /japanese-gifts/
+    - kicker: Literary Salon
+      title: Gifts for Aspiring Writers
+      description: "Notebooks, desk companions, and reference volumes that honor a daily writing practice."
+      url: /gifts-for-aspiring-writers/
+    - kicker: Bookish Picks
+      title: Gifts for Dedicated Readers
+      description: "Bookends, literary candles, and editions made for long reading weekends."
+      url: /gifts-for-readers/
+    - kicker: Mindful Living
+      title: Yoga Teacher & Wellness Gifts
+      description: "Grounded, restorative objects designed for studio practice and quiet routines."
+      url: /yoga-teacher-gifts/

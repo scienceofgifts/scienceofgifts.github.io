@@ -1,0 +1,1410 @@
+[
+  {
+    "batch": "batch-00",
+    "guideFilename": "2015-12-09-cool-gifts-for-men.md",
+    "productId": "gopro-hero13-black",
+    "originalProductName": "GoPro Hero11 Black",
+    "replacementProductName": "GoPro HERO13 Black",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0DCQVQDQ7",
+    "replacementAsin": "B0DCQVQDQ7",
+    "existingLocalImagePath": "/assets/gopro-hero11.jpg",
+    "directProductImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/GoPro_H%C3%A9ro_13_Black_-_01.jpg",
+    "imageSourcePage": "https://gopro.com/en/us/shop/cameras/learn/hero13black/CHDHX-131-master.html",
+    "recommendedImageAltText": "Front view of a GoPro HERO13 Black mounted on a flexible tripod",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2015-12-09-cool-gifts-for-men.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/gopro-hero13-black.jpg",
+    "acquiredImageSourcePage": "https://commons.wikimedia.org/wiki/File:GoPro_H%C3%A9ro_13_Black_-_01.jpg",
+    "imageCredit": "François de Dijon",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedBytes": 43994,
+    "imageChanges": "Resized to 1200 pixels on the longest edge and optimized as JPEG.",
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-00",
+    "guideFilename": "2015-12-09-cool-gifts-for-men.md",
+    "productId": "bose-noise-canceling-headset",
+    "originalProductName": "Bose QuietComfort 45 Bluetooth Wireless Noise Cancelling Headphones - Triple Black",
+    "replacementProductName": "Bose QuietComfort Headphones (Black)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0CCZ26B5V",
+    "replacementAsin": "B0CCZ26B5V",
+    "existingLocalImagePath": "/assets/bose-gaming-headphones.jpg",
+    "directProductImageUrl": "https://assets.bosecreative.com/transform/d32821dc-7ff9-43ab-a879-5f3f1e449c41/QCHLE25_Sandstone_001_RightFacing_RGB?quality=100&io=width:816,height:667,transform:fit",
+    "imageSourcePage": "https://www.bose.com/p/headphones/quietcomfort-acoustic-noise-cancelling-headphones/QC-HEADPHONEARN.html",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2015-12-09-cool-gifts-for-men.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/bose-noise-canceling-headset.png",
+    "verifiedBytes": 191575,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-00",
+    "guideFilename": "2015-12-09-cool-gifts-for-men.md",
+    "productId": "marshall-emberton-speaker",
+    "originalProductName": "Marshall Emberton Bluetooth Portable Speaker - Black",
+    "replacementProductName": "Marshall Emberton III Portable Bluetooth Speaker (Black and Brass)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0DDCJMDJC",
+    "replacementAsin": "B0DDCJMDJC",
+    "existingLocalImagePath": "/assets/marshall-emberton-speaker.jpg",
+    "directProductImageUrl": "https://images.ctfassets.net/javen7msabdh/Fttl4DrU7xxpEqrPBRiRB/58175527eaf6b1c3a114bfd04e5bbc9b/emberton-iii-blackandbrass-front-desktop.jpeg",
+    "imageSourcePage": "https://www.marshall.com/us/en/product/emberton-iii?pid=1009767",
+    "recommendedImageAltText": "",
+    "sharedDependency": true,
+    "usedInPosts": [
+      "2015-12-09-cool-gifts-for-men.md",
+      "2023-06-13-fisherman-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/marshall-emberton-speaker.jpg",
+    "verifiedBytes": 370595,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-00",
+    "guideFilename": "2015-12-09-paris-themed-gifts.md",
+    "productId": "pick-17",
+    "originalProductName": "Paris Cocktails Book (2015 First Edition)",
+    "replacementProductName": "Paris Cocktails, Second Edition",
+    "replacementProductUrl": "https://www.amazon.com/dp/1646433017/",
+    "replacementAsin": "1646433017",
+    "existingLocalImagePath": "/assets/paris-cocktails-book.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.target.com/p/paris-cocktails-second-edition-city-cocktails-by-doni-belau-hardcover/-/A-89169986",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 429"
+  },
+  {
+    "batch": "batch-01-03",
+    "guideFilename": "2019-10-01-dog-gifts.md",
+    "productId": "dog-camera",
+    "originalProductName": "Furbo Dog Camera (Original Fixed-Angle Model, B01FXC7JWQ)",
+    "replacementProductName": "Furbo 360° Dog Camera",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0BWN22T25/",
+    "replacementAsin": "B0BWN22T25",
+    "existingLocalImagePath": "/assets/furbo-dog-camera.jpg",
+    "directProductImageUrl": "https://cdn.shopify.com/s/files/1/1362/5949/files/dog_cat_thumbnail.jpg?v=1769160413",
+    "imageSourcePage": "https://furbo.com/us/products/furbo-dog-cam-360",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-dog-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/furbo-dog-camera.jpg",
+    "verifiedBytes": 51697,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-01-03",
+    "guideFilename": "2019-10-01-dog-gifts.md",
+    "productId": "funny-dog-calendar",
+    "originalProductName": "Humping Dogs: Funny Dog Calendar 2021 (B08MSMP26M)",
+    "replacementProductName": "2027 Calendar: Dogs Pooping in Beautiful Places (Joker Greeting)",
+    "replacementProductUrl": "https://www.jokergreeting.com/products/dogs-pooping-in-beautiful-places-calendar",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/humping-dogs-calendar.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.jokergreeting.com/products/dogs-pooping-in-beautiful-places-calendar",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-dog-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 429"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2019-10-01-writer-gifts.md",
+    "productId": "reading-like-a-writer",
+    "originalProductName": "Reading Like a Writer (2006 Hardcover, 0060777044)",
+    "replacementProductName": "Reading Like a Writer: A Guide for People Who Love Books and for Those Who Want to Write Them (Harper Perennial Paperback)",
+    "replacementProductUrl": "https://www.amazon.com/dp/0060777052",
+    "replacementAsin": "0060777052",
+    "existingLocalImagePath": "/assets/reading-like-a-writer.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.harpercollins.com/products/reading-like-a-writer-francine-prose",
+    "recommendedImageAltText": "",
+    "sharedDependency": true,
+    "usedInPosts": [
+      "2019-10-01-writer-gifts.md",
+      "2021-07-30-reader-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2019-10-01-writer-gifts.md",
+    "productId": "old-fashioned-whiskey-glasses",
+    "originalProductName": "AFN Old Fashioned Whiskey Glasses (B0B7BW83SP)",
+    "replacementProductName": "JoyJolt Faye Crystal Whiskey Glasses, Lowball Glasses Set of 6 (10 oz Double Old Fashioned)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0C2NJSR4N",
+    "replacementAsin": "B0C2NJSR4N",
+    "existingLocalImagePath": "/assets/old-fashioned-whiskey-glasses.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.joyjolt.com/products/joyjolt-faye-double-old-fashioned-rock-whiskey-glasses-10-oz-set-of-6",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-writer-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 429"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2019-10-01-writer-gifts.md",
+    "productId": "typewriter-keyboard",
+    "originalProductName": "Qwerkywriter S Typewriter Inspired Mechanical Keyboard (B01KM6EJOY)",
+    "replacementProductName": "Qwerkywriter 2 Typewriter Keyboard - Black Chrome",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0GTWW2WDR",
+    "replacementAsin": "B0GTWW2WDR",
+    "existingLocalImagePath": "/assets/typewriter-keyboard.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.qwerkywriter.com/products/qwerkywriter-2-typewriter-keyboard-black-chrome-edition",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-writer-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 429"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2019-10-01-writer-gifts.md",
+    "productId": "digital-voice-recorder",
+    "originalProductName": "Sony ICD-UX570 Digital Voice Recorder (B082QL6KLG)",
+    "replacementProductName": "OM SYSTEM WS-883 Digital Voice Recorder (Black)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0BZ1377WY",
+    "replacementAsin": "B0BZ1377WY",
+    "existingLocalImagePath": "/assets/sony-voice-recorder.jpg",
+    "directProductImageUrl": "https://apac.explore.omsystem.com/static/version1795692840/frontend/OMDigital/HyvaShopless/en_US/images/logo.svg",
+    "imageSourcePage": "https://explore.omsystem.com/c/en/ws-883",
+    "recommendedImageAltText": "",
+    "sharedDependency": true,
+    "usedInPosts": [
+      "2019-10-01-writer-gifts.md",
+      "2022-08-04-gifts-for-singers.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/digital-voice-recorder.jpg",
+    "verifiedBytes": 4148,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2019-10-01-drummer-gifts.md",
+    "productId": "funny-drummer-t-shirt",
+    "originalProductName": "Funny Drummer T-shirt (dead Teespring wanna-bang-drummer-t-shirt)",
+    "replacementProductName": "Ann Arbor T-shirt Co. Weapons of Mass Percussion - Funny Drum Drummer T-Shirt (Black)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B07JM1HXGC",
+    "replacementAsin": "B07JM1HXGC",
+    "existingLocalImagePath": "/assets/wanna-bang-t-shirt.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.amazon.com/dp/B07JM1HXGC",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-drummer-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2019-10-01-drummer-gifts.md",
+    "productId": "drummer-fuel-coffee-mug",
+    "originalProductName": "Drummer Fuel Coffee Mug (dead Teespring new-drummer-fuel-coffee-mug)",
+    "replacementProductName": "Drum Mug - Drummer Fuel - Perfect Gift for Drummer (by FGImagination)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1085718802/drum-mug-drummer-fuel-perfect-gift-for",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/drummer-fuel-coffee-mug.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1085718802/drum-mug-drummer-fuel-perfect-gift-for",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-drummer-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2019-10-01-drummer-gifts.md",
+    "productId": "never-stop-drumming-t-shirt",
+    "originalProductName": "Never Stop Drumming T-shirt (dead Teespring never-stop-drumming)",
+    "replacementProductName": "Eat Sleep Drum Repeat T-Shirt - Percussionist Music Gift (by DownBeatDesigns)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1822976974/eat-sleep-drum-repeat-t-shirt",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/never-stop-drumming-t-shirt.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1822976974/eat-sleep-drum-repeat-t-shirt",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-drummer-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2019-10-01-drummer-gifts.md",
+    "productId": "drummer-iphone-case",
+    "originalProductName": "Drummer iPhone Case (dead Teespring new-drummer-iphone-case)",
+    "replacementProductName": "Custom Drum Set Art Phone Case, Personalized Music Gift (by ZappyArts)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1738275206/custom-drum-set-art-phone-case",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/drummer-iphone-case.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1738275206/custom-drum-set-art-phone-case",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-drummer-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2020-08-21-hawaii-gifts.md",
+    "productId": "national-geographic-traveler-hawaii",
+    "originalProductName": "National Geographic Traveler: Hawaii 4th Edition (142621250X)",
+    "replacementProductName": "National Geographic Traveler: Hawaii, 5th Edition (by Rita Ariyoshi)",
+    "replacementProductUrl": "https://www.amazon.com/dp/885441798X",
+    "replacementAsin": "885441798X",
+    "existingLocalImagePath": "/assets/national-geographic-traveler-hawaii.jpg",
+    "directProductImageUrl": "http://books.disney.com/content/uploads/2022/03/9788854417984.jpg",
+    "imageSourcePage": "https://books.disney.com/book/national-geographic-traveler-hawaii-5th-edition/",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-hawaii-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/national-geographic-traveler-hawaii.jpg",
+    "verifiedBytes": 63877,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2020-08-21-hawaii-gifts.md",
+    "productId": "hawaii-themed-keychain",
+    "originalProductName": "Hawaii Themed Keychain (removed Etsy 663539091)",
+    "replacementProductName": "Hawaiian Koa Key Chain - Hibiscus (by JimKoa, Kaneohe, HI)",
+    "replacementProductUrl": "https://www.etsy.com/listing/4300771558/hawaiian-koa-key-chain-hibiscus",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/hawaii-keychain.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/4300771558/hawaiian-koa-key-chain-hibiscus",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-hawaii-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2020-08-21-hawaii-gifts.md",
+    "productId": "aloha-self-care-gift-box",
+    "originalProductName": "Aloha Self Care Gift Box (removed Etsy 1075162121)",
+    "replacementProductName": "Hawaiian Self Care Gift Box - Kukui Oil, Pikake Soap, Shell Lei & Candle (by ParadiseInAbox)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1780883071/hawaiian-self-care-gift-box-kukui-oil",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/aloha-self-care-gift-box.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1780883071/hawaiian-self-care-gift-box-kukui-oil",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-hawaii-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2020-08-21-new-york-gifts.md",
+    "productId": "new-york-themed-mug",
+    "originalProductName": "Emma Bridgewater New York Cities of Dreams Mug (B09SBRR3GV)",
+    "replacementProductName": "Fishs Eddy 212 Skyline - Diner Mug (8.75 oz)",
+    "replacementProductUrl": "https://www.fishseddy.com/products/212-skyline-diner-mug-8-3-4oz",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/new-york-mug.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.fishseddy.com/products/212-skyline-diner-mug-8-3-4oz",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-new-york-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 429"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2020-08-21-new-york-gifts.md",
+    "productId": "new-york-embroidered-hat",
+    "originalProductName": "WODXCOR New York Embroidered Hat (B0B87B9D3J)",
+    "replacementProductName": "ZQYZRAI New York Embroidery Baseball Cap Cotton Dad Hat",
+    "replacementProductUrl": "https://www.amazon.com/dp/B09YNYGC21",
+    "replacementAsin": "B09YNYGC21",
+    "existingLocalImagePath": "/assets/new-york-hat.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.amazon.com/dp/B09YNYGC21",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-new-york-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2020-08-21-new-york-gifts.md",
+    "productId": "new-york-themed-vinyl-clock",
+    "originalProductName": "New York Themed Vinyl Clock (B09LYVPR3V)",
+    "replacementProductName": "New York Vinyl Record Modern Clock - Statue of Liberty Art (by JerzySklep)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1303681980/new-york-vinyl-record-modern-clock",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/new-york-vinyl-clock.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1303681980/new-york-vinyl-record-modern-clock",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-new-york-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2020-08-21-new-york-gifts.md",
+    "productId": "new-york-architecture-diy-model",
+    "originalProductName": "LEGO Architecture New York City Skyline 21028 (B017B19DOY)",
+    "replacementProductName": "CubicFun City Line New York City 3D Puzzle (MC255h-NEW)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B079FKQPKW",
+    "replacementAsin": "B079FKQPKW",
+    "existingLocalImagePath": "/assets/new-york-skyline-model.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.amazon.com/dp/B079FKQPKW",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-new-york-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2020-08-21-new-york-gifts.md",
+    "productId": "new-york-crystal-paperweight",
+    "originalProductName": "Duosuny New York Crystal Paperweight (broken duplicate link B09LYVPR3V)",
+    "replacementProductName": "City Souvenirs Brooklyn Bridge Skyline Crystal Paperweight (CS-80126)",
+    "replacementProductUrl": "https://www.citysouvenirs.com/brooklyn-bridge-skyline-crystal-paperweight/",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/new-york-paper-weight.jpg",
+    "directProductImageUrl": "https://cdn11.bigcommerce.com/s-91br/products/2143/images/18420/paperweight-nyc-brooklyn-bridge-cepia__43255__00720.1542133591.380.380.jpg?c=2",
+    "imageSourcePage": "https://www.citysouvenirs.com/brooklyn-bridge-skyline-crystal-paperweight/",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-new-york-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/new-york-paper-weight.jpg",
+    "verifiedBytes": 31779,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-02-04",
+    "guideFilename": "2020-08-21-new-york-gifts.md",
+    "productId": "new-york-flask-set",
+    "originalProductName": "Palm City Products New York Flask Set (B09JMHBRHL)",
+    "replacementProductName": "New York Vintage Skyline 5 oz Stainless Steel Flask (by ThirstyRhinoDesigns)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1167997726/new-york-vintage-skyline-5-oz-stainless",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/new-york-flask.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1167997726/new-york-vintage-skyline-5-oz-stainless",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-new-york-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-05",
+    "guideFilename": "2019-10-01-boxing-gifts.md",
+    "productId": "smart-punch-tracker-for-boxing-bag",
+    "originalProductName": "Boxing Punch Tracker (UFC Heavy Bag Sensor, B08DTXZP2P)",
+    "replacementProductName": "Smart Punch Tracker for Boxing Bag (Black)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0FYG6Y7W6/",
+    "replacementAsin": "B0FYG6Y7W6",
+    "existingLocalImagePath": "/assets/punch-tracker.jpg",
+    "directProductImageUrl": "https://m.media-amazon.com/images/I/61T6-xgOCmL.jpg",
+    "imageSourcePage": "https://www.amazon.com/dp/B0FYG6Y7W6/",
+    "recommendedImageAltText": "Smart Punch Tracker heavy bag boxing sensor in black",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-boxing-gifts.md"
+    ],
+    "status": "amazon_source_restricted"
+  },
+  {
+    "batch": "batch-05",
+    "guideFilename": "2019-10-04-rolling-stones-gifts.md",
+    "productId": "the-rolling-stones-playing-cards",
+    "originalProductName": "Rolling Stones Monopoly (Hasbro Collector's Edition, B003TEEJKQ)",
+    "replacementProductName": "The Rolling Stones Playing Cards by theory11",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0CH426KZX/",
+    "replacementAsin": "B0CH426KZX",
+    "existingLocalImagePath": "/assets/rolling-stones-monopoly.jpg",
+    "directProductImageUrl": "https://m.media-amazon.com/images/I/714sSEyQM3L.jpg",
+    "imageSourcePage": "https://www.amazon.com/dp/B0CH426KZX/",
+    "recommendedImageAltText": "The Rolling Stones Playing Cards by theory11 collector deck",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-04-rolling-stones-gifts.md"
+    ],
+    "status": "amazon_source_restricted"
+  },
+  {
+    "batch": "batch-06",
+    "guideFilename": "2017-06-11-beatles-gifts.md",
+    "productId": "beatles-3d-led-night-light",
+    "originalProductName": "Beatles Retro Night Light (Retro Cassette Tape Design, Etsy 1085827292)",
+    "replacementProductName": "The Beatles 3D LED Night Light (PETRAsign)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1821643219/the-beatles-3d-led-lamp-the-beatles",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/beatles-night-light.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/55837401/r/il/a35a1e/6456678417/il_570xN.6456678417_glva.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/1821643219/the-beatles-3d-led-lamp-the-beatles",
+    "recommendedImageAltText": "The Beatles 3D LED Night Light with Acrylic Silhouette and Wood Base",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2017-06-11-beatles-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/beatles-night-light.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 32940,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-06",
+    "guideFilename": "2017-06-11-beatles-gifts.md",
+    "productId": "beatles-magical-mystery-tour-puzzle",
+    "originalProductName": "The Beatles Lego Set (LEGO Art The Beatles 31198, B0858LSYXZ)",
+    "replacementProductName": "AQUARIUS The Beatles A Magical Mystery Tour of 100 Songs 3000-Piece Jigsaw Puzzle",
+    "replacementProductUrl": "https://www.amazon.com/dp/B071JQVDKR/",
+    "replacementAsin": "B071JQVDKR",
+    "existingLocalImagePath": "/assets/beatles-lego-set.jpg",
+    "directProductImageUrl": "https://m.media-amazon.com/images/I/91BgplwoBLL._AC_SL3840_.jpg",
+    "imageSourcePage": "https://www.amazon.com/dp/B071JQVDKR/",
+    "recommendedImageAltText": "AQUARIUS The Beatles Magical Mystery Tour 3000-Piece Jigsaw Puzzle",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2017-06-11-beatles-gifts.md"
+    ],
+    "status": "amazon_source_restricted"
+  },
+  {
+    "batch": "batch-06",
+    "guideFilename": "2017-06-11-beatles-gifts.md",
+    "productId": "beatles-yellow-submarine-journal",
+    "originalProductName": "The Beatles Sticky Notes (1964 Collection Sticky Notes, 0735342350)",
+    "replacementProductName": "The Beatles: Yellow Submarine Hardcover Journal (Insight Editions)",
+    "replacementProductUrl": "https://www.walmart.com/ip/The-Beatles-Yellow-Submarine-Journal-Hardcover/5407023493",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/beatles-sticky-notes.jpg",
+    "directProductImageUrl": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9798886634990/the-beatles-yellow-submarine-journal-9798886634990_lg.jpg",
+    "imageSourcePage": "https://www.simonandschuster.com/books/The-Beatles-Yellow-Submarine-Journal/Insights/9798886634990",
+    "recommendedImageAltText": "The Beatles: Yellow Submarine Hardcover Journal with Magnetic Flap Closure",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2017-06-11-beatles-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/beatles-sticky-notes.jpg",
+    "verifiedBytes": 35433,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-06",
+    "guideFilename": "2019-10-01-mechanic-gifts.md",
+    "productId": "super-mechanic-cotton-t-shirt",
+    "originalProductName": "Supermechanic T-shirt (Creator-Spring, closed storefront)",
+    "replacementProductName": "TenSquared Super Mechanic Cotton T-Shirt",
+    "replacementProductUrl": "https://www.etsy.com/listing/886835506/super-mechanic-shirt-for-men-mechanic",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/supermechanic-t-shirt.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/9790537/r/il/686497/2693225175/il_570xN.2693225175_h9ae.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/886835506/super-mechanic-shirt-for-men-mechanic",
+    "recommendedImageAltText": "TenSquared Super Mechanic Graphic Cotton T-Shirt",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-mechanic-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/supermechanic-t-shirt.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 39019,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-06",
+    "guideFilename": "2019-10-01-mechanic-gifts.md",
+    "productId": "socket-to-me-mechanic-phone-case",
+    "originalProductName": "Funny Pro Mechanic Tough iPhone Case (Creator-Spring, closed storefront)",
+    "replacementProductName": "PoppyAndSilkStudios \"Socket to Me\" Funny Mechanic Phone Case",
+    "replacementProductUrl": "https://www.etsy.com/listing/4606520692/socket-to-me-phone-case-mechanic-gift",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/funny-pro-mechanic-phone-case.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/4606520692/socket-to-me-phone-case-mechanic-gift",
+    "recommendedImageAltText": "Socket to Me Funny Mechanic Protective Phone Case",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-mechanic-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-06",
+    "guideFilename": "2019-10-01-mechanic-gifts.md",
+    "productId": "3m-worktunes-connect-hearing-protector",
+    "originalProductName": "3M WorkTunes Connect + Gel Ear Cushions (90544-SIOC, B07N6XXCWM)",
+    "replacementProductName": "3M WorkTunes Connect Wireless Hearing Protector (Model 90570-DC, 26 dB NRR)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0D2SBMBYY/",
+    "replacementAsin": "B0D2SBMBYY",
+    "existingLocalImagePath": "/assets/hearing-protector-headphones.jpg",
+    "directProductImageUrl": "https://m.media-amazon.com/images/I/61oK57GZl6L.jpg",
+    "imageSourcePage": "https://www.3m.com/3M/en_US/p/d/b00050763/",
+    "recommendedImageAltText": "3M WorkTunes Connect Wireless Bluetooth Hearing Protector Earmuffs (26 dB NRR)",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-mechanic-gifts.md"
+    ],
+    "status": "amazon_source_restricted"
+  },
+  {
+    "batch": "batch-06",
+    "guideFilename": "2019-10-01-mechanic-gifts.md",
+    "productId": "personalized-trump-mechanic-mug",
+    "originalProductName": "Funny Trump Quote Mechanic Mug (Etsy 827050743, unavailable)",
+    "replacementProductName": "CardsPrintsAndGifts Personalized Trump Mechanic Mug (11 oz & 15 oz)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1829452763/personalized-trump-mechanic-mug-funny",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/funny-trump-quote-mechanic-mug.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/21906111/r/il/53d89c/6449532800/il_570xN.6449532800_cv17.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/1829452763/personalized-trump-mechanic-mug-funny",
+    "recommendedImageAltText": "Personalized Funny President Trump Mechanic Coffee Mug",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-mechanic-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/funny-trump-quote-mechanic-mug.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 53755,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-08",
+    "guideFilename": "2019-05-17-pulp-fiction-gifts.md",
+    "productId": "pulp-fiction-lamp",
+    "originalProductName": "Pulp Fiction Lamp",
+    "replacementProductName": "Pulp Fiction Retro VHS Tape LED Lamp",
+    "replacementProductUrl": "https://www.etsy.com/listing/1237718019/pulp-fiction-retro-lamp-vhs-tape-led",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/pulp-fiction-lamp.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1237718019/pulp-fiction-retro-lamp-vhs-tape-led",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-05-17-pulp-fiction-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-08",
+    "guideFilename": "2019-05-17-pulp-fiction-gifts.md",
+    "productId": "pulp-fiction-vinyl-wall-clock",
+    "originalProductName": "Pulp Fiction Vinyl Wall Clock",
+    "replacementProductName": "Pulp Fiction Upcycled Vinyl Record Wall Clock",
+    "replacementProductUrl": "https://www.etsy.com/listing/4378106583/pulp-fiction-upcycled-vinyl-record-clock",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/pulp-fiction-vinyl-clock.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/4378106583/pulp-fiction-upcycled-vinyl-record-clock",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-05-17-pulp-fiction-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-08",
+    "guideFilename": "2017-06-10-rocky-balboa-gifts.md",
+    "productId": "rocky-retro-vhs-lamp",
+    "originalProductName": "Rocky IV Retro VHS Lamp",
+    "replacementProductName": "Rocky Retro VHS Video Lamp",
+    "replacementProductUrl": "https://www.etsy.com/listing/1026267258/rocky-vhs-video-lamp-great-70s-retro",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/rocky-iv-retro-vhs-lamp.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1026267258/rocky-vhs-video-lamp-great-70s-retro",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2017-06-10-rocky-balboa-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-08",
+    "guideFilename": "2017-06-10-rocky-balboa-gifts.md",
+    "productId": "rocky-balboa-coffee-mug",
+    "originalProductName": "Rocky Themed Coffee Mug",
+    "replacementProductName": "Rocky Balboa 15oz Coffee Mug",
+    "replacementProductUrl": "https://www.etsy.com/listing/1213197110/rocky-rocky-balboa-mug-15oz-mug",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/rocky-mug.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1213197110/rocky-rocky-balboa-mug-15oz-mug",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2017-06-10-rocky-balboa-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-08",
+    "guideFilename": "2021-07-30-soccer-coach-gifts.md",
+    "productId": "world-cup-trophy-replica",
+    "originalProductName": "Fifa World Cup Trophy Replica",
+    "replacementProductName": "36cm World Cup Trophy Replica",
+    "replacementProductUrl": "https://www.etsy.com/listing/4478043594/36cm-luxury-world-cup-trophy-replica",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/fifa-trophy-replica.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/4478043594/36cm-luxury-world-cup-trophy-replica",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2021-07-30-soccer-coach-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-09",
+    "guideFilename": "2023-06-07-classical-music-gifts.md",
+    "productId": "violin-handle-coffee-mug",
+    "originalProductName": "Violin Handle Coffee Mug (B07MBRQRPX)",
+    "replacementProductName": "BUYNEED 12.9oz Violin Novelty Mug, Musical Notes Design Ceramic Coffee Mug (Black Violin)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B07431YQPX/",
+    "replacementAsin": "B07431YQPX",
+    "existingLocalImagePath": "/assets/classical-music-themed-mug.jpg",
+    "directProductImageUrl": "https://m.media-amazon.com/images/I/618TceOJgHL._AC_SL3840_.jpg",
+    "imageSourcePage": "https://www.amazon.com/dp/B07431YQPX/",
+    "recommendedImageAltText": "BUYNEED 12.9 oz white ceramic coffee mug with musical notes print and black violin-shaped handle",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2023-06-07-classical-music-gifts.md"
+    ],
+    "status": "amazon_source_restricted"
+  },
+  {
+    "batch": "batch-09",
+    "guideFilename": "2022-08-04-gifts-for-singers.md",
+    "productId": "marshall-acton-iii-speaker",
+    "originalProductName": "Marshall Action II Speaker (Marshall Acton II Black Bluetooth Speaker, B07JGJ8Z8K)",
+    "replacementProductName": "Marshall Acton III Bluetooth Home Speaker (Black)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0BC27MM5Z/",
+    "replacementAsin": "B0BC27MM5Z",
+    "existingLocalImagePath": "/assets/marshall-action-2-speaker.jpg",
+    "directProductImageUrl": "https://media.sweetwater.com/m/products/image/167254cb2bMX3z4ur7L4bjRDUcPSbKRqbQWUwsP4.jpg?ha=167254cb2bcf448f7da2e4376b9eda6111ac901d&quality=82&width=1200&height=630&canvas=1200%2C630&bg-color=ffffff&fit=bounds",
+    "imageSourcePage": "https://www.sweetwater.com/store/detail/ActonIIIBlk--marshall-acton-iii-compact-bluetooth-speaker-black",
+    "recommendedImageAltText": "Marshall Acton III Black compact Bluetooth home speaker with brass top-panel controls",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2022-08-04-gifts-for-singers.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/marshall-action-2-speaker.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 163603,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-09",
+    "guideFilename": "2022-08-04-gifts-for-singers.md",
+    "productId": "zoom-h1essential-recorder",
+    "originalProductName": "Sony Voice Recorder (Sony ICD-UX570, B082QL6KLG)",
+    "replacementProductName": "Zoom H1essential 2-Track 32-Bit Float Portable Audio Recorder (Black)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0CSL4PXDV/",
+    "replacementAsin": "B0CSL4PXDV",
+    "existingLocalImagePath": "/assets/sony-voice-recorder.jpg",
+    "directProductImageUrl": "https://media.sweetwater.com/api/i/q-85__b-original__w-215__h-215__bg-ffffff__ha-70423c10d957054c__hmac-e0e043829c3e2fb81037686a0d3887fee673981b/images/items/350/H1E.jpg",
+    "imageSourcePage": "https://www.sweetwater.com/store/detail/H1E--zoom-h1essential-portable-recorder",
+    "recommendedImageAltText": "Zoom H1essential black 32-bit float portable stereo audio recorder with X/Y microphones",
+    "sharedDependency": true,
+    "usedInPosts": [
+      "2019-10-01-writer-gifts.md",
+      "2022-08-04-gifts-for-singers.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/zoom-h1essential-recorder.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 5534,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-10",
+    "guideFilename": "2021-07-30-yoga-teacher-gifts.md",
+    "productId": "om-metal-wall-decor",
+    "originalProductName": "Om Metal Wall Decor (Etsy Listing 974675784)",
+    "replacementProductName": "VALINSKY Metal Yoga Wall Hanging, Om Metal Wall Art (Black, 11.81 x 11.81 in.)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0CPS6LCCK/",
+    "replacementAsin": "B0CPS6LCCK",
+    "existingLocalImagePath": "/assets/om-metal-wall-decor.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.amazon.com/dp/B0CPS6LCCK/",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2021-07-30-yoga-teacher-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url"
+  },
+  {
+    "batch": "batch-11",
+    "guideFilename": "2016-07-27-elephant-themed-gifts.md",
+    "productId": "watercolor-elephant-wall-clock",
+    "originalProductName": "Underwater Elephant Art Wall Clock",
+    "replacementProductName": "Watercolor Elephant Wall Clock",
+    "replacementProductUrl": "https://www.etsy.com/listing/1897123921/grey-elephant-wall-clock-watercolor",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/swimming-elephant-clock.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1897123921/grey-elephant-wall-clock-watercolor",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2016-07-27-elephant-themed-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-11",
+    "guideFilename": "2019-09-18-turtle-themed-gifts.md",
+    "productId": "turtle-wine-holder",
+    "originalProductName": "Turtle Wine Holder",
+    "replacementProductName": "Nautical Blue Sea Turtle Wine Bottle Holder",
+    "replacementProductUrl": "https://www.walmart.com/ip/Ebros-Nautical-Blue-Sea-Turtle-Wine-Bottle-Holder-Caddy-Figurine-7-5-High/220790218",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/turtle-wine-holder.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.ebrosgift.com/products/ebros-nautical-blue-sea-turtle-wine-bottle-holder-caddy-figurine-7-5-high",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-09-18-turtle-themed-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 429"
+  },
+  {
+    "batch": "batch-13",
+    "guideFilename": "2021-07-30-civil-war-gifts.md",
+    "productId": "lincoln-coin-ring",
+    "originalProductName": "Civil War Eagle Ring (Etsy 1007418538)",
+    "replacementProductName": "Abraham Lincoln Presidential One Dollar Coin Rings",
+    "replacementProductUrl": "https://www.etsy.com/listing/1192436707/abraham-lincoln-presidential-one-dollar",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/civil-war-ring.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/7431321/r/il/2ef398/3723212144/il_570xN.3723212144_rme3.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/1192436707/abraham-lincoln-presidential-one-dollar",
+    "recommendedImageAltText": "Handmade Abraham Lincoln 1861 to 1865 Presidential One Dollar coin ring in golden copper-alloy finish",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2021-07-30-civil-war-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/civil-war-ring.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 43655,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-15",
+    "guideFilename": "2016-07-18-gifts-for-cinamatographers.md",
+    "productId": "gorillapod-tripod",
+    "originalProductName": "Gorillapod Tripod (JOBY GP3 SLR-Zoom JB00134)",
+    "replacementProductName": "JOBY GorillaPod 3K Flexible Tripod Kit (JB01507)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B074WC9YKL",
+    "replacementAsin": "B074WC9YKL",
+    "existingLocalImagePath": "/assets/gorillapod-tripod.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.bhphotovideo.com/c/product/1359603-REG/joby_jb01507_gorillapod_3k_kit.html",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2016-07-18-gifts-for-cinamatographers.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-15",
+    "guideFilename": "2016-07-18-gifts-for-cinamatographers.md",
+    "productId": "dji-osmo-pocket",
+    "originalProductName": "DJI Osmo Pocket (1st Generation)",
+    "replacementProductName": "DJI Osmo Pocket 3 Gimbal Camera",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0CG19QXWD",
+    "replacementAsin": "B0CG19QXWD",
+    "existingLocalImagePath": "/assets/dji-osmo-pocket.jpg",
+    "directProductImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/DJI_Osmo_Pocket_3_-_1.jpg",
+    "imageSourcePage": "https://us.store.dji.com/products/osmo-pocket-3",
+    "recommendedImageAltText": "Handheld DJI Osmo Pocket 3 with its gimbal and upright touchscreen visible",
+    "sharedDependency": true,
+    "usedInPosts": [
+      "2016-07-18-gifts-for-cinamatographers.md",
+      "2020-10-09-youtube-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/dji-osmo-pocket-3-camera.jpg",
+    "acquiredImageSourcePage": "https://commons.wikimedia.org/wiki/File:DJI_Osmo_Pocket_3_-_1.jpg",
+    "imageCredit": "Kyu3a",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedBytes": 127966,
+    "imageChanges": "Resized to 1200 pixels on the longest edge and optimized as JPEG.",
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-15",
+    "guideFilename": "2016-07-18-gifts-for-cinamatographers.md",
+    "productId": "drone-camera",
+    "originalProductName": "Drone Camera (DJI Mini SE)",
+    "replacementProductName": "DJI Mini 4K Camera Drone",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0CXJDDJ9X",
+    "replacementAsin": "B0CXJDDJ9X",
+    "existingLocalImagePath": "/assets/dji-mini-drone.jpg",
+    "directProductImageUrl": "https://se-cdn.djiits.com/tpc/uploads/spu/cover/3e3d9bcda7e0444fe98fb0e66b7c77a1@ultra.png",
+    "imageSourcePage": "https://store.dji.com/product/dji-mini-4k",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2016-07-18-gifts-for-cinamatographers.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/drone-camera.png",
+    "verifiedBytes": 168982,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-16",
+    "guideFilename": "2016-03-19-gifts-for-bruce-lee-fans.md",
+    "productId": "unmatched-bruce-lee-vs-muhammad-ali",
+    "originalProductName": "Mondo Games Unmatched: Bruce Lee (B07ZCM8B3L)",
+    "replacementProductName": "Unmatched: Bruce Lee vs. Muhammad Ali (Restoration Games)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0FZF2FS93/",
+    "replacementAsin": "B0FZF2FS93",
+    "existingLocalImagePath": "/assets/bruce-lee-game.jpg",
+    "directProductImageUrl": "https://restorationgames.com/wp-content/uploads/2025/08/LEEvsALI_Box-Render.png",
+    "imageSourcePage": "https://restorationgames.com/shop/unmatched-bruce-lee-vs-muhammad-ali/",
+    "recommendedImageAltText": "Unmatched: Bruce Lee vs. Muhammad Ali two-player board game box",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2016-03-19-gifts-for-bruce-lee-fans.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/unmatched-bruce-lee-vs-muhammad-ali.png",
+    "verifiedContentType": "image/png",
+    "verifiedBytes": 177737,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-16",
+    "guideFilename": "2018-06-08-captain-america-gifts.md",
+    "productId": "citizen-captain-america-85th-anniversary-watch",
+    "originalProductName": "Garmin Legacy Hero Series First Avenger Smartwatch (B07X1TVY5W)",
+    "replacementProductName": "Citizen Captain America 85th Anniversary Eco-Drive Chronograph Watch (CA7046-46W)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B09F673DFN/",
+    "replacementAsin": "B09F673DFN",
+    "existingLocalImagePath": "/assets/captain-america-premium-smartwatch.jpg",
+    "directProductImageUrl": "https://m.media-amazon.com/images/I/81yKvd3RPKL.jpg",
+    "imageSourcePage": "https://www.citizenwatch.com/ca/en/product/CA7046-46W.html",
+    "recommendedImageAltText": "Citizen Captain America 85th Anniversary Eco-Drive Chronograph Watch CA7046-46W with blue leather strap and collector coin",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2018-06-08-captain-america-gifts.md"
+    ],
+    "status": "amazon_source_restricted"
+  },
+  {
+    "batch": "batch-17",
+    "guideFilename": "2022-09-09-jazz-gifts.md",
+    "productId": "rokr-magic-cello-puzzle",
+    "originalProductName": "Jazz Quartet LEGO Set (LEGO Ideas 21334, B0B3B8Z21X)",
+    "replacementProductName": "ROKR Magic Cello Mechanical Music Box 3D Wooden Puzzle (AMK63)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0BVR76R74/",
+    "replacementAsin": "B0BVR76R74",
+    "existingLocalImagePath": "/assets/jazz-quartet-lego-set.jpg",
+    "directProductImageUrl": "https://www.robotimeonline.com/cdn/shop/files/54d679f6cf56bf40c367452a9f543b60_a84544b7-d3d0-4f0e-9b03-6de483a49d8d.jpg?v=1744271960&width=1200",
+    "imageSourcePage": "https://www.robotimeonline.com/products/rokr-magic-cello-mechanical-music-box-3d-wooden-puzzle-amk63",
+    "recommendedImageAltText": "ROKR Magic Cello AMK63 assembled natural wood 3D mechanical puzzle music box with bow and stacked book base",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2022-09-09-jazz-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/jazz-quartet-lego-set.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 187670,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-17",
+    "guideFilename": "2022-09-09-jazz-gifts.md",
+    "productId": "contoured-saxophone-wall-art",
+    "originalProductName": "Jazz Saxophone Wall Metal Art (Etsy 951221116)",
+    "replacementProductName": "Contoured Saxophone Metal Wall Art: Jazz Music Decor (by ArtBlancDesign)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1287810271/contoured-saxophone-metal-wall-art-jazz",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/jazz-metal-wall-art.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/28465859/r/il/651fd0/4088520502/il_570xN.4088520502_81a9.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/1287810271/contoured-saxophone-metal-wall-art-jazz",
+    "recommendedImageAltText": "Textured black laser-cut contoured saxophone metal wall art by ArtBlancDesign mounted on a light wall",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2022-09-09-jazz-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/jazz-metal-wall-art.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 85658,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-17",
+    "guideFilename": "2020-08-21-new-orleans-gifts.md",
+    "productId": "saints-steering-wheel-cover",
+    "originalProductName": "Saints Themed Steering Wheel Cover (Etsy 989484417)",
+    "replacementProductName": "Steering Wheel Cover New Orleans Saints NFL Pro Football Black White Gold Fleur De Lis (by SewDewIt)",
+    "replacementProductUrl": "https://www.etsy.com/listing/236860294/steering-wheel-cover-new-orleans-saints",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/saints-steering-wheel-cover.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/8310501/r/il/96d8de/889705121/il_570xN.889705121_ejv0.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/236860294/steering-wheel-cover-new-orleans-saints",
+    "recommendedImageAltText": "Handmade black, white, and gold New Orleans Saints fleur-de-lis cotton steering wheel cover by SewDewIt",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-new-orleans-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/saints-steering-wheel-cover.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 98889,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-18",
+    "guideFilename": "2019-10-01-bob-dylan-gifts.md",
+    "productId": "bob-dylan-vinyl-wall-clock",
+    "originalProductName": "Bob Dylan Vinyl Wall Clock",
+    "replacementProductName": "Bob Dylan Vinyl Record Wall Clock",
+    "replacementProductUrl": "https://www.etsy.com/listing/1279812813/bob-dylan-vinyl-record-wall-clock",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/bob-dylan-vinyl-clock.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1279812813/bob-dylan-vinyl-record-wall-clock",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-bob-dylan-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-18",
+    "guideFilename": "2019-10-01-bob-dylan-gifts.md",
+    "productId": "man-on-the-street-box-set",
+    "originalProductName": "Man on The Street Box Set",
+    "replacementProductName": "Bob Dylan: Man on the Street (10-CD Box Set)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B09VCWTKHH/",
+    "replacementAsin": "B09VCWTKHH",
+    "existingLocalImagePath": "/assets/man-on-the-street-box.jpg",
+    "directProductImageUrl": "https://www.hamiltonbook.com/media/image_240x320/4982274A.JPG",
+    "imageSourcePage": "https://www.hamiltonbook.com/bob-dylan-man-on-the-street-compact-disc",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-bob-dylan-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/man-on-the-street-box.jpg",
+    "verifiedBytes": 59782,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-18",
+    "guideFilename": "2019-10-01-bob-dylan-gifts.md",
+    "productId": "bob-dylan-lyric-keychain",
+    "originalProductName": "Bob Dylan Signature Engraved Lighter",
+    "replacementProductName": "Bob Dylan Hand-Stamped Lyric Metal Keychain",
+    "replacementProductUrl": "https://www.etsy.com/listing/1250138742/bob-dylan-lyrics-keychain-happiness-is-a",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/bob-dylan-signed-lighter.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1250138742/bob-dylan-lyrics-keychain-happiness-is-a",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-bob-dylan-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-18",
+    "guideFilename": "2019-10-01-bob-dylan-gifts.md",
+    "productId": "bob-dylan-coffee-mug",
+    "originalProductName": "Bob Dylan Coffee Mug",
+    "replacementProductName": "Bob Dylan \"One More Cup of Coffee\" Ceramic Mug",
+    "replacementProductUrl": "https://www.etsy.com/listing/1645873517/bob-dylan-coffee-mug-one-more-cup-of",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/bob-dylan-coffee-mug.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/1645873517/bob-dylan-coffee-mug-one-more-cup-of",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-bob-dylan-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-19",
+    "guideFilename": "2021-07-30-aot-gifts.md",
+    "productId": "levi-ackerman-aot-resin-lamp",
+    "originalProductName": "White Dragon Resin Lamp Box",
+    "replacementProductName": "Levi Ackerman Attack on Titan Resin Lamp",
+    "replacementProductUrl": "https://www.etsy.com/listing/4536924797/levi-ackerman-aot-resin-lamp-anime-night",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/white-dragon-resin-lamp-box.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.etsy.com/listing/4536924797/levi-ackerman-aot-resin-lamp-anime-night",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2021-07-30-aot-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-19",
+    "guideFilename": "2020-10-09-youtube-gifts.md",
+    "productId": "bose-noise-canceling-headphones",
+    "originalProductName": "Bose Noise Canceling Headset",
+    "replacementProductName": "Bose QuietComfort Wireless Noise Cancelling Headphones",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0CCZ26B5V/",
+    "replacementAsin": "B0CCZ26B5V",
+    "existingLocalImagePath": "/assets/bose-headphones.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.desertcart.in/products/702064876-quietcomfort-wireless-noise-cancelling-headphones-bluetooth-over-ear-headphones-up",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-10-09-youtube-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url"
+  },
+  {
+    "batch": "batch-19",
+    "guideFilename": "2020-10-09-youtube-gifts.md",
+    "productId": "dji-osmo-pocket-3",
+    "originalProductName": "DJI Osmo Pocket",
+    "replacementProductName": "DJI Osmo Pocket 3 Creator Combo",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0CG19FGQ5/",
+    "replacementAsin": "B0CG19FGQ5",
+    "existingLocalImagePath": "/assets/dji-osmo-pocket.jpg",
+    "directProductImageUrl": "https://se-cdn.djiits.com/tpc/uploads/spu/cover/35d158a1f3d1a3a48ec4cf2220cfc426@ultra.png",
+    "imageSourcePage": "https://store.dji.com/product/osmo-pocket-3",
+    "recommendedImageAltText": "",
+    "sharedDependency": true,
+    "usedInPosts": [
+      "2016-07-18-gifts-for-cinamatographers.md",
+      "2020-10-09-youtube-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/dji-osmo-pocket-3.png",
+    "verifiedBytes": 121687,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-19",
+    "guideFilename": "2019-10-01-metallica-gifts.md",
+    "productId": "metallica-2027-calendar",
+    "originalProductName": "Metallica 2023 Calendar",
+    "replacementProductName": "Metallica Official 2027 Wall Calendar",
+    "replacementProductUrl": "https://metallica.probitymerch.com/products/official-2027-calendar",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/metallica-2023-calendar.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://metallica.probitymerch.com/products/official-2027-calendar",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2019-10-01-metallica-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "no og:image found"
+  },
+  {
+    "batch": "batch-20",
+    "guideFilename": "2021-07-30-abraham-lincoln-gifts.md",
+    "productId": "great-quotes-calendar",
+    "originalProductName": "Great Quotes From Great Leaders 2021 Boxed Calendar (1728206367)",
+    "replacementProductName": "2027 Great Quotes From Great Leaders Boxed Calendar: 365 Inspirational Quotes from Leaders Who Shaped the World",
+    "replacementProductUrl": "https://www.amazon.com/dp/1464262187/",
+    "replacementAsin": "1464262187",
+    "existingLocalImagePath": "/assets/great-quotes-from-great-leaders.jpg",
+    "directProductImageUrl": "https://i.thriftbooks.com/api/imagehandler/22135D3B51566CE8584B46A0722DAA79142C190E.jpeg",
+    "imageSourcePage": "https://www.thriftbooks.com/w/2027-great-quotes-from-great-leaders-boxed-calendar_sourcebooks/57486513/",
+    "recommendedImageAltText": "2027 Great Quotes From Great Leaders Boxed Daily Desk Calendar by Sourcebooks",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2021-07-30-abraham-lincoln-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/great-quotes-from-great-leaders.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 395134,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-20",
+    "guideFilename": "2020-08-21-native-american-gifts.md",
+    "productId": "willow-dreamcatcher",
+    "originalProductName": "Willow Dreamcatcher (Etsy 719890090)",
+    "replacementProductName": "Made to Order RED WILLOW Authentic All Natural Native American Dream Catcher (by NavajoDaisy)",
+    "replacementProductUrl": "https://www.etsy.com/listing/4459772571/made-to-order-red-willow-authentic-all",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/native-american-dreamcatcher.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/6174615/r/il/f5c43a/4364871596/il_570xN.4364871596_8f07.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/4459772571/made-to-order-red-willow-authentic-all",
+    "recommendedImageAltText": "Handmade red willow Native American dreamcatcher with buckskin leather, turquoise bead, ghost beads, and natural feathers",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-native-american-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/native-american-dreamcatcher.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 78346,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-20",
+    "guideFilename": "2020-08-21-native-american-gifts.md",
+    "productId": "mens-abalone-bracelet",
+    "originalProductName": "Mens Abalone Tribal Bracelet (Etsy 641362537)",
+    "replacementProductName": "Abalone Arrow Bracelet: Mens Native American Brass Jewelry (by LorenLavineDesigns)",
+    "replacementProductUrl": "https://www.etsy.com/listing/4327800579/abalone-arrow-bracelet-mens-native",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/mens-tribal-bracelet.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/6639231/r/il/4751d5/6978837836/il_570xN.6978837836_enqy.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/4327800579/abalone-arrow-bracelet-mens-native",
+    "recommendedImageAltText": "Handmade men's Native American abalone and brass arrow bracelet by LorenLavineDesigns",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-native-american-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/mens-tribal-bracelet.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 42852,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-20",
+    "guideFilename": "2020-08-21-native-american-gifts.md",
+    "productId": "feathers-watercolor-print",
+    "originalProductName": "Feathers and Arrows Watercolor Painting (Etsy 246735940)",
+    "replacementProductName": "Free Spirit, Watercolor Painting, Native American Wall Art Feather Print (by KelseyMDesigns)",
+    "replacementProductUrl": "https://www.etsy.com/listing/198719289/free-spirit-watercolor-painting-native",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/feathers-and-arrows-painting.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/8445237/r/il/b4a766/1945676912/il_570xN.1945676912_gssk.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/198719289/free-spirit-watercolor-painting-native",
+    "recommendedImageAltText": "Signed watercolor feather wall art print by KelseyMDesigns",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-native-american-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/feathers-and-arrows-painting.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 41097,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-20",
+    "guideFilename": "2020-08-21-native-american-gifts.md",
+    "productId": "native-american-flute",
+    "originalProductName": "Native American Style Flute (Etsy 780773369)",
+    "replacementProductName": "BASS OAK Native American Flute 'Inner Peace' - Hand Made Sound Healing Vessel Flute (by HarpsStore)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1568215611/bass-oak-native-american-flute-inner",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/native-american-flute.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/15099256/r/il/969fc3/5307022934/il_570xN.5307022934_3wk2.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/1568215611/bass-oak-native-american-flute-inner",
+    "recommendedImageAltText": "Handmade bass oak Native American style 5-hole sound healing flute by HarpsStore",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-native-american-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/native-american-flute.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 132256,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-20",
+    "guideFilename": "2020-08-21-native-american-gifts.md",
+    "productId": "huichol-eagle-necklace",
+    "originalProductName": "Huichol Eagle Choker Necklace (Etsy 452706266)",
+    "replacementProductName": "Huichol Beaded Eagle Choker Necklace Fair Trade Indigenous Jewelry (by Nierikalli)",
+    "replacementProductUrl": "https://www.etsy.com/listing/1372306540/huichol-beaded-eagle-choker-necklace",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/native-american-eagle-necklace.jpg",
+    "directProductImageUrl": "https://i.etsystatic.com/32777857/r/il/55dcf6/4703511920/il_570xN.4703511920_50eg.jpg",
+    "imageSourcePage": "https://www.etsy.com/listing/1372306540/huichol-beaded-eagle-choker-necklace",
+    "recommendedImageAltText": "Handmade Huichol beaded eagle choker necklace in traditional Wixarika peyote pattern by Nierikalli",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-native-american-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/native-american-eagle-necklace.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 48033,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-20",
+    "guideFilename": "2020-08-21-native-american-gifts.md",
+    "productId": "trixie-milo-flask",
+    "originalProductName": "Old Indian Head Fire Water 8oz Flask (Etsy 157364349)",
+    "replacementProductName": "Trixie & Milo Old Indian Fire Water 8 oz Multicolored Stainless Steel Flask (FK-0124)",
+    "replacementProductUrl": "https://www.acehardware.com/departments/home-and-decor/kitchen-utensils-and-gadgets/barware/6004618",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/old-indian-fire-water-flask.jpg",
+    "directProductImageUrl": "https://cdn-tp6.mozu.com/24645-37138/cms/37138/files/b8ae48ad-32fd-409c-a83f-9c7f2481bd81?_mzcb=_1788874713825",
+    "imageSourcePage": "https://www.acehardware.com/departments/home-and-decor/kitchen-utensils-and-gadgets/barware/6004618",
+    "recommendedImageAltText": "Trixie & Milo Old Indian Fire Water 8 oz stainless steel hip flask with vintage-style label",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2020-08-21-native-american-gifts.md"
+    ],
+    "status": "resolved",
+    "resolvedLocalImagePath": "/assets/old-indian-fire-water-flask.jpg",
+    "verifiedContentType": "image/jpeg",
+    "verifiedBytes": 681211,
+    "resolvedDate": "2026-12-02"
+  },
+  {
+    "batch": "batch-21",
+    "guideFilename": "2021-07-30-reader-gifts.md",
+    "productId": "kindle-paperwhite",
+    "originalProductName": "Kindle Paperwhite (10th Generation, 2018)",
+    "replacementProductName": "Amazon Kindle Paperwhite (16 GB, 12th Generation, Black)",
+    "replacementProductUrl": "https://www.amazon.com/dp/B0CFPJYX7P/",
+    "replacementAsin": "B0CFPJYX7P",
+    "existingLocalImagePath": "/assets/kindle-paperwhite.jpg",
+    "directProductImageUrl": "https://productimages.microcenter.com/0688394_779314.jpg",
+    "imageSourcePage": "https://www.microcenter.com/product/688394/amazon-kindle-paperwhite-16gb-(2024)",
+    "recommendedImageAltText": "Amazon Kindle Paperwhite 16 GB 12th Generation e-reader in Black",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2021-07-30-reader-gifts.md"
+    ],
+    "status": "non_amazon_source_available",
+    "acquisitionError": "HTTP 403 (text/html; charset=UTF-8)"
+  },
+  {
+    "batch": "batch-22",
+    "guideFilename": "2018-01-27-ed-sheeran-gifts.md",
+    "productId": "ed-sheeran-wall-calendar",
+    "originalProductName": "Ed Sheeran 2018 Wall Calendar (CA0129)",
+    "replacementProductName": "Ed Sheeran 2027 Wall Calendar 12 Month Celebrity Photo Fan Collectible",
+    "replacementProductUrl": "https://www.ebay.com/itm/227405654459",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/ed-sheeran-wall-calendar.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://www.ebay.com/itm/227405654459",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2018-01-27-ed-sheeran-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 403"
+  },
+  {
+    "batch": "batch-22",
+    "guideFilename": "2018-01-27-ed-sheeran-gifts.md",
+    "productId": "ed-sheeran-zip-hoodie",
+    "originalProductName": "Signwriter Slim Fit Zip Hoodie Black",
+    "replacementProductName": "A Little More Zip-Up Hoodie",
+    "replacementProductUrl": "https://usstore.edsheeran.com/products/a-little-more-zip-up-hoodie",
+    "replacementAsin": null,
+    "existingLocalImagePath": "/assets/ed-sheeran-hoodie.jpg",
+    "directProductImageUrl": null,
+    "imageSourcePage": "https://usstore.edsheeran.com/products/a-little-more-zip-up-hoodie",
+    "recommendedImageAltText": "",
+    "sharedDependency": false,
+    "usedInPosts": [
+      "2018-01-27-ed-sheeran-gifts.md"
+    ],
+    "status": "unresolved_missing_direct_url",
+    "acquisitionError": "source HTTP 429"
+  }
+]

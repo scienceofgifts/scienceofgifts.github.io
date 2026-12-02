@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "The Hidden Social Contract of Gift-Giving" 
 search-title: "The Social Rules of Gift-Giving Most People Don't Realize Exist"
 permalink: "/the-hidden-social-contract-of-gift-giving/"
@@ -38,6 +38,7 @@ source3: "Panoff, Michel. [Marcel Mauss's The Gift Revisited.](https://www.jstor
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

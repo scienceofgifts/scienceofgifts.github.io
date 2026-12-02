@@ -1,0 +1,36 @@
+{% assign related_count = 0 %}
+{% assign story = false %}
+{% if page.layout == 'unified-article' %}{% assign story = true %}{% endif %}
+{% capture cards %}
+{% for post in site.posts %}
+  {% assign affiliate_product = false %}{% if post.layout == 'unified-affiliate-product' or post.layout == 'product-page' %}{% assign affiliate_product = true %}{% endif %}
+  {% if post.url != page.url %}
+    {% assign post_story = false %}
+    {% if post.relative_path contains '_posts/blog/' or post.layout == 'article' or post.layout == 'unified-article' %}{% assign post_story = true %}{% endif %}
+    {% assign eligible = false %}
+    {% if include.product %}
+      {% assign eligible = affiliate_product %}
+    {% elsif post_story == story and affiliate_product == false and post.search != false and post.noindex != true %}
+      {% assign eligible = true %}
+    {% endif %}
+    {% if eligible %}
+      {% assign shared = 0 %}
+      {% for tag in post.tags %}{% if page.tags contains tag %}{% if include.product %}{% assign shared = shared | plus: 1 %}{% else %}{% unless tag == 'new' or tag == 'collections' or tag == 'blog' or tag == 'guide' or tag == 'gifts' %}{% assign shared = shared | plus: 1 %}{% endunless %}{% endif %}{% endif %}{% endfor %}
+      {% assign required_tags = 1 %}{% if include.product %}{% assign required_tags = 2 %}{% endif %}
+      {% if shared >= required_tags %}
+        {% if include.approved %}
+          <li><a class="related-card" href="{{ post.url | relative_url }}"><span class="related-card-thumb">{% include unified/legacy-card-image.html doc=post %}</span><strong>{{ post.title | escape }}</strong><small>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 135 | escape }}</small></a></li>
+        {% else %}
+        <li><a class="editorial-card" href="{{ post.url | relative_url }}">{% if include.product and post.img %}<img src="{{ post.img | prepend: '/assets/products/' | append: '-thumb.jpg' | relative_url }}" alt="" loading="lazy">{% else %}{% include unified/legacy-card-image.html doc=post %}{% endif %}<span><strong>{{ post.title | escape }}</strong><small>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 135 | escape }}</small></span></a></li>
+        {% endif %}
+        {% assign related_count = related_count | plus: 1 %}{% if related_count == 6 %}{% break %}{% endif %}
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% if include.approved %}
+  {% if related_count > 0 or include.links.size > 0 %}{% include guide/related.html cards=cards links=include.links %}{% endif %}
+{% else %}
+{% if related_count > 0 %}<section class="legacy-related" aria-labelledby="legacy-related-title"><h2 id="legacy-related-title">{% if include.product %}Similar Gift Suggestions{% elsif story %}Related Articles{% else %}Related Gift Guides{% endif %}</h2><ul class="editorial-grid">{{ cards }}</ul></section>{% endif %}
+{% endif %}

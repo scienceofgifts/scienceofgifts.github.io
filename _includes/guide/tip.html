@@ -1,0 +1,8 @@
+{% assign tip_body = include.content | strip %}
+{% if tip_body != '' %}
+{% assign tip_heading = include.heading | default: "Curator's Tip" %}
+<aside class="editorial-tip" aria-label="{{ tip_heading | escape }}">
+  <div class="editorial-tip-head">{% include guide/icon.html name='bulb' %}<span>{{ tip_heading | escape }}</span></div>
+  {{ tip_body | markdownify }}
+</aside>
+{% endif %}

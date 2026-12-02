@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "The Spotlight Effect in Gift-Giving" 
 search-title: "The Spotlight Effect Is Why You're Overthinking the Gift"
 permalink: "/the-spotlight-effect/"
@@ -29,6 +29,7 @@ source1: "Gilovich, T., Medvec, V. H., & Savitsky, K. (2000). [The spotlight eff
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">
@@ -50,7 +51,7 @@ I still think about it occasionally. I am almost certainly the only living perso
 
 Psychologists have a name for this. The spotlight effect. The very human tendency to believe you are being observed, evaluated, and remembered far more than you actually are. It shows up everywhere, but it does some of its most interesting work in the specific theater of gift-giving, where the giver arrives convinced their choices are about to be scrutinized, and the recipient arrives thinking mostly about their own face.
 
-In one study, participants were asked to wear a Barry Manilow t-shirt into a room of strangers. They estimated that about half the people in the room would notice it. The actual number was closer to twenty-five percent. The spotlight we imagine trained on ourselves burns much brighter in our own minds than in anyone else's.<sup>[1]</sup>
+In one study, participants were asked to wear a Barry Manilow t-shirt into a room of strangers. They estimated that about half the people in the room would notice it. The actual number was closer to twenty-five percent. The spotlight we imagine trained on ourselves burns much brighter in our own minds than in anyone else's.<sup id="citation-1">[1]</sup>
 
 Gift-giving turns out to be one of the more intense arenas for this distortion. The giver has spent time, sometimes an agonizing amount of it, selecting, second-guessing, wrapping, rehearsing how the moment will go. They arrive at the unwrapping with a full internal dossier on every decision they made. The recipient arrives having thought about approximately none of it.
 
@@ -89,7 +90,7 @@ What remains is something closer to a feeling about a person. That they showed u
 <br>
 
 
-{% include sources.html %}
+{% include unified/sources.html %}
 
 
 

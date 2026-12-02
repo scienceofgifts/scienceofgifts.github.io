@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Why Smart People Give Bad Gifts (The Empathy Gap)" 
 search-title: "The Empathy Gap in Gift-Giving (Why We Keep Buying the Wrong Things)"
 permalink: "/the-empathy-gap/"
@@ -29,6 +29,7 @@ source1: "Flynn, F.J., and Adams, G.S. [Money Can't Buy Love: Asymmetric Beliefs
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

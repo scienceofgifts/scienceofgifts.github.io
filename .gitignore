@@ -3,6 +3,7 @@ _site/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata/
+.wrangler/
 
 # Bundler
 .bundle/
@@ -17,6 +18,8 @@ s3_website.yml
 # Environment / credentials
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 *.pem
 *.key
 
@@ -24,3 +27,5 @@ s3_website.yml
 .DS_Store
 Thumbs.db
 *.swp
+
+amazon-worker-secrets.json

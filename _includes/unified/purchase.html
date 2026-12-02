@@ -1,0 +1,3 @@
+{% capture destination %}{% include unified/affiliate-url.html url=include.url retailer=include.retailer %}{% endcapture %}
+<a class="buy-button" href="{{ destination | strip | escape }}" rel="sponsored nofollow noopener">{% if include.retailer == 'amazon' and include.asin %}{{ include.label | default: 'Check Price' | escape }}{% else %}{{ include.label | default: 'View product' | escape }}{% endif %}</a>
+{% if include.retailer == 'amazon' and include.asin %}{% include unified/amazon-offer.html asin=include.asin %}{% endif %}

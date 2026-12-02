@@ -1,5 +1,5 @@
 ---
-layout: list-post
+layout: unified-article
 title:  "The Strange Life of a Screenwriter"
 home-title:  "The Strange Life of a Screenwriter"
 search-title: "Life of a Screenwriter: Strange, Funny, Oddly Rewarding"
@@ -26,6 +26,7 @@ excerpt: Staring at walls, arguing with fictional characters, and losing great i
 
 display-excerpt: From eavesdropping on strangers to arguing with fictional characters, screenwriting is a pretty odd way to spend your time.
 
+legacy_layout: list-post
 ---
 <div class="quote">
 	<div class="first-line">

@@ -1,0 +1,40 @@
+brand:
+  name: Science of Gifts
+  logo: /assets/unified/logo.png
+  browse_url: /collections/
+navigation:
+  - { label: Gift Guides, url: /collections/ }
+  - { label: For Him, url: /gifts-for-men/ }
+  - { label: For Her, url: /gifts-for-women/ }
+  - { label: Stories, url: /blog/ }
+  - { label: Shop, url: "https://shop.scienceofgifts.com/", icon: shop }
+features:
+  search: true
+  saved: true
+  cart: true
+retailers:
+  amazon:
+    tracking_id: scienceofgift-20
+  etsy:
+    publisher_id: MZU9ZCrpkEI
+    merchant_id: "54027"
+    endpoint: https://click.linksynergy.com/deeplink
+    unavailable_listings:
+      "840081398": "Currently unavailable on Etsy"
+      "1795217902": "Currently unavailable on Etsy"
+footer:
+  shop_links:
+    - { label: "Gifts for History Buffs", url: "https://shop.scienceofgifts.com/pages/history-gifts" }
+    - { label: "Greek Mythology Gifts", url: "https://shop.scienceofgifts.com/pages/greek-mythology-gifts" }
+    - { label: "American Civil War Gifts", url: "https://shop.scienceofgifts.com/pages/civil-war-gifts" }
+    - { label: "WWII History Gifts", url: "https://shop.scienceofgifts.com/pages/ww2-gifts" }
+    - { label: "Abraham Lincoln Gifts", url: "https://shop.scienceofgifts.com/pages/abraham-lincoln-gifts" }
+    - { label: "History Teacher Gifts", url: "https://shop.scienceofgifts.com/pages/gifts-for-history-teachers" }
+    - { label: "Dinosaur Gifts", url: "https://shop.scienceofgifts.com/pages/dinosaur-gifts" }
+    - { label: "HIMYM Gifts", url: "https://shop.scienceofgifts.com/pages/himym-gifts" }
+  publication_links:
+    - { label: "About", url: "/about/" }
+    - { label: "Contact", url: "/contact/" }
+    - { label: "Site Map", url: "/sitemap/" }
+    - { label: "Privacy Policy", url: "/privacy-policy/" }
+    - { label: "Affiliate Disclosure", url: "/affiliate-disclosure/" }

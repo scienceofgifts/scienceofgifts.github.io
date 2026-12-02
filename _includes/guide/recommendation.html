@@ -1,0 +1,39 @@
+{% assign item = include.pick %}
+{% assign item_id = item.id %}
+{% assign rank = item.rank | prepend: '0' | slice: -2, 2 %}
+{% include guide/resolve-price.html pick=item %}
+{% include guide/resolve-photo.html pick=item %}
+<section class="gift-entry" id="{{ item_id | escape }}" aria-labelledby="title-{{ item_id | escape }}" data-guide-recipient-pick="{{ item.recipients | join: ',' | escape }}">
+  <header class="gift-entry-head">
+    <div class="gift-entry-title-group">
+      {% if item.rank %}<span class="gift-rank" aria-hidden="true">{{ rank }}</span>{% endif %}
+      <h2 id="title-{{ item_id | escape }}" itemprop="headline">{{ item.headline | escape }}</h2>
+    </div>
+    <div class="gift-entry-meta">
+      {% if item.retailers.size > 1 %}<span>{{ item.retailers.size }} retailers</span>{% elsif item.source %}<span>{% if item.source == 'scienceofgifts' %}Science of Gifts Original{% else %}{{ item.source | capitalize }}{% endif %}</span>{% if resolved_price %}<span class="meta-sep" aria-hidden="true">·</span><span class="gift-price">{{ resolved_price | escape }}</span>{% elsif resolved_asin %}<span class="meta-sep" aria-hidden="true" hidden data-amazon-price-sep="{{ resolved_asin | escape }}">·</span><span class="gift-price" hidden data-amazon-price-meta="{{ resolved_asin | escape }}"></span>{% endif %}{% endif %}
+      {% if item.quickView %}{% include guide/quick-view-trigger.html item=item %}{% endif %}
+      {% if site.data.website.features.saved %}
+      <button type="button" class="pick-save-btn" data-save data-guide-item data-title="{{ item.headline | escape }}" data-url="{{ page.url | relative_url }}#{{ item_id | escape }}"{% if resolved_price %} data-price="{{ resolved_price | escape }}"{% elsif resolved_asin %} data-amazon-save-price="{{ resolved_asin | escape }}"{% endif %}{% if has_resolved_photo %}{% if item.photo %} data-image="{{ item.photo | relative_url | escape }}"{% elsif item.img %} data-image="{{ item.img | prepend: '/assets/' | append: '.jpg' | relative_url | escape }}"{% endif %}{% endif %} aria-pressed="false">{% include guide/icon.html name='bookmark' %}<span>Save</span></button>
+      {% endif %}
+    </div>
+  </header>
+  <div class="gift-entry-grid{% unless has_resolved_photo %} gift-entry-no-photo{% endunless %}"{% if item.orientation and has_resolved_photo %} data-media-orientation="{{ item.orientation | escape }}"{% endif %}>
+    {% if item.rank <= 3 %}{% assign photo_loading = 'eager' %}{% else %}{% assign photo_loading = 'lazy' %}{% endif %}
+    {% if has_resolved_photo %}{% if item.link %}<a class="gift-plate" href="{{ item.link | relative_url | escape }}"{% unless item.source == 'scienceofgifts' %} rel="noopener nofollow"{% endunless %}>{% include guide/photo.html pick=item loading=photo_loading %}</a>{% else %}<div class="gift-plate">{% include guide/photo.html pick=item loading=photo_loading %}</div>{% endif %}{% endif %}
+    <div class="gift-editorial-body">
+      <div class="prose">{{ include.prose }}</div>
+      {% if item.curatorTip %}{% if item.curatorTip.body %}{% include guide/tip.html content=item.curatorTip.body heading=item.curatorTip.heading %}{% else %}{% include guide/tip.html content=item.curatorTip %}{% endif %}{% endif %}
+      {% include guide/purchase.html pick=item %}
+
+    </div>
+  </div>
+  {% include guide/dossier.html pick=item %}
+  {% if item.gg or item.ideal %}
+  <div class="curator-notes" aria-label="Curator's notes for {{ item.headline | escape }}">
+    {% if item.gg %}<details class="curator-note" open><summary><span class="curator-note-label">{% include guide/icon.html name='check' %}<span>Why it Makes a Great Gift</span></span>{% include guide/icon.html name='chevron' %}</summary>{{ item.gg | markdownify }}</details>{% endif %}
+    {% if item.ideal %}<details class="curator-note" open><summary><span class="curator-note-label">{% include guide/icon.html name='user' %}<span>Ideal For</span></span>{% include guide/icon.html name='chevron' %}</summary><p>{{ item.ideal }}</p></details>{% endif %}
+  </div>
+  {% endif %}
+  {% if item.similarPicks.size > 0 %}{% include guide/alternatives.html pick=item %}{% endif %}
+  {% if item.quickView %}{% include guide/quick-view.html pick=item prose=include.prose %}{% endif %}
+</section>

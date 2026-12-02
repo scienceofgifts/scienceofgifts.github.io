@@ -1,0 +1,1 @@
+<button type="button" class="control save-toggle" data-save data-title="{{ page.title | escape }}" data-url="{{ page.url | relative_url }}" aria-pressed="false" aria-label="Save {{ include.label | default: 'page' }}: {{ page.title | escape }}">{% include pilot/astro-icon.html name='heart' %}<span>Save {{ include.label | default: 'page' }}</span></button>

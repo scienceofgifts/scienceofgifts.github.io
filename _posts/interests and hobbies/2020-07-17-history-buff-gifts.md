@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Why Your History Buff Friend Pauses Every Movie"
 search-title: "Psychology of the History Buff: What They Want in a Gift"
 permalink: "/gifts-for-history-buffs/"
@@ -21,6 +21,7 @@ schema-image: true
 excerpt: The friend who pauses every period drama to fact-check it isn’t escaping the present. Here’s what they’re really after, and what to gift them.   
 
 display-excerpt: Why history lovers prefer weight, craft, and provenance over novelty, and how to choose a gift a history buff will actually keep using.
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

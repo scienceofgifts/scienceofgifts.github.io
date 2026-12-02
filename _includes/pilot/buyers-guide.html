@@ -1,0 +1,15 @@
+{% assign buyer = page.buyersGuide %}
+{% if buyer.sections.size > 0 or buyer.lookFor.size > 0 or buyer.avoid.size > 0 or buyer.cheatSheet.size > 0 %}
+<section id="buyers-guide" class="pilot-guide-section buyers-guide">
+  <h2 class="theme-section-heading">{{ buyer.title | default: "Buyer's Guide" | escape }}</h2>
+  {% if buyer.intro %}<div class="pilot-copy">{{ buyer.intro | markdownify }}</div>{% endif %}
+  {% for section in buyer.sections %}
+    {% if section.title and section.body %}
+    <h3 class="theme-subsection-heading">{{ section.title | escape }}</h3><div class="pilot-copy">{{ section.body | markdownify }}</div>
+    {% endif %}
+  {% endfor %}
+  {% include pilot/buyer-ledger.html title='Cheat Sheet' rows=buyer.cheatSheet %}
+  {% include pilot/buyer-ledger.html title='What to Look For' rows=buyer.lookFor %}
+  {% include pilot/buyer-ledger.html title='What to Avoid' rows=buyer.avoid %}
+</section>
+{% endif %}

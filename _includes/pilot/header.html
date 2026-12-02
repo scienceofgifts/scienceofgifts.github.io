@@ -1,0 +1,19 @@
+<header class="pilot-header border-b border-[#E3E1DB]">
+  <div class="pilot-header-inner">
+    <a class="pilot-brand" href="{{ '/' | relative_url }}">Science of Gifts</a>
+    <form class="pilot-search" role="search" action="{{ '/search/' | relative_url }}">
+      <label class="sr-only" for="pilot-search-query">Search Science of Gifts</label>
+      {% include pilot/icon.html name="search" %}
+      <input id="pilot-search-query" type="search" name="query" placeholder="Search gifts, guides, recipients, or occasions" required>
+    </form>
+    <div class="pilot-header-tools">
+      <a class="pilot-mobile-search pilot-control" href="{{ '/search/' | relative_url }}" aria-label="Search">{% include pilot/icon.html name="search" %}</a>
+      <button data-cart-open aria-haspopup="dialog" class="pilot-bag pilot-control" type="button" aria-label="Open cart">{% include pilot/icon.html name="bag" %}<span data-cart-count>0</span></button>
+      <details class="pilot-mobile-menu">
+        <summary class="pilot-control">Menu</summary>
+        {% include pilot/navigation.html %}
+      </details>
+    </div>
+  </div>
+  <div class="pilot-desktop-nav">{% include pilot/navigation.html %}</div>
+</header>

@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Why Minimalist Gifts Often Feel More Premium" 
 search-title: "Why Minimalist Gifts Often Feel More Premium"
 permalink: "/why-minimalist-gifts-feel-premium/"
@@ -46,6 +46,7 @@ bookmark5: A Brief Guide on Mug Gifting Etiquette
 bookmark5-link: "#H5"
 bookmark6: Final Thoughts
 bookmark6-link: "#H6"
+legacy_layout: article
 ---
 
 <div class="quote">

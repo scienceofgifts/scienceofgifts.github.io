@@ -1,0 +1,17 @@
+<section class="related-shelf" aria-labelledby="related-shelf-heading">
+  <div class="related-shelf-head"><div><span class="kicker">Continue Reading</span><h2 id="related-shelf-heading">Related Gift Guides</h2></div></div>
+  <ul class="related-grid">
+    {% if include.cards %}{{ include.cards }}{% endif %}
+      {% for link in include.links limit:6 %}
+      {% assign doc = site.posts | concat: site.pages | where: 'url', link.url | first %}
+      {% assign image = link.image | default: doc.heroImage %}
+      <li><a class="related-card" href="{{ link.url | relative_url | escape }}">
+        {% if image.url %}<span class="related-card-thumb">{% include pilot/image.html image=image %}</span>
+        {% elsif doc %}<span class="related-card-thumb">{% include unified/legacy-card-image.html doc=doc %}</span>{% endif %}
+        <strong>{{ link.title | escape }}</strong>
+        {% assign excerpt = link.description | default: doc.excerpt %}
+        {% if excerpt %}<small>{{ excerpt | strip_html | normalize_whitespace | truncate: 135 | escape }}</small>{% endif %}
+      </a></li>
+      {% endfor %}
+  </ul>
+</section>

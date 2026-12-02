@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "The Modern Human's Guide to Gifting Like a Caveman"
 permalink: "/gift-guide/"
 
@@ -17,6 +17,7 @@ share-option: true
 alt-text: A funny puppy in a santa cap photo
 tags: [gifts, blog, guide, gift guide]
 excerpt: Find out how models of human behaviour that have been around ever since thousands of years can help us become better gifters and build better relationships through gifts. 
+legacy_layout: article
 ---
 
 <div class="quote">

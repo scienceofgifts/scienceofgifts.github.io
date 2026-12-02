@@ -1,0 +1,5 @@
+{% assign stem = include.doc.url | remove: '/' %}
+{% assign thumb = stem | prepend: '/assets/' | append: '-thumb.jpg' %}
+{% assign img = site.static_files | where: 'path', thumb | first %}
+{% unless img %}{% assign fallback = stem | prepend: '/assets/' | append: '.jpg' %}{% assign img = site.static_files | where: 'path', fallback | first %}{% endunless %}
+{% if img %}<img src="{{ img.path | relative_url | escape }}" alt="{{ include.doc.alt-text | default: '' | escape }}" loading="lazy" decoding="async">{% endif %}

@@ -1,8 +1,10 @@
 ---
-layout: gift-collections-page
+layout: unified-collection
 title: Gifts For Animal Lovers
 sitemap: false
 excerpt: If you know their favorite animal, you can surprise them with a gift related to it. We've picked the most lovable gifts for all kinds of animal lovers.
+legacy_layout: gift-collections-page
+noindex: true
 ---
  
 
@@ -13,7 +15,7 @@ excerpt: If you know their favorite animal, you can surprise them with a gift re
 		<img src="../assets/icons/elephant-icon.png" alt="Animal Lovers">
 	</span>
 	<h1>{{ page.title }}</h1>
-	{% if page.excerpt %}<p>{{ page. excerpt }}{% endif %}</p>
+	{% if page.excerpt %}<p>{{ page.excerpt }}</p>{% endif %}
 </div>
 
  <div class="counter">
@@ -27,26 +29,13 @@ excerpt: If you know their favorite animal, you can surprise them with a gift re
   {% endif %}
   </div>
 
-<ul class="list">
+<ul class="archive-grid">
 	{% assign sorted-posts = site.posts | where: "tags","animals" %}
 {% for post in sorted-posts limit: 50 %}
-<li class= "product-list-item" id="product-list-{% increment counter %}" >
-<a href="{{ post.url }}">
-<span class= "product-list-image">
-<img src="/assets/{{ post.url | remove:'/' }}-gallery.jpg">
-</span>
-<h2>{{ post.title }}</h2>
- 	<p class="summery">{{post.excerpt | truncate: 120 }}</p>
- 	<span class="source">Collection</span>
- 	<span class="button">View More</span>
- </a>
- </li>
+{% include unified/archive-card.html doc=post image_kind='gallery.jpg' limit=120 label='Collection' %}
 {% endfor %}
 </ul>
  
 </div>
 
 
-<style>
-	.animal-lover-gifts-nav {border-bottom: 3px solid #eee;}
-</style>

@@ -1,5 +1,5 @@
 ---
-layout: list-post
+layout: unified-article
 title:  "Unique or Specific Gifts Won't Please Your Recipient"
 permalink: "/unique-and-specific-gifts/"
 date:  2021-08-16
@@ -12,6 +12,7 @@ share-option: true
 alt-text: A woman with her gift
 tags: [gifts, blog, guide, unique]
 excerpt: A look on poor gifting choices resulting from givers trying to find unique and specific gift ideas and how recipients don't value such gifts as you'd expect.  
+legacy_layout: list-post
 ---
 
 <div class="quote">

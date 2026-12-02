@@ -1,0 +1,38 @@
+---
+layout: unified-base
+---
+
+<main id="main-content" class="sog-legacy{% if page.layout == 'unified-affiliate-guide' %} sog-reference-guide{% endif %}"><article>
+  <header>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / {% if page.layout == 'unified-article' %}<a href="/blog/">Stories</a>{% else %}<a href="/collections/">Gift Guides</a>{% if page.guide_section %} / {{ page.guide_section | escape }}{% endif %}{% endif %}</nav>
+    <h1>{{ page.title | escape }}</h1>
+    {% assign deck = page.display-excerpt | default: page.excerpt %}
+    {% if deck %}<p class="deck">{{ deck | strip_html | escape }}</p>{% endif %}
+    <div class="byline">
+      {% if page.author %}<span>{{ page.author | remove_first: 'By ' }}</span>{% endif %}{% if page.meta %}<span>{{ page.meta }}</span>{% endif %}
+      {% include unified/editorial-dates.html %}
+      {% if display_date %}<span>Last Updated <time datetime="{{ display_date | date_to_xmlschema }}">{{ display_date | date: "%b %-d, %Y" }}</time></span>{% endif %}
+      {% if page.layout == 'unified-article' %}{% include unified/save.html label='story' %}{% else %}{% include unified/save.html label='guide' %}{% endif %}
+    </div>
+    {% if page.alt-text %}
+      {% assign jpg = page.url | remove: '/' | prepend: '/assets/' | append: '.jpg' %}
+      {% assign webp = page.url | remove: '/' | prepend: '/assets/' | append: '.webp' %}
+      {% assign images = site.static_files | where: 'path', webp %}
+      {% if images.size > 0 and page.legacy_layout != 'list-post' and page.legacy_layout != 'post' %}{% assign hero = webp %}{% else %}{% assign hero = jpg %}{% endif %}
+      <figure class="hero editorial-hero"{% if page.hero-position %} style="--editorial-image-position: {{ page.hero-position | escape }}"{% endif %}><img src="{{ hero | relative_url }}" alt="{{ page.alt-text | escape }}" fetchpriority="high"></figure>
+    {% endif %}
+  </header>
+  {% if page.layout == 'unified-affiliate-guide' %}
+    {% unless content contains 'class="disclosure"' %}<p class="disclosure">Some links in this guide are affiliate links. <a href="/affiliate-disclosure/">Affiliate disclosure</a></p>{% endunless %}
+  {% endif %}
+  {% unless content contains 'class="contents-box"' or content contains 'class="bookmark-list"' %}
+    <details class="toc" data-toc hidden><summary>In this {% if page.layout == 'unified-affiliate-guide' %}guide{% else %}article{% endif %}</summary><ol></ol></details>
+  {% endunless %}
+  <div class="body" data-editorial>{{ content }}</div>
+  {% if page.legacy_layout %}
+    {% unless content contains 'class="legacy-author"' or content contains 'class="legacy-newsletter"' or content contains 'class="legacy-related"' %}
+      <div class="body">{% include post-article-new.html %}</div>
+    {% endunless %}
+  {% endif %}
+  {% if page.comments %}{% include disqus.html %}{% endif %}
+</article></main>

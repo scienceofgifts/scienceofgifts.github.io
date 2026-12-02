@@ -1,0 +1,4 @@
+{% assign asin = include.asin | strip | upcase %}
+{% if asin.size == 10 %}
+<div data-amazon-offer="{{ asin | escape }}" data-endpoint="{{ '/api/products/' | relative_url }}"{% if include.compact %} data-amazon-compact{% endif %} hidden></div>
+{% endif %}

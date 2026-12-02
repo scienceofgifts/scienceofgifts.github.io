@@ -1,0 +1,20 @@
+<header class="site-header approved-masthead" id="site-header" data-scrolled="false">
+  <div class="site-header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Science of Gifts home"><img class="site-brand-logo" src="{{ site.data.website.brand.logo | relative_url }}" alt="Science of Gifts" loading="eager"></a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="{{ '/collections/' | relative_url }}">Editions</a>
+      <a href="{{ '/paris-themed-gifts/' | relative_url }}"{% if page.url == '/paris-themed-gifts/' %} aria-current="page"{% endif %}>Paris Guide</a>
+      <a href="{{ '/gifts-for-mechanics/' | relative_url }}"{% if page.url == '/gifts-for-mechanics/' %} aria-current="page"{% endif %}>Mechanics</a>
+      <a href="{{ '/dinosaur-gifts/' | relative_url }}">Dinosaurs</a>
+      <a href="{{ '/blog/' | relative_url }}">Stories</a>
+    </nav>
+    <div class="site-tools">
+      {% if site.data.website.features.search %}<button type="button" class="icon-btn" data-open="search" aria-label="Search guides and stories">{% include guide/icon.html name='search' %}</button>{% endif %}
+      {% if site.data.website.features.saved %}<button type="button" class="icon-btn" data-open="saved" aria-label="Saved gifts (0)">{% include guide/icon.html name='heart' %}<span class="saved-label">Saved</span><span class="saved-count" data-saved-count data-empty="true">(0)</span></button>{% endif %}
+      {% if site.data.website.features.cart %}<button type="button" class="icon-btn" data-cart-open aria-haspopup="dialog" aria-label="Shopping bag (0)">{% include guide/icon.html name='bag' %}<span class="saved-label">Bag</span><span class="saved-count" data-cart-count data-empty="true">0</span></button>{% endif %}
+      <a class="header-cta" href="{{ '/collections/' | relative_url }}">Browse Guides</a>
+      <button type="button" class="icon-btn mobile-only" data-open="menu" aria-label="Open menu">{% include guide/icon.html name='menu' %}</button>
+    </div>
+  </div>
+  <div class="reading-progress" aria-hidden="true"><div class="reading-progress-fill" data-approved-progress-bar></div></div>
+</header>

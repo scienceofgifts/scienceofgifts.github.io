@@ -1,0 +1,17 @@
+{% assign recommendation = page.legacy_recommendations | where: 'rank', include.rank | first %}
+{% if recommendation and recommendation.headline %}
+<div class="number"{% if include.rank == 1 %} id="H1"{% endif %}>{{ include.rank }}.</div><h2 itemprop="headline">{{ recommendation.headline }}</h2>
+{% include unified/recommendation-card.html pick=recommendation show_source=true %}
+{% if recommendation.gg %}
+<details class="dropdown">
+  <summary><strong><span class="gg"><img src="/assets/icons/tick-mark-2.png" alt="*" width="30" height="30"></span>Why it Makes a Great Gift</strong></summary>
+  <p>{{ recommendation.gg }}</p>
+</details>
+{% endif %}
+{% if recommendation.ideal %}
+<details class="dropdown">
+  <summary><span class="gg"><img src="/assets/icons/ideal-recipient.png" alt="*" width="30" height="30"></span>Ideal For</summary>
+  <p>{{ recommendation.ideal }}</p>
+</details>
+{% endif %}
+{% endif %}

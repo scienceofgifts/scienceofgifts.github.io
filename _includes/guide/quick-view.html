@@ -1,0 +1,38 @@
+{% assign preview = include.pick %}
+{% assign preview_rank = preview.rank | prepend: '0' | slice: -2, 2 %}
+{% include guide/resolve-price.html pick=preview %}
+{% include guide/resolve-photo.html pick=preview %}
+<dialog class="modal quickview-modal quickview-panel" id="quickview-{{ preview.id | escape }}" aria-labelledby="quickview-title-{{ preview.id | escape }}">
+  <div class="quickview-shell">
+    <header class="quickview-header">
+      <div>
+        <span class="drawer-kicker">{% if editorial.category %}{{ editorial.category | escape }} · {% endif %}Pick {{ preview_rank }}</span>
+        <h2 id="quickview-title-{{ preview.id | escape }}">{{ preview.headline | escape }}</h2>
+      </div>
+      <form method="dialog"><button type="submit" class="icon-btn" aria-label="Close Quick View">{% include guide/icon.html name='close' %}</button></form>
+    </header>
+    <div class="quickview-body">
+      <div class="quickview-layout">
+        {% if has_resolved_photo %}<div class="quickview-photo">{% include guide/photo.html pick=preview %}</div>{% endif %}
+        <div class="quickview-content">
+          {% if preview.description %}<div class="quickview-listing">{{ preview.description | escape }}</div>{% endif %}
+          {% assign first_paragraph = include.prose | split: '<p>' %}
+          {% if preview.quickView.body %}<div class="quickview-summary">{{ preview.quickView.body | markdownify }}</div>
+          {% elsif first_paragraph[1] %}<p class="quickview-summary">{{ first_paragraph[1] | split: '</p>' | first | strip_html }}</p>{% endif %}
+          {% include guide/purchase.html pick=preview compact=true %}
+          {% include guide/dossier.html pick=preview %}
+          {% if preview.gg or preview.ideal %}
+          <div class="quickview-curator">
+            {% if preview.gg %}<div class="quickview-curator-item"><strong>Why it Makes a Great Gift</strong>{{ preview.gg | markdownify }}</div>{% endif %}
+            {% if preview.ideal %}<div class="quickview-curator-item"><strong>Ideal For</strong><p>{{ preview.ideal }}</p></div>{% endif %}
+          </div>
+          {% endif %}
+          <div class="quickview-footer-bar">
+            {% if site.data.website.features.saved %}<button type="button" class="pick-save-btn" data-save data-title="{{ preview.headline | escape }}" data-url="{{ page.url | relative_url }}#{{ preview.id | escape }}"{% if resolved_price %} data-price="{{ resolved_price | escape }}"{% elsif resolved_asin %} data-amazon-save-price="{{ resolved_asin | escape }}"{% endif %}{% if has_resolved_photo %}{% if preview.photo %} data-image="{{ preview.photo | relative_url | escape }}"{% elsif preview.img %} data-image="{{ preview.img | prepend: '/assets/' | append: '.jpg' | relative_url | escape }}"{% endif %}{% endif %} aria-pressed="false">{% include guide/icon.html name='bookmark' %}<span>Save to shortlist</span></button>{% endif %}
+            <a class="text-link-arrow" href="#{{ preview.id | escape }}" data-guide-quick-close>Read full entry in guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

@@ -1,5 +1,5 @@
 ---
-layout: product-page
+layout: unified-affiliate-product
 title:  "Natural Turquoise Earrings"
 permalink: "gifts/natural-turquoise-earrings/"
 date:  2019-11-12
@@ -10,7 +10,7 @@ comments: false
 img: natural-turquoise-earrings
 newsletter: false
 suggested: true
-buy-link-etsy: https://www.awin1.com/cread.php?awinmid=10690&awinaffid=646091&ued=https%3A%2F%2Fwww.etsy.com%2Flisting%2F225769267%2Fnatural-turquoise-earrings-small-78-inch
+buy-link-etsy: https://www.etsy.com/listing/225769267/natural-turquoise-earrings-small-78-inch
 buy-text: Shop Now
 share-option: true
 tags: [products, womens]
@@ -24,6 +24,10 @@ not-to-gift-1: Women with specific taste in jewelry
 not-to-gift-2: idots
 not-to-gift-3: assholes
 excerpt: A beautiful pair of handmade turquoise earrings you can gift to the women in your life. Impress them with this unique gift.  
+legacy_layout: product-page
+noindex: true
+ideal_recipients: ["Women born in December", "Women who are follow Astronomy", "Wife or girlfriend"]
+unsuitable_recipients: ["Women with specific taste in jewelry", "idots", "assholes"]
 ---
 
 Jewelry has been one of the most popular gifts since the dawn of civilization. I’m sure even cavemen gifted their wives jewelry made out of stones and animal bones. It’s considered romantic and well as a gift. 

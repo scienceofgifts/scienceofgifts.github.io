@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "The Essential Guide to Meaningful Gifts for Introverts"
 search-title: "How to Pick Thoughtful Gifts for Introverts"
 permalink: "/picking-gifts-for-introverts/"
@@ -56,6 +56,7 @@ bookmark6:  Avoid Overwhelming Gifts
 bookmark6-link: "#H6"
 bookmark7: Final Thoughts
 bookmark7-link: "#H7"
+legacy_layout: article
 ---
 
 <div class="quote">

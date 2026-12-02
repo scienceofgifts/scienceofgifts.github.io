@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "The Role of Identity in Gift-Giving" 
 search-title: "The Psychology of Identity in Gift-Giving"
 permalink: "/identity-in-gift-giving/"
@@ -30,6 +30,7 @@ source2: "Baskin, E., Wakslak, C. J., Trope, Y., & Novemsky, N. (2014). [Why Fea
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

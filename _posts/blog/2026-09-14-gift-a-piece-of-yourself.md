@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Why the Best Gifts Come From Your Own Taste" 
 search-title: "Why Gifting a Piece of Yourself Deepens Connection"
 permalink: "/gift-a-piece-of-yourself/"
@@ -34,6 +34,7 @@ source3: "Julian Givi, Jeffrey Galak, and Elanor F. Williams, [Why Certain Gifts
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

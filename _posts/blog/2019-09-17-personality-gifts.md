@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Recipient Personality Types & What to Give Them"
 search-title: "How to Consider Your Recipient's Personality When Picking a Gift"
 permalink: "/recipient-personality-types/"
@@ -18,6 +18,7 @@ share-option: true
 alt-text: People with different personalties 
 tags: [gifts, blog, personality]
 excerpt: Not all gifts are created equal. Whether your recipient will like your gift depends on whether it suits their personality. In this post I discuss how personality traits affect gift giving.  
+legacy_layout: article
 ---
 
 <div class="quote">

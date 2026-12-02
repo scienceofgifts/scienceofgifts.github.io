@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Gift Etiquette: Should You Ask What Someone Wants?" 
 search-title: "Is It Rude to Ask What Someone Wants as a Gift?"
 permalink: "/asking-what-someone-wants-as-a-gift/"
@@ -38,6 +38,7 @@ source3: "Panoff, Michel. [Marcel Mauss's The Gift Revisited.](https://www.jstor
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

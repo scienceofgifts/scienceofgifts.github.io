@@ -1,5 +1,5 @@
 ---
-layout: list-post
+layout: unified-article
 title:  "How Giving Too Many Gifts Can Hurt Your Relationships"
 search-title: "The Problem With Giving Too Many Gifts - Science of Gifts"
 permalink: "/over-gifting/"
@@ -13,6 +13,7 @@ share-option: true
 alt-text: A woman with her gift
 tags: [gifts, blog, guide, overgifting]
 excerpt: When it comes to giving gifts, the more is not always the merrier. Thoughts on gift giving behaviour among insecure lovers.  
+legacy_layout: list-post
 ---
 
 <div class="quote">

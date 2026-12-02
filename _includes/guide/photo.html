@@ -1,0 +1,9 @@
+{% assign guide_image = nil %}
+{% if include.pick.imageFromProduct %}
+  {% assign guide_product = site.pages | concat: site.posts | where: 'url', include.pick.link | first %}
+  {% unless guide_product %}{% assign guide_product = site.pilot_fixtures | where: 'url', include.pick.link | first %}{% endunless %}
+  {% assign guide_image = guide_product.images.first %}
+{% endif %}
+{% assign photo = guide_image.url | default: include.pick.photo %}
+{% if photo == nil and include.pick.img %}{% assign photo = include.pick.img | prepend: '/assets/' | append: '.jpg' %}{% endif %}
+{% if photo %}<img src="{{ photo | relative_url | escape }}" alt="{{ guide_image.alt | default: include.pick.img-alt | escape }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async"{% assign guide_width = guide_image.width | default: include.pick.width %}{% assign guide_height = guide_image.height | default: include.pick.height %}{% if guide_width and guide_height %} width="{{ guide_width }}" height="{{ guide_height }}"{% endif %}>{% endif %}

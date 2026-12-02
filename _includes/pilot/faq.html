@@ -1,0 +1,24 @@
+{% if include.faqs.size > 0 %}
+<section id="faq" class="{% if include.product %}pilot-product-section{% else %}pilot-guide-section{% endif %}" aria-labelledby="heading-faq">
+  {% include pilot/section-heading.html id='faq' title='Frequently Asked Questions' icon='circle-help' %}
+  <div class="pilot-faq">
+    {% for faq in include.faqs %}{% if faq.question and faq.answer %}
+    <details class="profile-disclosure">
+      <summary><span>{{ faq.question | escape }}</span>{% include pilot/astro-icon.html name='chevron-down' %}</summary>
+      <div class="pilot-faq-answer pilot-copy">
+        {{ faq.answer | markdownify }}
+        {% if faq.links.size > 0 %}
+        <ul class="pilot-faq-links">
+          {% for lnk in faq.links %}
+          {% assign lnk_external = false %}
+          {% if lnk.href contains 'https://' or lnk.href contains 'http://' %}{% assign lnk_external = true %}{% endif %}
+          <li><a href="{{ lnk.href | relative_url | escape }}"{% if lnk_external %} target="_blank" rel="noopener noreferrer"{% endif %}><span>{{ lnk.label | escape }}</span>{% if lnk_external %}{% include pilot/astro-icon.html name='external-link' %}{% endif %}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </details>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+{% endif %}

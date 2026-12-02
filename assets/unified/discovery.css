@@ -1,0 +1,1456 @@
+/* ==========================================================================
+ * Science of Gifts — Editorial Discovery Editions (Men & Women)
+ * Layered atop tokens.css & editorial.css.
+ * Combines independent lifestyle publication craft with tactile boutique
+ * product curation. Zero pill clutter, zero pink/blue clichés.
+ * ========================================================================== */
+
+.discovery-page {
+  background: var(--sog-canvas);
+  color: var(--sog-ink-body);
+}
+
+.disc-container {
+  width: 100%;
+  max-width: var(--sog-max-site);
+  margin: 0 auto;
+  padding-inline: clamp(1.125rem, 3.2vw, 2.5rem);
+}
+
+.disc-section {
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+  border-top: 1px solid var(--sog-rule);
+}
+
+.disc-section--flush-top {
+  border-top: 0;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.disc-section--warm {
+  background: var(--sog-surface-warm);
+}
+
+/* ==========================================================================
+ * Editorial Typography & Section Headers
+ * ========================================================================== */
+
+.disc-kicker {
+  display: inline-block;
+  font-family: var(--sog-font-body);
+  font-size: var(--sog-size-kicker);
+  font-weight: 600;
+  letter-spacing: var(--sog-tracking-kicker);
+  text-transform: uppercase;
+  color: var(--sog-ink-muted);
+}
+
+.disc-section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1rem, 2.5vw, 2.75rem);
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 3.4vw, 2.75rem);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--sog-rule);
+}
+
+.disc-section-head--compact {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.disc-section-title {
+  margin: 0.35rem 0 0;
+  font-family: var(--sog-font-display);
+  font-weight: var(--sog-weight-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.16;
+  letter-spacing: var(--sog-tracking-display);
+  color: var(--sog-ink-strong);
+}
+
+.disc-section-deck {
+  margin: 0;
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: var(--sog-ink-secondary);
+  max-width: 48ch;
+  justify-self: end;
+}
+
+.disc-chapter-index {
+  font-family: var(--sog-font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--sog-ink-muted);
+  margin-right: 0.65rem;
+}
+
+/* Editorial quick-jump edition bar */
+.disc-edition-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--sog-rule);
+  font-size: var(--sog-size-meta);
+  color: var(--sog-ink-muted);
+}
+
+.disc-edition-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--sog-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+
+.disc-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.25rem;
+}
+
+.disc-jump-links a {
+  color: var(--sog-ink-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  padding-block: 0.2rem;
+  border-bottom: 1px solid transparent;
+  transition: color var(--sog-duration-fast) var(--sog-ease),
+    border-color var(--sog-duration-fast) var(--sog-ease);
+}
+
+.disc-jump-links a:hover,
+.disc-jump-links a:focus-visible {
+  color: var(--sog-navy);
+  border-bottom-color: var(--sog-navy);
+}
+
+/* ==========================================================================
+ * HERO 1 — MEN'S MONOGRAPH EDITION (Asymmetric Split + Companion Ledger)
+ * ========================================================================== */
+
+.disc-hero-men {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  align-items: start;
+  padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.disc-hero-men-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.disc-hero-title {
+  margin: 0;
+  font-family: var(--sog-font-display);
+  font-weight: var(--sog-weight-display);
+  font-size: clamp(2.35rem, 4.5vw, 3.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.026em;
+  color: var(--sog-ink-strong);
+}
+
+.disc-hero-deck {
+  margin: 0;
+  font-size: clamp(1.03rem, 1.35vw, 1.175rem);
+  line-height: 1.62;
+  color: var(--sog-ink-secondary);
+  max-width: 48ch;
+}
+
+.disc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.disc-hero-ledger {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sog-rule-strong);
+}
+
+.disc-hero-ledger-title {
+  margin: 0 0 0.85rem;
+  font-size: var(--sog-size-kicker);
+  font-weight: 600;
+  letter-spacing: var(--sog-tracking-kicker);
+  text-transform: uppercase;
+  color: var(--sog-ink-muted);
+}
+
+.disc-hero-ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.disc-hero-ledger-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--sog-rule);
+}
+
+.disc-hero-ledger-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.disc-hero-ledger-thumb {
+  width: 56px;
+  height: 56px;
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.disc-hero-ledger-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.disc-hero-ledger-meta {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--sog-ink-muted);
+  margin-bottom: 0.15rem;
+}
+
+.disc-hero-ledger-name {
+  margin: 0;
+  font-family: var(--sog-font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--sog-ink-strong);
+}
+
+.disc-hero-ledger-btn {
+  background: none;
+  border: 0;
+  padding: 0.4rem 0.5rem;
+  font-family: var(--sog-font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sog-link);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.disc-hero-ledger-btn:hover,
+.disc-hero-ledger-btn:focus-visible {
+  color: var(--sog-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.disc-hero-spotlight {
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  padding: clamp(1.15rem, 2.2vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.disc-hero-spotlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--sog-rule);
+  font-size: 0.75rem;
+  color: var(--sog-ink-muted);
+}
+
+.disc-hero-spotlight-media {
+  position: relative;
+  background: var(--sog-paper);
+  border-radius: var(--sog-radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  min-height: 290px;
+}
+
+.disc-hero-spotlight-media img {
+  width: 100%;
+  max-height: 360px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.disc-hero-spotlight-title {
+  margin: 0;
+  font-family: var(--sog-font-display);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 480;
+  line-height: 1.2;
+  color: var(--sog-ink-strong);
+}
+
+.disc-hero-spotlight-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--sog-ink-secondary);
+}
+
+/* ==========================================================================
+ * HERO 2 — WOMEN'S SALON EDITION (Editorial Masthead + Gallery Triptych)
+ * ========================================================================== */
+
+.disc-hero-women {
+  padding-block: clamp(1.35rem, 2.6vw, 2.25rem) clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.disc-hero-women-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.1rem, 2.6vw, 2.75rem);
+  align-items: end;
+  padding-bottom: clamp(1.15rem, 2.2vw, 1.65rem);
+  margin-bottom: clamp(1.15rem, 2.2vw, 1.65rem);
+  border-bottom: 1px solid var(--sog-rule);
+}
+
+.disc-hero-women-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-self: end;
+  max-width: 46ch;
+}
+
+.disc-hero-triptych {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: stretch;
+}
+
+.disc-triptych-lead {
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.4vw, 1.85rem);
+  align-items: center;
+}
+
+.disc-triptych-lead-media {
+  background: var(--sog-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.disc-triptych-lead-media img {
+  width: 100%;
+  max-height: 350px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.disc-triptych-lead-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.disc-triptych-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.disc-vignette-card {
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  padding: 1.15rem;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.disc-vignette-media {
+  background: var(--sog-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+}
+
+.disc-vignette-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.disc-vignette-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* ==========================================================================
+ * SHARED PRODUCT CARDS & ACTIONS (Editorial Restraint)
+ * ========================================================================== */
+
+.disc-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  overflow: hidden;
+  transition: border-color var(--sog-duration-med) var(--sog-ease);
+}
+
+.disc-card:hover {
+  border-color: var(--sog-rule-strong);
+}
+
+.disc-card--borderless {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.disc-card--borderless .disc-media {
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+}
+
+.disc-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sog-paper);
+  padding: clamp(0.85rem, 1.6vw, 1.35rem);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.disc-media--square {
+  aspect-ratio: 1 / 1;
+}
+
+.disc-media--tall {
+  aspect-ratio: 5 / 4;
+}
+
+.disc-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 320ms var(--sog-ease);
+}
+
+.disc-card:hover .disc-media img,
+.disc-horizontal-card:hover .disc-horizontal-media img,
+.disc-feature-lead:hover .disc-feature-media img {
+  transform: scale(1.022);
+}
+
+.disc-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.65rem;
+  padding: 1.15rem 1.25rem 1.25rem;
+}
+
+.disc-card--borderless .disc-card-body {
+  padding: 0.95rem 0.15rem 0;
+}
+
+.disc-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+  font-size: 0.78125rem;
+  line-height: 1.4;
+  color: var(--sog-ink-muted);
+}
+
+.disc-meta-index {
+  font-family: var(--sog-font-mono);
+  font-weight: 500;
+  color: var(--sog-ink-secondary);
+}
+
+.disc-meta-price {
+  font-family: var(--sog-font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--sog-ink-strong);
+}
+
+.disc-meta-origin {
+  font-weight: 600;
+  color: var(--sog-navy);
+}
+
+.disc-meta-sep {
+  color: var(--sog-rule-strong);
+  user-select: none;
+}
+
+.disc-card-title {
+  margin: 0;
+  font-family: var(--sog-font-display);
+  font-size: clamp(1.1rem, 1.35vw, 1.26rem);
+  font-weight: 480;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  color: var(--sog-ink-strong);
+}
+
+.disc-card-title--lg {
+  font-size: clamp(1.3rem, 1.85vw, 1.62rem);
+}
+
+.disc-card-note {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.6;
+  color: var(--sog-ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.disc-card-bestfor {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--sog-ink-muted);
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--sog-rule);
+}
+
+.disc-card-bestfor strong {
+  color: var(--sog-ink-secondary);
+  font-weight: 600;
+}
+
+.disc-card-footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--sog-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.disc-card-primary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.disc-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.55rem 0.95rem;
+  background: var(--sog-navy);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--sog-font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: var(--sog-radius-sm);
+  border: 1px solid var(--sog-navy);
+  transition: background-color var(--sog-duration-fast) var(--sog-ease),
+    border-color var(--sog-duration-fast) var(--sog-ease);
+}
+
+.disc-cta-primary:hover,
+.disc-cta-primary:focus-visible {
+  background: var(--sog-navy-hover);
+  border-color: var(--sog-navy-hover);
+  color: #FFFFFF;
+}
+
+.disc-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.5rem 0.85rem;
+  background: transparent;
+  color: var(--sog-ink-strong);
+  text-decoration: none;
+  font-family: var(--sog-font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: var(--sog-radius-sm);
+  border: 1px solid var(--sog-rule-strong);
+  transition: background-color var(--sog-duration-fast) var(--sog-ease),
+    border-color var(--sog-duration-fast) var(--sog-ease);
+}
+
+.disc-cta-secondary:hover,
+.disc-cta-secondary:focus-visible {
+  background: var(--sog-surface-warm);
+  border-color: var(--sog-ink-secondary);
+}
+
+.disc-card-utility-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.disc-review-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--sog-link);
+  text-decoration: none;
+  font-weight: 600;
+  padding-block: 0.25rem;
+}
+
+.disc-review-link:hover,
+.disc-review-link:focus-visible {
+  color: var(--sog-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.disc-utility-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.disc-icon-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  padding: 0.25rem 0.55rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--sog-radius-sm);
+  font-family: var(--sog-font-body);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--sog-ink-secondary);
+  cursor: pointer;
+  transition: color var(--sog-duration-fast) var(--sog-ease),
+    background-color var(--sog-duration-fast) var(--sog-ease),
+    border-color var(--sog-duration-fast) var(--sog-ease);
+}
+
+.disc-icon-action:hover,
+.disc-icon-action:focus-visible {
+  color: var(--sog-ink-strong);
+  background: var(--sog-surface-warm);
+  border-color: var(--sog-rule);
+}
+
+.disc-icon-action[aria-pressed='true'] {
+  color: var(--sog-navy);
+  background: var(--sog-navy-tint);
+  border-color: #C7D6E6;
+  font-weight: 600;
+}
+
+.disc-icon-action[aria-pressed='true'] svg {
+  fill: var(--sog-navy);
+}
+
+/* ==========================================================================
+ * EDITOR'S SELECTIONS COMPOSITIONS (Distinct for Men vs Women)
+ * ========================================================================== */
+
+/* Men: Lead Horizontal Split + 2-column Dossier Grid */
+.disc-lead-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  align-items: center;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+
+.disc-lead-split-media {
+  background: var(--sog-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.disc-lead-split-media img {
+  width: 100%;
+  max-height: 360px;
+  height: auto;
+  object-fit: contain;
+}
+
+.disc-lead-split-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.disc-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+/* Women: 2 Large Salon Feature Cards + 4 Crisp Folio Cards */
+.disc-salon-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.disc-folio-quad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+/* Horizontal editorial card (used in broadsheets, ledgers, folio quads) */
+.disc-horizontal-card {
+  display: grid;
+  grid-template-columns: minmax(120px, 165px) minmax(0, 1fr);
+  gap: 1.25rem;
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  padding: 1.15rem;
+  align-items: start;
+  transition: border-color var(--sog-duration-med) var(--sog-ease);
+}
+
+.disc-horizontal-card:hover {
+  border-color: var(--sog-rule-strong);
+}
+
+.disc-horizontal-media {
+  background: var(--sog-paper);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  overflow: hidden;
+}
+
+.disc-horizontal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 300ms var(--sog-ease);
+}
+
+.disc-horizontal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+/* ==========================================================================
+ * THEMED EDITORIAL CHAPTER LAYOUTS (4 Distinct Compositions)
+ * ========================================================================== */
+
+/* Layout A: Asymmetric 7/5 Feature Plate + 3 Stacked Numbered Gallery Rows */
+.disc-chapter-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.disc-chapter-split--reverse {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+}
+
+.disc-feature-lead {
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.disc-feature-media {
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  background: var(--sog-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+}
+
+.disc-feature-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 320ms var(--sog-ease);
+}
+
+.disc-feature-body {
+  padding: 1.35rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--sog-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.disc-companion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Layout B: 2×2 Broadsheet Spread */
+.disc-broadsheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 1.85rem);
+}
+
+/* Layout C: Asymmetric Salon Grid (Lead Spans 2 cols + 3 vertical companions) */
+.disc-salon-asymmetric {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+.disc-salon-asymmetric > :first-child {
+  grid-column: span 2;
+}
+
+/* Layout D: Calm 4-Plate Atelier Strip (Borderless plates on warm canvas) */
+.disc-atelier-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2vw, 1.6rem);
+}
+
+/* ==========================================================================
+ * UNUSUAL DISCOVERIES — TONAL CONTRAST BANDS (Men: Deep Ink / Women: Parchment)
+ * ========================================================================== */
+
+.disc-band--ink {
+  background: #172A3E;
+  color: #EAE5DC;
+  border-top: 1px solid #263D55;
+  border-bottom: 1px solid #263D55;
+}
+
+.disc-band--ink .disc-section-head {
+  border-bottom-color: rgba(250, 248, 244, 0.16);
+}
+
+.disc-band--ink .disc-kicker,
+.disc-band--ink .disc-chapter-index {
+  color: #B7C6D6;
+}
+
+.disc-band--ink .disc-section-title {
+  color: #FAF8F4;
+}
+
+.disc-band--ink .disc-section-deck {
+  color: #CFD8E2;
+}
+
+.disc-band--ink .disc-horizontal-card {
+  background: #FAF8F4;
+  border-color: rgba(250, 248, 244, 0.2);
+  color: var(--sog-ink-body);
+}
+
+.disc-band--parchment {
+  background: #EFE9DD;
+  border-top: 1px solid #DDD4C3;
+  border-bottom: 1px solid #DDD4C3;
+}
+
+.disc-band--parchment .disc-section-head {
+  border-bottom-color: #D2C7B4;
+}
+
+/* ==========================================================================
+ * BUDGET SPECTRUM — DIPTYCH (Men) & STACKED SHOWCASE (Women)
+ * ========================================================================== */
+
+.disc-diptych {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.8vw, 3.25rem);
+  position: relative;
+}
+
+.disc-diptych-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.disc-diptych-col + .disc-diptych-col {
+  padding-left: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-left: 1px solid var(--sog-rule-strong);
+}
+
+.disc-subhead {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--sog-rule);
+}
+
+.disc-subhead h3 {
+  margin: 0.25rem 0 0.2rem;
+  font-family: var(--sog-font-display);
+  font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+  font-weight: 480;
+  color: var(--sog-ink-strong);
+}
+
+.disc-subhead p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--sog-ink-secondary);
+}
+
+.disc-budget-stack-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.disc-budget-stack-group + .disc-budget-stack-group {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: clamp(2rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--sog-rule);
+}
+
+/* ==========================================================================
+ * SCIENCE OF GIFTS ORIGINAL STUDIO BAND
+ * ========================================================================== */
+
+.disc-originals-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--sog-rule-strong);
+}
+
+.disc-originals-banner p {
+  margin: 0.45rem 0 0;
+  max-width: 54ch;
+  color: var(--sog-ink-secondary);
+  font-size: 0.96875rem;
+  line-height: 1.62;
+}
+
+/* ==========================================================================
+ * INTERACTIVE PROGRESSIVE DISCOVERY EXPLORER
+ * ========================================================================== */
+
+.disc-explorer-panel {
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  padding: clamp(1.1rem, 2.2vw, 1.6rem);
+  margin-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.disc-lens-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--sog-rule);
+}
+
+.disc-lens-btn {
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-xs);
+  font-family: var(--sog-font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--sog-ink-secondary);
+  cursor: pointer;
+  transition: all var(--sog-duration-fast) var(--sog-ease);
+}
+
+.disc-lens-btn:hover,
+.disc-lens-btn:focus-visible {
+  border-color: var(--sog-navy);
+  color: var(--sog-ink-strong);
+  background: var(--sog-canvas);
+}
+
+.disc-lens-btn[aria-pressed='true'] {
+  background: var(--sog-navy);
+  border-color: var(--sog-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.disc-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.disc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.disc-field label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--sog-ink-muted);
+}
+
+.disc-select,
+.disc-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.5rem 0.75rem;
+  background: var(--sog-canvas);
+  border: 1px solid var(--sog-rule-strong);
+  border-radius: var(--sog-radius-xs);
+  font-family: var(--sog-font-body);
+  font-size: 0.84375rem;
+  color: var(--sog-ink-strong);
+}
+
+.disc-select:focus-visible,
+.disc-input:focus-visible {
+  outline: 2px solid var(--sog-navy);
+  outline-offset: 1px;
+  border-color: var(--sog-navy);
+}
+
+.disc-explorer-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--sog-rule);
+  font-size: 0.84375rem;
+  color: var(--sog-ink-secondary);
+}
+
+.disc-explorer-count {
+  font-family: var(--sog-font-mono);
+  font-size: 0.8125rem;
+  color: var(--sog-ink-strong);
+}
+
+.disc-sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.disc-sort-label {
+  margin: 0;
+}
+
+.disc-select--compact {
+  width: auto;
+  min-height: 36px;
+  padding: 0.25rem 0.65rem;
+}
+
+.disc-hero-title--offset {
+  margin-top: 0.45rem;
+}
+
+.disc-hero-spotlight-note--spaced {
+  margin-top: 0.5rem;
+}
+
+.disc-card-note--full {
+  -webkit-line-clamp: unset;
+}
+
+.disc-card-title--vignette {
+  font-size: 1.08rem;
+}
+
+.disc-vignette-utils {
+  margin-top: 0.25rem;
+}
+
+.disc-icon-action--flush {
+  padding-left: 0;
+}
+
+.disc-reset-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  background: transparent;
+  border: 1px solid var(--sog-rule-strong);
+  border-radius: var(--sog-radius-xs);
+  font-family: var(--sog-font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sog-link);
+  cursor: pointer;
+}
+
+.disc-reset-btn:hover,
+.disc-reset-btn:focus-visible {
+  background: var(--sog-surface-warm);
+  color: var(--sog-link-hover);
+}
+
+.disc-explorer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+.disc-explorer-empty {
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  padding: clamp(2rem, 4vw, 3.25rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.disc-explorer-empty h3 {
+  margin: 0;
+  font-family: var(--sog-font-display);
+  font-size: 1.35rem;
+  font-weight: 480;
+  color: var(--sog-ink-strong);
+}
+
+.disc-explorer-empty p {
+  margin: 0;
+  color: var(--sog-ink-secondary);
+  max-width: 44ch;
+}
+
+.disc-load-more-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 2rem;
+}
+
+.disc-load-more-btn {
+  min-height: 46px;
+  padding: 0.7rem 1.65rem;
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-ink-strong);
+  border-radius: var(--sog-radius-sm);
+  font-family: var(--sog-font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sog-ink-strong);
+  cursor: pointer;
+  transition: background-color var(--sog-duration-fast) var(--sog-ease),
+    color var(--sog-duration-fast) var(--sog-ease);
+}
+
+.disc-load-more-btn:hover,
+.disc-load-more-btn:focus-visible {
+  background: var(--sog-navy);
+  border-color: var(--sog-navy);
+  color: #FFFFFF;
+}
+
+.disc-load-more-note {
+  font-family: var(--sog-font-mono);
+  font-size: 0.75rem;
+  color: var(--sog-ink-muted);
+}
+
+/* ==========================================================================
+ * RELATED SPECIALIST GUIDES SHELF
+ * ========================================================================== */
+
+.disc-guides-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.disc-guide-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.35rem 1.4rem;
+  background: var(--sog-paper);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--sog-duration-fast) var(--sog-ease),
+    background-color var(--sog-duration-fast) var(--sog-ease);
+}
+
+.disc-guide-card:hover,
+.disc-guide-card:focus-visible {
+  border-color: var(--sog-navy);
+  background: #FCFBF9;
+}
+
+.disc-guide-title {
+  margin: 0.3rem 0 0;
+  font-family: var(--sog-font-display);
+  font-size: 1.2rem;
+  font-weight: 480;
+  line-height: 1.25;
+  color: var(--sog-ink-strong);
+}
+
+.disc-guide-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--sog-ink-secondary);
+}
+
+.disc-guide-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sog-link);
+  margin-top: 0.35rem;
+}
+
+/* Cross-edition editorial switch footer */
+.disc-edition-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--sog-surface-warm);
+  border: 1px solid var(--sog-rule);
+  border-radius: var(--sog-radius-sm);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.disc-edition-switch h3 {
+  margin: 0.25rem 0 0.25rem;
+  font-family: var(--sog-font-display);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 480;
+  color: var(--sog-ink-strong);
+}
+
+.disc-edition-switch p {
+  margin: 0;
+  color: var(--sog-ink-secondary);
+  font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+ * RESPONSIVE BREAKPOINTS
+ * ========================================================================== */
+
+@media (max-width: 1080px) {
+  .disc-atelier-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .disc-filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .disc-explorer-grid,
+  .disc-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .disc-section-head,
+  .disc-hero-men,
+  .disc-hero-women-header,
+  .disc-hero-triptych,
+  .disc-triptych-lead,
+  .disc-lead-split,
+  .disc-chapter-split,
+  .disc-chapter-split--reverse,
+  .disc-diptych {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .disc-section-deck,
+  .disc-hero-women-aside {
+    justify-self: start;
+  }
+
+  .disc-diptych-col + .disc-diptych-col {
+    padding-left: 0;
+    padding-top: 1.75rem;
+    border-left: 0;
+    border-top: 1px solid var(--sog-rule-strong);
+  }
+
+  .disc-salon-asymmetric {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .disc-salon-asymmetric > :first-child {
+    grid-column: span 2;
+  }
+
+  .disc-dossier-grid,
+  .disc-salon-pair,
+  .disc-folio-quad,
+  .disc-broadsheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .disc-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .disc-explorer-grid,
+  .disc-guides-grid,
+  .disc-atelier-strip,
+  .disc-salon-asymmetric {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .disc-salon-asymmetric > :first-child {
+    grid-column: auto;
+  }
+
+  .disc-horizontal-card,
+  .disc-vignette-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 0.95rem;
+  }
+
+  .disc-hero-ledger-item {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 0.65rem;
+  }
+
+  .disc-hero-ledger-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .disc-cta-primary,
+  .disc-cta-secondary {
+    width: 100%;
+  }
+
+  .disc-card-primary-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .disc-icon-action {
+    min-height: 44px;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .disc-lens-btn {
+    min-height: 44px;
+  }
+}

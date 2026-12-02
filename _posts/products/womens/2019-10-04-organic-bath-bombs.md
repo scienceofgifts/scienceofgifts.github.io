@@ -1,5 +1,5 @@
 ---
-layout: product-page
+layout: unified-affiliate-product
 title:  "Organic Bath Bombs"
 permalink: "gifts/organic-bath-bombs/"
 date:  2019-11-12
@@ -25,6 +25,10 @@ not-to-gift-1: As a romantic gift to girlfriend
 not-to-gift-2: false
 not-to-gift-3: false
 excerpt: A fine gift for any woman who loves her baths. Gift them a pleasurable scented experience that they’ll remember. 
+legacy_layout: product-page
+noindex: true
+ideal_recipients: ["Just about any woman who owns a tub", "Babyshower gift"]
+unsuitable_recipients: ["As a romantic gift to girlfriend"]
 ---
 
 Bath bombs are popular as gifts nowadays. It makes sense too. They're like balled up experiences. They give the recipient a pleasant, sweet experience. 

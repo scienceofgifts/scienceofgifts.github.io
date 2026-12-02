@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Why Roman History Buffs Are So Hard to Shop For"
 home-title: "Why Roman History Buffs Are So Hard to Shop For"
 search-title: "Why Roman History Buffs Are So Hard to Shop For (And What They Actually Appreciate)"
@@ -24,6 +24,7 @@ display-excerpt: Why is it so hard to shop for someone obsessed with ancient Rom
 
 featured-item-copy: "This hoodie stands out because it turns a 2,000-year-old Roman phrase into something you actually want to wear. A deeply personal, beautifully designed choice for the Roman history lover in your life."
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

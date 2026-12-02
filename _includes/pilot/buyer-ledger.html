@@ -1,0 +1,14 @@
+{% capture entries %}
+{% for row in include.rows %}
+  {% if row.label and row.body %}
+  <div><dt>{{ row.label | escape }}</dt><dd>{{ row.body | markdownify }}</dd></div>
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign entries = entries | strip %}
+{% if entries != '' %}
+<div class="ledger-panel">
+  <h3 class="theme-subsection-heading">{{ include.title | escape }}</h3>
+  <dl>{{ entries }}</dl>
+</div>
+{% endif %}

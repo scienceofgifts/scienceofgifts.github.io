@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "How to Pick Clothing as a Gift That Don’t End Up Forgotten" 
 search-title: "How to Pick Clothing as a Gift (Without Getting It Wrong)"
 permalink: "/clothing-as-a-gift/"
@@ -69,6 +69,7 @@ bookmark12: A small recalibration
 bookmark12-link: "#H12"
 bookmark13: FAQ
 bookmark13-link: "#H13"
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

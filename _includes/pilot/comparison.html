@@ -1,0 +1,42 @@
+{% if page.comparison.rows.size > 0 %}
+{% assign comparison = page.comparison %}
+<section id="gift-comparison" class="pilot-guide-section">
+  {% assign comparison_title = comparison.title | default: 'Compare the Gifts' %}
+  {% include pilot/section-heading.html id='gift-comparison' title=comparison_title icon='scale' %}
+  <div class="comparison-scroll" role="region" aria-labelledby="heading-gift-comparison" tabindex="0">
+    {% if comparison.columns.size > 0 %}
+    <table>
+      <thead><tr>{% for column in comparison.columns %}<th scope="col">{{ column.label | escape }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in comparison.rows %}
+        <tr>
+          {% for column in comparison.columns %}
+            {% assign value = row.values[column.key] %}
+            {% if forloop.first %}
+            <th scope="row"><a href="#{{ row.target | escape }}">{{ value | default: row.title | escape }}</a></th>
+            {% else %}
+            <td>{{ value | escape }}</td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <table><thead><tr><th scope="col">Gift</th><th scope="col">Best suited for</th><th scope="col">Main appeal</th><th scope="col">Key consideration</th></tr></thead>
+    <tbody>{% for row in page.comparison.rows %}
+      {% assign item = nil %}
+      {% if row.productId %}
+        {% for group in page.sections %}
+          {% for candidate in group.recommendations %}
+            {% if candidate.productId == row.productId or candidate.id == row.productId %}{% assign item = candidate %}{% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% endif %}
+      {% if item or row.title %}<tr><th scope="row">{% if item.id %}<a href="#{{ item.id | escape }}">{{ item.title | escape }}</a>{% else %}{{ row.title | default: item.title | escape }}{% endif %}</th>
+      <td>{{ row.bestSuitedRecipient | default: item.bestFor | escape }}</td><td>{{ row.mainAppeal | default: item.subtitle | escape }}</td><td>{{ row.keyConsideration | default: item.consideration | escape }}</td></tr>{% endif %}
+    {% endfor %}</tbody></table>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

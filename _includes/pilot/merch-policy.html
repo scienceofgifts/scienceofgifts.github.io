@@ -1,0 +1,32 @@
+{% assign policy = page.merchandisePolicy %}
+{% if policy.productionSummary or policy.shippingSummary or policy.qualityGuarantee or policy.returnsPolicy or page.shippingReturns %}
+<aside class="merch-policy" aria-labelledby="merch-policy-title">
+  <div class="policy-heading">
+    <div class="policy-heading-main">
+      <span class="policy-icon-wrap" aria-hidden="true">{% include pilot/astro-icon.html name='truck' %}</span>
+      <h2 id="merch-policy-title">{{ policy.heading | default: 'Shipping, Returns & Quality Guarantee' | escape }}</h2>
+    </div>
+    {% if policy.supportUrl %}
+    {% assign is_external = false %}
+    {% if policy.supportUrl contains 'https://' or policy.supportUrl contains 'http://' %}{% assign is_external = true %}{% endif %}
+    <a class="policy-full-link" href="{{ policy.supportUrl | escape }}"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %}><span>Full policy</span>{% if is_external %}{% include pilot/astro-icon.html name='external-link' %}{% endif %}</a>
+    {% endif %}
+  </div>
+  {% if policy.productionSummary %}<p class="policy-summary">{{ policy.productionSummary | escape }}</p>{% endif %}
+  {% if policy.shippingSummary or policy.qualityGuarantee or policy.returnsPolicy or page.shippingReturns %}
+  <details class="profile-disclosure">
+    <summary><span class="policy-disclosure-label">{% include pilot/astro-icon.html name='shield-check' %}<span>View shipping, quality guarantee &amp; returns details</span></span>{% include pilot/astro-icon.html name='chevron-down' %}</summary>
+    <div class="policy-details-body">
+      {% if page.shippingReturns %}<div class="pilot-copy">{{ page.shippingReturns | markdownify }}</div>{% endif %}
+      {% if policy.shippingSummary or policy.qualityGuarantee or policy.returnsPolicy %}
+      <dl>
+        {% if policy.shippingSummary %}<div><dt>Shipping &amp; delivery</dt><dd>{{ policy.shippingSummary | escape }}</dd></div>{% endif %}
+        {% if policy.qualityGuarantee %}<div><dt>Quality guarantee</dt><dd>{{ policy.qualityGuarantee | escape }}</dd></div>{% endif %}
+        {% if policy.returnsPolicy %}<div><dt>Returns &amp; exchanges</dt><dd>{{ policy.returnsPolicy | escape }}</dd></div>{% endif %}
+      </dl>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
+</aside>
+{% endif %}

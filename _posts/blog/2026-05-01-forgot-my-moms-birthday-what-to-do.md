@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "What to Do If You Forgot Your Mom’s Birthday" 
 search-title: "What to Do If You Forget Your Mom’s Birthday (And Don’t Know What to Say)"
 permalink: "/forgot-my-moms-birthday-what-to-do/"
@@ -29,6 +29,7 @@ source1: "Flynn, F.J., and Adams, G.S. [Money Can't Buy Love: Asymmetric Beliefs
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

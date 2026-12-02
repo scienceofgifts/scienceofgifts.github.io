@@ -1,0 +1,91 @@
+{% assign item = include.item %}
+{% assign variant = include.variant | default: 'vertical' %}
+{% assign idx_label = include.index_label | default: '' %}
+{% assign show_best_for = include.show_best_for %}
+{% if show_best_for == nil %}{% assign show_best_for = true %}{% endif %}
+{% assign compact = include.compact | default: false %}
+{% assign media_class = include.media_class | default: '' %}
+{% assign borderless = include.borderless | default: false %}
+{% assign large_title = include.large_title | default: false %}
+{% assign primary = item.primaryOffer %}
+{% assign display_source = item.retailerLabel %}
+{% if item.verifiedPriceLabel and item.verifiedPriceSource %}{% assign display_source = item.verifiedPriceSource %}{% endif %}
+
+{% capture meta_line %}
+<div class="disc-meta-line">
+  {% if idx_label != '' %}<span class="disc-meta-index">{{ idx_label | escape }}</span><span class="disc-meta-sep" aria-hidden="true">·</span>{% endif %}
+  <span{% if item.isOriginal %} class="disc-meta-origin"{% endif %}>{{ display_source | escape }}</span>
+  {% if item.verifiedPriceLabel %}<span class="disc-meta-sep" aria-hidden="true">·</span><span class="disc-meta-price">{{ item.verifiedPriceLabel | escape }}</span>{% endif %}
+</div>
+{% endcapture %}
+
+{% capture card_actions %}
+<div class="disc-card-footer">
+  <div class="disc-card-primary-row">
+    {% if primary and primary.url %}
+    <a class="disc-cta-primary" href="{{ primary.url | escape }}" target="_blank" rel="{{ primary.rel | escape }}">
+      <span{% if primary.isAmazon and item.asin %} data-disc-amazon-cta="{{ item.asin | escape }}"{% endif %}>{{ primary.ctaLabel | escape }}</span>
+      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+    {% endif %}
+    {% unless compact %}
+      {% assign p_name = primary.name | downcase %}
+      {% for o in item.offers %}
+        {% assign o_name = o.name | downcase %}
+        {% if o.isAmazon != true and o.formattedPrice and o_name != p_name and o.url %}
+          <a class="disc-cta-secondary" href="{{ o.url | escape }}" target="_blank" rel="{{ o.rel | escape }}">{{ o.name | escape }} · {{ o.formattedPrice | escape }}</a>
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endunless %}
+  </div>
+  <div class="disc-card-utility-row">
+    <a class="disc-review-link" href="{{ item.reviewHref | relative_url | escape }}">
+      <span>Read Review</span><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <div class="disc-utility-actions">
+      <button type="button" class="disc-icon-action" data-quickview="{{ item.id | escape }}" aria-label="Quick view: {{ item.title | escape }}">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Quick View</span>
+      </button>
+      <button type="button" class="disc-icon-action" data-save data-url="{{ item.reviewHref | relative_url | escape }}" data-title="{{ item.title | escape }}" data-image="{{ item.imageSrc | relative_url | escape }}" data-kind="{% if item.isOriginal %}Original Gift{% else %}Gift Pick{% endif %}" data-price="{{ item.verifiedPriceLabel | default: '' | escape }}">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span data-save-label>Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+{% endcapture %}
+
+{% if variant == 'horizontal' %}
+<article class="disc-horizontal-card">
+  <div class="disc-horizontal-media"><img src="{{ item.imageSrc | relative_url | escape }}" alt="{{ item.imageAlt | escape }}" loading="lazy" decoding="async"></div>
+  <div class="disc-horizontal-body">
+    {{ meta_line }}
+    <h3 class="disc-card-title">{{ item.title | escape }}</h3>
+    {% if item.editorialNote %}<p class="disc-card-note">{{ item.editorialNote | escape }}</p>{% endif %}
+    {% if show_best_for and item.bestFor %}<p class="disc-card-bestfor"><strong>Best for:</strong> {{ item.bestFor | escape }}</p>{% endif %}
+    {{ card_actions }}
+  </div>
+</article>
+{% elsif variant == 'feature' %}
+<article class="disc-feature-lead">
+  <div class="disc-feature-media"><img src="{{ item.imageSrc | relative_url | escape }}" alt="{{ item.imageAlt | escape }}" loading="lazy" decoding="async"></div>
+  <div class="disc-feature-body">
+    {{ meta_line }}
+    <h3 class="disc-card-title disc-card-title--lg">{{ item.title | escape }}</h3>
+    {% if item.editorialNote %}<p class="disc-card-note">{{ item.editorialNote | escape }}</p>{% endif %}
+    {% if item.bestFor %}<p class="disc-card-bestfor"><strong>Best for:</strong> {{ item.bestFor | escape }}</p>{% endif %}
+    {{ card_actions }}
+  </div>
+</article>
+{% else %}
+<article class="disc-card{% if borderless %} disc-card--borderless{% endif %}">
+  <div class="disc-media {{ media_class }}"><img src="{{ item.imageSrc | relative_url | escape }}" alt="{{ item.imageAlt | escape }}" loading="lazy" decoding="async"></div>
+  <div class="disc-card-body">
+    {{ meta_line }}
+    <h3 class="disc-card-title{% if large_title %} disc-card-title--lg{% endif %}">{{ item.title | escape }}</h3>
+    {% if item.editorialNote %}<p class="disc-card-note">{{ item.editorialNote | escape }}</p>{% endif %}
+    {% if show_best_for and item.bestFor %}<p class="disc-card-bestfor"><strong>Best for:</strong> {{ item.bestFor | escape }}</p>{% endif %}
+    {{ card_actions }}
+  </div>
+</article>
+{% endif %}

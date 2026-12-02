@@ -1,0 +1,33 @@
+{% assign has_sources = false %}
+{% for number in (1..30) %}
+  {% assign key = 'source' | append: number %}
+  {% if page[key] %}{% assign has_sources = true %}{% break %}{% endif %}
+{% endfor %}
+{% if has_sources %}
+<section id="academic-citations" class="editorial-sources" aria-labelledby="article-sources">
+  <div class="editorial-sources-head">
+    <p class="editorial-sources-kicker">Bibliography &amp; Research Sources</p>
+    <div class="editorial-sources-title-row">
+      <span class="editorial-sources-icon" aria-hidden="true">{% include pilot/astro-icon.html name='book-open' %}</span>
+      <h2 id="article-sources">Article Sources</h2>
+    </div>
+    <p class="editorial-sources-intro">Research studies and reference sources cited in this article.</p>
+  </div>
+  <ol class="editorial-sources-list">
+    {% for number in (1..30) %}
+      {% assign key = 'source' | append: number %}
+      {% if page[key] %}
+      <li id="S{{ number }}" value="{{ number }}">
+        <div class="editorial-source-row">
+          <span class="editorial-source-num" aria-hidden="true">[{{ number }}]</span>
+          <div class="editorial-source-body">
+            <div class="editorial-source-text">{{ page[key] | markdownify }}</div>
+            <div class="editorial-source-returns" data-source-returns></div>
+          </div>
+        </div>
+      </li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}

@@ -1,0 +1,47 @@
+{%- assign doc = include.doc -%}
+{%- assign card_title = include.title | default: doc.title -%}
+{%- assign card_url = include.url | default: doc.url -%}
+{%- assign card_image = include.image -%}
+{%- assign card_alt = include.alt | default: doc.alt-text -%}
+{%- if doc and card_image == nil -%}
+  {%- if doc.img and include.image_kind == 'product' -%}
+    {%- assign card_image = doc.img | prepend: '/assets/products/' | append: '-thumb.jpg' -%}
+  {%- else -%}
+    {%- assign suffix = include.image_kind | default: 'gallery.jpg' | prepend: '-' -%}
+    {%- assign card_image = doc.url | remove: '/' | prepend: '/assets/' | append: suffix -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign description_limit = include.limit | default: 100 -%}
+{%- assign show_count = false -%}
+{%- if include.count -%}
+  {%- assign title_clean = card_title | strip -%}
+  {%- assign title_lower = title_clean | downcase -%}
+  {%- assign first_char = title_clean | slice: 0, 1 -%}
+  {%- assign starts_with_digit = false -%}
+  {%- if first_char >= '0' and first_char <= '9' -%}{%- assign starts_with_digit = true -%}{%- endif -%}
+  {%- assign is_article_title = false -%}
+  {%- assign title_start_4 = title_lower | slice: 0, 4 -%}
+  {%- assign title_start_5 = title_lower | slice: 0, 5 -%}
+  {%- assign title_start_6 = title_lower | slice: 0, 6 -%}
+  {%- assign title_start_7 = title_lower | slice: 0, 7 -%}
+  {%- if title_start_4 == 'how ' or title_start_4 == 'why ' or title_start_4 == 'the ' or title_start_4 == 'who ' -%}
+    {%- assign is_article_title = true -%}
+  {%- elsif title_start_5 == 'what ' or title_start_5 == 'when ' -%}
+    {%- assign is_article_title = true -%}
+  {%- elsif title_start_6 == 'where ' or title_start_6 == 'which ' -%}
+    {%- assign is_article_title = true -%}
+  {%- elsif title_start_7 == 'beyond ' -%}
+    {%- assign is_article_title = true -%}
+  {%- endif -%}
+  {%- unless starts_with_digit or is_article_title -%}
+    {%- assign show_count = true -%}
+  {%- endunless -%}
+{%- endif -%}
+<li><a class="archive-card" href="{{ card_url | relative_url | escape }}">
+  {% if card_image %}<span class="archive-card-media"><img src="{{ card_image | relative_url | escape }}" width="330" height="220" loading="lazy" decoding="async" alt="{{ card_alt | default: '' | escape }}"></span>{% endif %}
+  <div class="archive-card-body">
+    {% if include.section_heading %}<h3>{% else %}<h2>{% endif %}{% if show_count %}{{ include.count }} {% endif %}{{ card_title | escape }}{% if include.section_heading %}</h3>{% else %}</h2>{% endif %}
+    {% if doc.excerpt %}<p>{{ doc.excerpt | strip_html | truncate: description_limit | escape }}</p>{% endif %}
+    {% if include.label %}<p class="archive-card-label">{{ include.label }}</p>{% endif %}
+  </div>
+</a></li>

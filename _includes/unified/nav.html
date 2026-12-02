@@ -1,0 +1,16 @@
+{% for item in site.data.website.navigation %}
+  {% assign is_exact = false %}
+  {% assign is_section = false %}
+  {% if page.url == item.url %}
+    {% assign is_exact = true %}
+  {% elsif item.url == '/collections/' %}
+    {% if page.layout == 'approved-gift-guide' or page.url contains '/gifts-by-' or page.url contains '/gift-guides/' %}
+      {% assign is_section = true %}
+    {% endif %}
+  {% elsif item.url == '/blog/' %}
+    {% if page.url contains '/blog/' or page.layout == 'unified-article' %}
+      {% assign is_section = true %}
+    {% endif %}
+  {% endif %}
+<a href="{{ item.url | relative_url }}"{% if is_exact %} aria-current="page"{% elsif is_section %} data-nav-active="true"{% endif %}>{% if item.icon %}{% include unified/icon.html name=item.icon %} {% endif %}{{ item.label | escape }}</a>
+{% endfor %}

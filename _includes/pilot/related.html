@@ -1,0 +1,34 @@
+{% if include.links.size > 0 %}
+{% assign section_id = include.id | default: 'related-guides' %}
+{% assign section_title = include.title | default: 'Where This Gift Is Featured' %}
+{% if include.product and include.title == nil %}{% assign section_title = 'Where This Gift Is Featured' %}{% elsif include.title == nil %}{% assign section_title = 'Related Gift Guides' %}{% endif %}
+{% assign section_icon = include.icon | default: 'book-open' %}
+{% unless include.product %}{% assign section_icon = include.icon | default: 'compass' %}{% endunless %}
+{% assign link_count = include.links.size %}
+{% if link_count > 6 %}{% assign link_count = 6 %}{% endif %}
+<section id="{{ section_id }}" class="{% if include.product %}pilot-product-section pilot-product-related{% else %}pilot-guide-section{% endif %}" aria-labelledby="heading-{{ section_id }}">
+  {% include pilot/section-heading.html id=section_id title=section_title icon=section_icon %}
+  {% if include.subtitle %}<p class="pilot-related-intro">{{ include.subtitle | escape }}</p>{% endif %}
+  <ul class="editorial-grid{% if link_count == 1 %} editorial-grid--single{% elsif link_count == 2 %} editorial-grid--double{% else %} editorial-grid--triple{% endif %}">
+    {% for link in include.links limit:6 %}
+      {% assign preview = link.image %}
+      {% unless preview %}{% assign linked_doc = site.posts | concat: site.pages | where: 'url', link.url | first %}{% unless linked_doc %}{% assign linked_doc = site.pilot_fixtures | where: 'url', link.url | first %}{% endunless %}{% assign preview = linked_doc.heroImage | default: linked_doc.images.first %}{% endunless %}
+      {% if preview.url %}{% capture visual %}{% include pilot/image.html image=preview sizes="(min-width: 1024px) 360px, 90vw" %}{% endcapture %}
+      {% elsif linked_doc %}{% capture visual %}{% include unified/legacy-card-image.html doc=linked_doc %}{% endcapture %}{% else %}{% assign visual = '' %}{% endif %}
+      <li>
+        <article class="editorial-card{% if link_count == 1 and visual != '' %} is-split{% endif %}">
+          {% if visual != '' %}<a class="editorial-card-media" href="{{ link.url | relative_url | escape }}" tabindex="-1" aria-hidden="true">{{ visual }}</a>{% endif %}
+          <div class="editorial-card-body">
+            {% if link.comparisonAngle or link.awardLabel or link.sectionTitle %}<p class="editorial-card-kicker">{{ link.comparisonAngle | default: link.awardLabel | default: link.sectionTitle | escape }}</p>{% endif %}
+            <h3><a href="{{ link.url | relative_url | escape }}">{{ link.title | escape }}</a></h3>
+            {% if link.priceLabel or link.availabilityLabel %}<p class="editorial-card-meta">{% if link.priceLabel %}{{ link.priceLabel | escape }}{% endif %}{% if link.priceLabel and link.availabilityLabel %} · {% endif %}{% if link.availabilityLabel %}{{ link.availabilityLabel | escape }}{% endif %}</p>{% endif %}
+            {% if link.description %}<p class="editorial-card-desc">{{ link.description | strip_html | truncate: 150 | escape }}</p>{% endif %}
+            {% if link.whyWeChoseIt %}<p class="editorial-card-desc">{{ link.whyWeChoseIt | strip_html | truncate: 150 | escape }}</p>{% endif %}
+          </div>
+        </article>
+      </li>
+      {% assign linked_doc = nil %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

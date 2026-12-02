@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "A Guide to Book Gifting & Etiquette"
 search-title: "A Guide to Book Gifting & Etiquette - Science of Gifts"
 permalink: "/book-gifting/"
@@ -30,6 +30,7 @@ a2-link: "#H2"
 q3: Should I gift a hardcover or paperback?
 a3: If buying a hardcover is an option, go for it. Heavier things are perceived to be more expensive and of better quality and leave a better impression on recipients.  
 a3-link: "#H3"  
+legacy_layout: article
 ---
 
 <div class="quote">

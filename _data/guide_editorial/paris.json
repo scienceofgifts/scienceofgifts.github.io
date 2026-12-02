@@ -1,0 +1,462 @@
+{
+  "category": "Culture & Travel",
+  "editorsPick": {
+    "anchorId": "H1",
+    "kicker": "Editor’s Pick",
+    "editionLabel": "Best Overall Everyday Gift",
+    "rationale": "Combines original watercolor Eiffel Tower artwork with genuine daily utility—standing apart from novelty souvenirs by fitting straight into a commuter’s or traveler’s regular rotation."
+  },
+  "quickPicks": {
+    "title": "Quick Picks at a Glance",
+    "items": [
+      {
+        "anchorId": "H1",
+        "reason": "Expressive Paris watercolor design in a practical daily backpack.",
+        "label": "Best Everyday Carry"
+      },
+      {
+        "anchorId": "pick-3",
+        "reason": "Forty-plus photographers capturing lived-in Parisian streets beyond postcard clichés.",
+        "label": "Best Photography Book"
+      },
+      {
+        "anchorId": "pick-4",
+        "reason": "Cobalt watercolor skyline mug that turns morning coffee into a quiet Parisian ritual.",
+        "label": "Best Everyday Mug"
+      },
+      {
+        "anchorId": "pick-6",
+        "reason": "128 pages of Nichole Robertson’s color-organized vignettes of Parisian life.",
+        "label": "Best Coffee-Table Edition"
+      }
+    ],
+    "intro": "Four standout recommendations across everyday carry, photography books, and under-$20 daily rituals—mixing Science of Gifts original merchandise with curated affiliate finds."
+  },
+  "recipients": [
+    {
+      "id": "commuters",
+      "label": "Commuters & Travelers"
+    },
+    {
+      "id": "readers",
+      "label": "Readers & Francophiles"
+    },
+    {
+      "id": "home-desk",
+      "label": "Home & Desk"
+    },
+    {
+      "id": "food-wine",
+      "label": "Food & Entertaining"
+    },
+    {
+      "id": "keepsakes",
+      "label": "Style & Keepsakes"
+    }
+  ],
+  "buyersGuideSections": [
+    {
+      "title": "Match the Medium to How They Experience Paris",
+      "body": "Some recipients love Paris for its architecture and street photography. Others connect with it through cooking, language, or daily routines. Match the gift to a habit they already have. A crossbody bag works for a commuter, a Parisian cookbook for a home cook, and an illustrated museum guide for someone who likes to read about the city."
+    },
+    {
+      "title": "Choosing Between Original Merchandise and Curated Books",
+      "body": "Original Science of Gifts merchandise works best when you want distinctive, artist-led illustrations on practical everyday items like bags, drinkware, and apparel. Curated hardcover books and craft pieces from Amazon or Etsy shine when the recipient already owns plenty of personal accessories and appreciates deeper cultural immersion."
+    },
+    {
+      "title": "Budgeting Without Defaulting to Souvenirs",
+      "body": "Thoughtful Parisian gifts do not require luxury-house pricing. Under $30, an artistic ceramic mug, scented candle, or well-edited pocket guide carries far more staying power than a larger generic trinket. Reserve higher-budget keepsakes—such as fine charms or wearable statement pieces—for milestone birthdays and anniversaries."
+    }
+  ],
+  "picks": {
+    "H1": {
+      "recipients": [
+        "commuters",
+        "keepsakes"
+      ],
+      "quickView": true,
+      "photo": "/assets/unified/guide-media/paris-backpack-portrait.jpg",
+      "width": 896,
+      "height": 1200,
+      "orientation": "portrait",
+      "buyingConsiderations": [
+        "Bold watercolor palette — best suited to artistic tastes rather than strict minimalists."
+      ],
+      "similarPicks": [
+        {
+          "target": "pick-5",
+          "note": "Hands-free everyday carry with a Parisian Eiffel Tower motif."
+        }
+      ]
+    },
+    "pick-2": {
+      "recipients": [
+        "commuters",
+        "home-desk"
+      ],
+      "quickView": true,
+      "photo": "/assets/unified/guide-media/paris-tumbler-portrait.jpg",
+      "width": 896,
+      "height": 1200,
+      "orientation": "portrait"
+    },
+    "pick-3": {
+      "recipients": [
+        "readers"
+      ],
+      "quickView": true,
+      "width": 600,
+      "height": 600,
+      "orientation": "square"
+    },
+    "pick-4": {
+      "recipients": [
+        "home-desk",
+        "food-wine"
+      ],
+      "quickView": true,
+      "photo": "/assets/unified/guide-media/paris-mug-portrait.jpg",
+      "width": 896,
+      "height": 1200,
+      "orientation": "portrait"
+    },
+    "pick-5": {
+      "recipients": [
+        "commuters",
+        "keepsakes"
+      ],
+      "quickView": true,
+      "photo": "/assets/unified/guide-media/paris-crossbody-portrait.jpg",
+      "width": 896,
+      "height": 1200,
+      "orientation": "portrait"
+    },
+    "pick-6": {
+      "recipients": [
+        "readers",
+        "home-desk"
+      ],
+      "quickView": true,
+      "width": 500,
+      "height": 500,
+      "orientation": "square",
+      "specifications": [
+        {
+          "label": "Author",
+          "value": "Nichole Robertson"
+        },
+        {
+          "label": "Format",
+          "value": "Hardcover"
+        },
+        {
+          "label": "Length",
+          "value": "128 pages"
+        }
+      ],
+      "similarPicks": [
+        {
+          "target": "pick-3",
+          "note": "Street and travel photography by more than forty photographers."
+        },
+        {
+          "target": "pick-13",
+          "note": "Illustrated guide to smaller, lesser-known museums across the city."
+        }
+      ]
+    },
+    "pick-8": {
+      "recipients": [
+        "home-desk",
+        "keepsakes"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square",
+      "priceLabel": "$32.95"
+    },
+    "pick-9": {
+      "recipients": [
+        "food-wine",
+        "readers"
+      ],
+      "quickView": false,
+      "width": 500,
+      "height": 500,
+      "orientation": "square"
+    },
+    "pick-10": {
+      "recipients": [
+        "keepsakes"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square",
+      "priceLabel": "$45.28"
+    },
+    "pick-11": {
+      "recipients": [
+        "home-desk"
+      ],
+      "quickView": true,
+      "width": 500,
+      "height": 500,
+      "orientation": "square"
+    },
+    "pick-12": {
+      "recipients": [
+        "commuters"
+      ],
+      "quickView": true,
+      "width": 600,
+      "height": 600,
+      "orientation": "square"
+    },
+    "pick-13": {
+      "recipients": [
+        "readers"
+      ],
+      "quickView": false,
+      "width": 600,
+      "height": 600,
+      "orientation": "square",
+      "retailers": [
+        {
+          "name": "Amazon",
+          "retailer": "amazon",
+          "asin": "0762466391",
+          "url": "https://www.amazon.com/Little-Museums-Paris-Illustrated-Guide/dp/0762466391/"
+        },
+        {
+          "name": "Hachette Book Group",
+          "retailer": "hachette",
+          "url": "https://www.hachettebookgroup.com/titles/emma-jacobs/the-littler-museums-of-paris/9780762466399/?lens=running-press",
+          "priceLabel": "$20.00",
+          "label": "View at Hachette"
+        }
+      ]
+    },
+    "pick-15": {
+      "recipients": [
+        "home-desk",
+        "readers"
+      ],
+      "quickView": false,
+      "width": 600,
+      "height": 600,
+      "orientation": "square"
+    },
+    "pick-16": {
+      "recipients": [
+        "readers",
+        "home-desk"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square"
+    },
+    "pick-17": {
+      "recipients": [
+        "food-wine",
+        "readers"
+      ],
+      "quickView": false,
+      "width": 500,
+      "height": 500,
+      "orientation": "square",
+      "specifications": [
+        {
+          "label": "Author",
+          "value": "Doni Belau"
+        },
+        {
+          "label": "Edition",
+          "value": "Second Edition (Cider Mill Press, November 2023)"
+        },
+        {
+          "label": "Format",
+          "value": "Hardcover, 288 pages"
+        },
+        {
+          "label": "Scope",
+          "value": "Over 100 Paris-inspired cocktail recipes"
+        }
+      ],
+      "buyingConsiderations": [
+        "Revised Second Edition replaces the out-of-print 2015 first edition with updated recipes and photography.",
+        "Best suited to recipients who enjoy home bartending, entertaining, or French food and drink culture."
+      ],
+      "retailers": [
+        {
+          "name": "Amazon",
+          "retailer": "amazon",
+          "asin": "1646433017",
+          "url": "https://www.amazon.com/dp/1646433017/"
+        },
+        {
+          "name": "Walmart",
+          "retailer": "walmart",
+          "url": "https://www.walmart.com/ip/City-Cocktails-Paris-Cocktails-Second-Edition-An-Elegant-Collection-of-Over-100-Recipes-Inspired-by-the-City-of-Light-Hardcover/832065188",
+          "priceLabel": "$13.76",
+          "label": "View at Walmart"
+        },
+        {
+          "name": "HarperCollins Focus",
+          "retailer": "harpercollins",
+          "url": "https://www.harpercollinsfocus.com/9781646433018/paris-cocktails-second-edition/",
+          "priceLabel": "$15.99",
+          "label": "View at HarperCollins"
+        }
+      ]
+    },
+    "pick-18": {
+      "recipients": [
+        "readers",
+        "home-desk"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square"
+    },
+    "pick-19": {
+      "recipients": [
+        "food-wine",
+        "readers"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square",
+      "retailers": [
+        {
+          "name": "Amazon",
+          "retailer": "amazon",
+          "asin": "1607742675",
+          "url": "https://www.amazon.com/My-Paris-Kitchen-Recipes-Stories/dp/1607742675/"
+        },
+        {
+          "name": "Barnes & Noble",
+          "retailer": "barnesandnoble",
+          "url": "https://www.barnesandnoble.com/w/my-paris-kitchen-david-lebovitz/1116056010",
+          "priceLabel": "$35.00",
+          "label": "View at Barnes & Noble"
+        },
+        {
+          "name": "Penguin Random House",
+          "retailer": "penguinrandomhouse",
+          "url": "https://www.penguinrandomhouse.com/books/216096/my-paris-kitchen-by-david-lebovitz/",
+          "priceLabel": "$35.00",
+          "label": "View at Penguin Random House"
+        }
+      ]
+    },
+    "pick-20": {
+      "recipients": [
+        "keepsakes",
+        "commuters"
+      ],
+      "quickView": true,
+      "photo": "/assets/unified/guide-media/paris-hoodie-portrait.jpg",
+      "width": 896,
+      "height": 1200,
+      "orientation": "portrait"
+    },
+    "pick-21": {
+      "recipients": [
+        "food-wine",
+        "home-desk"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square"
+    },
+    "pick-22": {
+      "recipients": [
+        "readers",
+        "home-desk"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square",
+      "priceLabel": "$27.60 to $38.40",
+      "specifications": [
+        {
+          "label": "Cover Material",
+          "value": "Personalized walnut wood cover"
+        },
+        {
+          "label": "Available Sizes",
+          "value": "4.5 x 6.5 in or 6.5 x 8.5 in"
+        }
+      ],
+      "buyingConsiderations": [
+        "Price varies by notebook size (4.5 x 6.5 in vs. 6.5 x 8.5 in) and customization options."
+      ]
+    },
+    "pick-23": {
+      "recipients": [
+        "readers"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square"
+    },
+    "pick-24": {
+      "recipients": [
+        "keepsakes",
+        "home-desk"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square"
+    },
+    "pick-25": {
+      "recipients": [
+        "keepsakes"
+      ],
+      "quickView": true,
+      "width": 400,
+      "height": 400,
+      "orientation": "square",
+      "buyingConsiderations": [
+        "Higher price point — well suited to anniversaries or milestone gifting occasions."
+      ]
+    },
+    "pick-26": {
+      "recipients": [
+        "readers"
+      ],
+      "quickView": false,
+      "width": 400,
+      "height": 400,
+      "orientation": "square"
+    }
+  },
+  "readTimeMinutes": 23,
+  "relatedGuides": [
+    {
+      "url": "/gifts-for-singers/",
+      "title": "10 Awesome Gifts for Singers and Musicians"
+    },
+    {
+      "url": "/how-much-to-spend-on-gifts/",
+      "title": "Price Matters - How Much to Spend on Gifts"
+    },
+    {
+      "url": "/new-york-gifts/",
+      "title": "17 New York Themed Gifts for People Who Love The City"
+    },
+    {
+      "url": "/book-gifting/",
+      "title": "A Guide to Book Gifting & Etiquette"
+    }
+  ]
+}

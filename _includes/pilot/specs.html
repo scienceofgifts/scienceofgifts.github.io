@@ -1,0 +1,44 @@
+{% if page.specifications.size > 0 or page.sizeGuide %}
+<section id="specifications" aria-labelledby="heading-specifications">
+  {% include pilot/section-heading.html id='specifications' title='Specifications & Product Details' icon='package' %}
+  {% if page.specifications.size > 0 %}<dl class="profile-specs">
+    {% for item in page.specifications %}
+      {% assign spec_icon = 'package' %}
+      {% assign label = item.label | downcase %}
+      {% if label contains 'material' or label contains 'fabric' or label contains 'paper' or label contains 'wax' or label contains 'clay' or label contains 'wood' or label contains 'glass' or label contains 'ceramic' %}{% assign spec_icon = 'layers' %}
+      {% elsif label contains 'dimension' or label contains 'size' or label contains 'measure' or label contains 'height' or label contains 'width' or label contains 'length' or label contains 'fit' %}{% assign spec_icon = 'ruler' %}
+      {% elsif label contains 'capacity' or label contains 'volume' or label contains 'weight' or label contains 'ml' or label contains 'oz' %}{% assign spec_icon = 'droplets' %}
+      {% elsif label contains 'burn' or label contains 'time' or label contains 'duration' or label contains 'hours' %}{% assign spec_icon = 'clock' %}
+      {% elsif label contains 'care' or label contains 'wash' or label contains 'clean' or label contains 'trim' %}{% assign spec_icon = 'shield-check' %}
+      {% elsif label contains 'personaliz' or label contains 'engrav' or label contains 'custom' or label contains 'monogram' %}{% assign spec_icon = 'pen-tool' %}
+      {% elsif label contains 'origin' or label contains 'format' or label contains 'source' or label contains 'edition' %}{% assign spec_icon = 'compass' %}
+      {% elsif label contains 'maker' or label contains 'brand' or label contains 'category' or label contains 'type' %}{% assign spec_icon = 'tag' %}
+      {% endif %}
+      {% if item.label and item.value %}<div><dt>{% include pilot/astro-icon.html name=spec_icon %}<span>{{ item.label | escape }}</span></dt><dd>{{ item.value | escape }}</dd></div>{% endif %}
+    {% endfor %}
+  </dl>{% endif %}
+  {% assign size = page.sizeGuide %}
+  {% if size.fitNote or size.notes.size > 0 or size.imageUrl or size.measurementGuideUrl %}
+  <div id="size-guide" class="profile-size" data-product-size-guide="true">
+    <div class="profile-size-header">
+      <h3 class="theme-info-heading">{% include pilot/astro-icon.html name='ruler' %}<span>Size &amp; Fit Guide</span></h3>
+      {% if size.measurementGuideUrl %}
+      {% assign size_external = false %}
+      {% if size.measurementGuideUrl contains 'https://' or size.measurementGuideUrl contains 'http://' %}{% assign size_external = true %}{% endif %}
+      <a class="profile-size-link" href="{{ size.measurementGuideUrl | relative_url | escape }}"{% if size_external %} target="_blank" rel="noopener noreferrer"{% endif %}><span>Official guide</span>{% if size_external %}{% include pilot/astro-icon.html name='external-link' %}{% endif %}</a>
+      {% endif %}
+    </div>
+    {% if size.fitNote %}<p class="profile-size-fit">{{ size.fitNote | escape }}</p>{% endif %}
+    {% if size.notes.size > 0 %}<ul class="profile-size-notes">{% for note in size.notes %}<li>{{ note | escape }}</li>{% endfor %}</ul>{% endif %}
+    {% if size.imageUrl %}
+    <details class="profile-disclosure profile-size-diagram">
+      <summary><span>View measurement chart diagram</span>{% include pilot/astro-icon.html name='chevron-down' %}</summary>
+      <div class="profile-size-diagram-frame">
+        <img src="{{ size.imageUrl | relative_url | escape }}" loading="lazy" decoding="async" alt="{{ page.title | escape }} measurement guide chart">
+      </div>
+    </details>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}

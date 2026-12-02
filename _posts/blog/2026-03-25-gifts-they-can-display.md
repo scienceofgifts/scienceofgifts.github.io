@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Why People Prefer Gifts They Can Display" 
 search-title: "Why Visible Gifts Last Longer: The Psychology Behind Displayable Gifts"
 permalink: "/why-people-prefer-gifts-they-can-display/"
@@ -46,6 +46,7 @@ bookmark5: A Brief Guide on Mug Gifting Etiquette
 bookmark5-link: "#H5"
 bookmark6: Final Thoughts
 bookmark6-link: "#H6"
+legacy_layout: article
 ---
 
 <div class="quote">

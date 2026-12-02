@@ -1,0 +1,12 @@
+---
+layout: unified-base
+---
+<main id="main-content" class="sog-legacy"><article>
+  <h1>{{ page.title | escape }}</h1>
+  <form class="legacy-search" action="{{ '/search/' | relative_url }}" method="get">
+    <label for="search-box">What are you looking for?</label>
+    <div><input id="search-box" type="search" name="query" required><button class="buy-button" type="submit">Search</button></div>
+  </form>
+  <p role="status" data-page-search-status></p>
+  <div id="search-results"></div>
+</article></main>

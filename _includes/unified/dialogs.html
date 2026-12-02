@@ -1,0 +1,37 @@
+<dialog class="modal" id="search" aria-labelledby="search-title">
+  <div class="modal-top"><h2 id="search-title">Search Science of Gifts</h2>{% include unified/close.html %}</div>
+  <input id="q" type="search" placeholder="Search gifts, guides and stories" aria-label="Search">
+  <p data-search-status role="status"></p><div id="results"></div>
+</dialog>
+<dialog class="modal drawer saved-drawer" id="saved" aria-labelledby="saved-title">
+  <div class="drawer-shell">
+    <header class="drawer-header">
+      <div>
+        <span class="drawer-kicker" data-saved-summary>Saved in your browser · 0 items</span>
+        <h2 id="saved-title">Your Saved Gifts</h2>
+      </div>
+      {% include unified/close.html %}
+    </header>
+    <div class="drawer-body" data-saved-list></div>
+    <footer class="drawer-footer">
+      <div class="drawer-footer-meta">
+        <span data-saved-footer-count>0 saved items</span>
+      </div>
+      <div class="drawer-footer-actions">
+        <button type="button" class="drawer-clear-btn" data-saved-clear hidden>Clear all</button>
+        <button type="button" class="drawer-done-btn" data-close>Keep exploring</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+<dialog class="modal drawer" id="menu" aria-labelledby="menu-title">
+  <div class="drawer-shell">
+    <header class="drawer-header">
+      <h2 id="menu-title">Menu</h2>
+      {% include unified/close.html %}
+    </header>
+    <div class="drawer-body">
+      <nav class="mobile-nav" aria-label="Mobile navigation">{% include unified/nav.html %}</nav>
+    </div>
+  </div>
+</dialog>

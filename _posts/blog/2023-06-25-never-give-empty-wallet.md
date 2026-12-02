@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Why You Shouldn’t Gift a Wallet Empty"
 search-title: "Wallet Gift Etiquette: Why You Shouldn’t Gift a Wallet Empty"
 permalink: "/never-gift-an-empty-wallet/"
@@ -39,6 +39,7 @@ bookmark2: Wallet Giving Etiquette in Different Cultures
 bookmark2-link: "#H2"
 bookmark3: Final Thoughts
 bookmark3-link: "#H3"
+legacy_layout: article
 ---
 
 <div class="quote">

@@ -1,0 +1,17 @@
+<nav class="pilot-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Home</a></li>
+    <li aria-hidden="true">/</li>
+    {% if page.layout == 'merchandise-product' %}
+    <li class="pilot-breadcrumb-section"><a href="{{ '/collections/' | relative_url }}">Gift Guides</a></li>
+    {% if page.parentGuide.url %}
+    <li aria-hidden="true" class="pilot-breadcrumb-guide">/</li>
+    <li class="pilot-breadcrumb-guide pilot-breadcrumb-parent"><a href="{{ page.parentGuide.url | relative_url }}">{{ page.parentGuide.title | escape }}</a></li>
+    {% endif %}
+    {% else %}
+    <li class="pilot-breadcrumb-section">{% if page.parentGuide.url %}<a href="{{ page.parentGuide.url | relative_url }}">{{ page.parentGuide.title | escape }}</a>{% else %}<a href="{{ '/collections/' | relative_url }}">Gift Guides</a>{% endif %}</li>
+    {% endif %}
+    <li aria-hidden="true">/</li>
+    <li class="pilot-breadcrumb-current" aria-current="page">{{ page.title | escape }}</li>
+  </ol>
+</nav>

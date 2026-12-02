@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "More Than Just a Cup: Why Mugs Make Thoughtful Gifts"
 search-title: "Mug Giving Etiquette: Why Mugs Make Great Gifts"
 permalink: "/why-mugs-make-great-gifts/"
@@ -45,6 +45,7 @@ bookmark5: A Brief Guide on Mug Gifting Etiquette
 bookmark5-link: "#H5"
 bookmark6: Final Thoughts
 bookmark6-link: "#H6"
+legacy_layout: article
 ---
 
 <div class="quote">

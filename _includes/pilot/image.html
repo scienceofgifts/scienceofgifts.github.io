@@ -1,0 +1,7 @@
+{% if include.image.url %}
+<img src="{{ include.image.url | relative_url | escape }}"
+  {% if include.image.srcset %}srcset="{{ include.image.srcset | escape }}" sizes="{{ include.sizes | default: '(min-width: 1024px) 32vw, 90vw' | escape }}"{% endif %}
+  {% if include.image.width and include.image.height %}width="{{ include.image.width }}" height="{{ include.image.height }}"{% endif %}
+  alt="{{ include.image.alt | escape }}"{% if include.image.caption %} data-caption="{{ include.image.caption | escape }}"{% endif %} decoding="async"
+  {% if include.priority %}fetchpriority="high"{% elsif include.eager %}loading="eager"{% else %}loading="lazy"{% endif %}>
+{% endif %}

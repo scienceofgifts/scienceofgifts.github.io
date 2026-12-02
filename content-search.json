@@ -1,0 +1,42 @@
+---
+layout: null
+sitemap: false
+---
+{%- capture static_paths -%}|{%- for f in site.static_files -%}{{ f.path }}|{%- endfor -%}{%- endcapture -%}
+[
+{%- assign separator = '' -%}
+{%- assign docs = site.posts | concat: site.pages -%}
+{%- for doc in docs -%}
+  {%- assign robots = doc.robots | default: '' -%}
+  {%- unless doc.published == false or doc.sitemap == false or doc.search == false or doc.noindex or robots contains 'noindex' or doc.layout == 'product-page' -%}
+    {%- if doc.title and doc.url and doc.url != '/' -%}
+      {%- assign is_merch = false -%}
+      {%- if doc.layout == 'merchandise-product' or doc.ogType == 'product' -%}{%- assign is_merch = true -%}{%- endif -%}
+      {%- if doc.collection == 'posts' or is_merch or doc.layout == 'hybrid-gift-guide' -%}
+        {%- capture kind -%}{%- include unified/kind.html doc=doc -%}{%- endcapture -%}
+        {%- assign item_image = '' -%}
+        {%- if doc.images.first.url -%}
+          {%- assign item_image = doc.images.first.url -%}
+        {%- elsif doc.heroImage.url -%}
+          {%- assign item_image = doc.heroImage.url -%}
+        {%- elsif doc.img -%}
+          {%- assign p_thumb = doc.img | prepend: '/assets/products/' | append: '-thumb.jpg' -%}
+          {%- if static_paths contains p_thumb -%}{%- assign item_image = p_thumb -%}{%- endif -%}
+        {%- else -%}
+          {%- assign stem = doc.url | remove: '/' -%}
+          {%- assign c_thumb = stem | prepend: '/assets/' | append: '-thumb.jpg' -%}
+          {%- assign c_gallery = stem | prepend: '/assets/' | append: '-gallery.jpg' -%}
+          {%- assign c_main = stem | prepend: '/assets/' | append: '.jpg' -%}
+          {%- if static_paths contains c_thumb -%}{%- assign item_image = c_thumb -%}
+          {%- elsif static_paths contains c_gallery -%}{%- assign item_image = c_gallery -%}
+          {%- elsif static_paths contains c_main -%}{%- assign item_image = c_main -%}{%- endif -%}
+        {%- endif -%}
+        {%- assign item_price = doc.commerceSnapshot.priceLabel | default: '' -%}
+        {{- separator -}}
+        {"title":{{ doc.title | strip_html | jsonify }},"url":{{ doc.url | relative_url | jsonify }},"kind":{{ kind | strip | jsonify }},"description":{{ doc.excerpt | default: doc.subtitle | strip_html | normalize_whitespace | truncate: 220 | jsonify }},"tags":{{ doc.tags | jsonify }}{% if item_image != '' %},"image":{{ item_image | relative_url | jsonify }}{% endif %}{% if item_price != '' %},"price":{{ item_price | jsonify }}{% endif %}}
+        {%- assign separator = ',' -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+]

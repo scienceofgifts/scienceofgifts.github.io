@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Why Overly Personal Gifts Backfire" 
 search-title: "When Thoughtfulness in Gifts Can Feel Like Surveillance"
 permalink: "/when-personal-gifts-backfire/"
@@ -32,6 +32,7 @@ source1: "Gilovich, T., Medvec, V. H., & Savitsky, K. (2000). [The spotlight eff
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

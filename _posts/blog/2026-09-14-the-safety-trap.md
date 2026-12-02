@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "The Safety Trap: Why We Avoid Sentimental Gifts Out of Fear" 
 search-title: "Why Givers Pick Safe Gifts Over Sentimental Ones"
 permalink: "/the-safety-trap/"
@@ -30,6 +30,7 @@ source1: "Teigen, K. H., Olsen, M. V. G., & Solås, O. E. (2005). [Giver-receive
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

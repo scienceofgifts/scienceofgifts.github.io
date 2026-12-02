@@ -1,0 +1,27 @@
+<dialog id="storeb-cart-dialog" class="pilot-cart" data-cart aria-labelledby="pilot-cart-title">
+  <div class="pilot-cart-inner">
+    <header>
+      <div>
+        <h2 id="pilot-cart-title" class="theme-section-heading">Shopping bag</h2>
+        <p class="pilot-cart-sub" data-cart-subtitle>Shopping bag</p>
+      </div>
+      <button type="button" data-cart-close aria-label="Close shopping bag">{% include pilot/icon.html name="close" %}</button>
+    </header>
+    <div class="pilot-cart-body">
+      <p class="pilot-status pilot-cart-error" data-cart-status role="alert"></p>
+      <p class="pilot-cart-loading" data-cart-loading role="status" hidden>Updating your bag…</p>
+      <div class="pilot-cart-empty" data-cart-empty>
+        <p>Your bag is empty. Add a gift from a product page to keep it here.</p>
+      </div>
+      <ul data-cart-lines aria-label="Cart items"></ul>
+    </div>
+    <footer>
+      <div class="pilot-cart-totals" data-cart-totals hidden>
+        <div class="pilot-cart-subtotal-row"><span>Items subtotal</span><strong data-cart-subtotal></strong></div>
+        <p class="pilot-cart-note">Shipping and taxes are calculated at checkout.</p>
+        <button type="button" class="pilot-button pilot-primary pilot-cart-checkout" data-checkout>Continue to checkout</button>
+      </div>
+      <button type="button" class="pilot-button pilot-cart-continue" data-cart-continue>Continue shopping</button>
+    </footer>
+  </div>
+</dialog>

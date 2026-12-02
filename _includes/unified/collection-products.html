@@ -1,0 +1,18 @@
+{% assign product_limit = 32 %}
+<p class="total-items">Showing {{ page.products.size | at_most: product_limit }} of {{ page.products.size }} results</p>
+<ul class="archive-grid collection-products">
+  {% for product in page.products limit:product_limit %}
+    <li>
+      <div class="archive-card">
+        {% if product.img %}<img src="{{ product.img | prepend: '/assets/' | append: '.webp' | relative_url }}" alt="{{ product.img-alt | escape }}" loading="lazy" width="330" height="220">{% endif %}
+        <div class="archive-card-body">
+          <h2>{{ product.headline }}</h2>
+          {% if product.link %}<a class="buy-button" rel="nofollow sponsored" href="{{ product.link | escape }}">{% include buy-button-text.html -%}{{ product.buy-text | default: product.source | capitalize }}</a>{% endif %}
+          {% if product.description %}<details><summary>More Details</summary><p>{{ product.description }}</p></details>{% endif %}
+          {% if product.gg %}<details><summary>Why it Makes a Great Gift</summary><p>{{ product.gg }}</p></details>{% endif %}
+          {% if product.ideal-for %}<details><summary>Ideal For</summary><p>{{ product.ideal-for }}</p></details>{% endif %}
+        </div>
+      </div>
+    </li>
+  {% endfor %}
+</ul>

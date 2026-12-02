@@ -1,5 +1,5 @@
 ---
-layout: product-page
+layout: unified-affiliate-product
 title:  "Rose Petal Letter Keychain"
 permalink: "gifts/initial-keychain/"
 date:  2021-08-12
@@ -11,7 +11,7 @@ img: initial-keychain
 alt-text: Keychain
 newsletter: false
 suggested: true
-buy-link-etsy: https://www.awin1.com/cread.php?awinmid=10690&awinaffid=646091&ued=https%3A%2F%2Fwww.etsy.com%2Flisting%2F627334929%2Frose-petal-initial-keyring-initial
+buy-link-etsy: https://www.etsy.com/listing/627334929/rose-petal-initial-keyring-initial
 buy-text: Shop Now
 share-option: true
 tags: [ products, womens, flowers, keychain, friends]
@@ -25,6 +25,10 @@ not-to-gift-1: Feminists who reject such traditional gender norms
 not-to-gift-2: false
 not-to-gift-3: false
 excerpt: A beautiful rose petal initials keychain you can gift to a friend. A cool gift idea for any woman in your life. 
+legacy_layout: product-page
+noindex: true
+ideal_recipients: ["Women who like flowery stuff", "Moms on mother's day", "Teenage girls"]
+unsuitable_recipients: ["Feminists who reject such traditional gender norms"]
 ---
 
 Recipients prefer gifts that are feasible and useful. You don't have to gift them tools and gadgets every time though. It's natural for givers to pick gifts that are thoughtful and *"giftlike."*

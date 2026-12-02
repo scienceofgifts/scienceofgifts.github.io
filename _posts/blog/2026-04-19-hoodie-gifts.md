@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "What Makes a Good Hoodie Gift (They’ll Actually Wear)" 
 search-title: "How to Choose a Hoodie Someone Will Actually Wear"
 permalink: "/what-makes-a-good-hoodie-gift/"
@@ -33,6 +33,7 @@ source2: "Baskin, Ernest, et al. [Why feasibility matters more to gift receivers
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

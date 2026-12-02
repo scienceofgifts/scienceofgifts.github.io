@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "The Secret to Giving Great Gifts: Paying Attention"
 search-title: "The Secret to Giving Great Gifts: Paying Attention - Science of Gifts"
 permalink: "/paying-attention-to-your-recipient/"
@@ -59,6 +59,7 @@ bookmark6-link: "#H6"
 bookmark7: Conclusion
 bookmark7-link: "#H7"
 
+legacy_layout: article
 ---
 
 <div class="quote">

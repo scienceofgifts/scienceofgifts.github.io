@@ -1,0 +1,58 @@
+{% if page.images.size > 0 %}
+<div class="pilot-gallery{% if page.images.size == 1 %} is-single{% endif %}" data-gallery role="region" aria-roledescription="carousel" aria-label="{{ page.title | escape }} photo gallery ({{ page.images.size }} {% if page.images.size == 1 %}photograph{% else %}photographs{% endif %})">
+  <figure>
+    <div class="pilot-gallery-stage">
+      <button type="button" class="pilot-gallery-main" data-gallery-main data-gallery-expand aria-label="View larger photograph of {{ page.title | escape }}">
+        {% include pilot/image.html image=page.images.first priority=true sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 95vw" %}
+      </button>
+      {% if page.images.size > 1 %}
+      <div class="pilot-gallery-arrows">
+        <button type="button" class="pilot-gallery-arrow prev" data-gallery-prev aria-label="Previous product photograph">{% include pilot/icon.html name="prev" %}</button>
+        <button type="button" class="pilot-gallery-arrow next" data-gallery-next aria-label="Next product photograph">{% include pilot/icon.html name="next" %}</button>
+      </div>
+      {% endif %}
+      <div class="pilot-gallery-controls">
+        <button type="button" class="pilot-expand-pill" data-gallery-expand aria-label="Expand photograph">{% include pilot/icon.html name="expand" %}<span>Expand</span></button>
+        {% if page.images.size > 1 %}
+        <span class="pilot-gallery-counter" data-gallery-count aria-live="polite" aria-atomic="true">1 / {{ page.images.size }}</span>
+        {% else %}
+        <span class="sr-only" data-gallery-count>1 / 1</span>
+        {% endif %}
+      </div>
+    </div>
+    <figcaption>
+      <span data-gallery-caption>{{ page.images.first.caption | default: page.images.first.alt | escape }}</span>
+      {% if page.images.size > 1 %}<span class="pilot-gallery-hint">Use ← / → arrow keys to browse</span>{% endif %}
+    </figcaption>
+  </figure>
+  {% if page.images.size > 1 %}
+  <div class="pilot-gallery-thumbs" role="group" aria-label="Product photographs">
+    {% for image in page.images %}
+    <button type="button" data-slide="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+      aria-label="View photograph {{ forloop.index }}: {{ image.alt | escape }}">
+      {% include pilot/image.html image=image sizes="64px" %}
+    </button>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <dialog class="pilot-lightbox" data-lightbox aria-label="{{ page.title | escape }} image lightbox">
+    <div class="pilot-lightbox-frame">
+      <header>
+        <span class="pilot-lightbox-title">{{ page.title | escape }}</span>
+        <div class="pilot-lightbox-header-tools">
+          {% if page.images.size > 1 %}<span class="pilot-lightbox-counter" data-lightbox-count>1 / {{ page.images.size }}</span>{% endif %}
+          <button type="button" data-lightbox-close aria-label="Close image lightbox">{% include pilot/icon.html name="close" %}</button>
+        </div>
+      </header>
+      <div class="pilot-lightbox-stage">
+        <img alt="" data-lightbox-image>
+        {% if page.images.size > 1 %}
+        <button type="button" class="pilot-gallery-arrow prev" data-gallery-prev aria-label="Previous photograph in lightbox">{% include pilot/icon.html name="prev" %}</button>
+        <button type="button" class="pilot-gallery-arrow next" data-gallery-next aria-label="Next photograph in lightbox">{% include pilot/icon.html name="next" %}</button>
+        {% endif %}
+      </div>
+      <footer><span data-lightbox-caption></span></footer>
+    </div>
+  </dialog>
+</div>
+{% endif %}

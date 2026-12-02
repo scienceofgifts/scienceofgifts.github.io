@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Why Practical Gifts Don't Always Make Sense to Give"
 permalink: "/when-to-avoid-practical-gifts/"
 date:  2019-10-08 
@@ -12,6 +12,7 @@ share-option: true
 alt-text: Two sad recipients
 tags: [gifts, blog, guide, practical gifts, practical]
 excerpt: Practical gifts are effective most of the times, but they're not always. Find out when you are better of gifting them a less practical but thoughtful gift. Learn how to understand what your partner is expecting from you without them having to say it.
+legacy_layout: article
 ---
 
 <div class="quote">

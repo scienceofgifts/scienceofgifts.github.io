@@ -1,0 +1,21 @@
+---
+layout: null
+sitemap: false
+---
+{
+  {%- assign separator = '' -%}
+  {%- assign guides = site.pages | concat: site.posts -%}
+  {%- if site.pilot_fixtures -%}{%- assign guides = guides | concat: site.pilot_fixtures -%}{%- endif -%}
+  {%- assign guides = guides | where: 'layout', 'hybrid-gift-guide' -%}
+  {%- for guide in guides -%}
+    {%- for section in guide.sections -%}
+      {%- for item in section.recommendations -%}
+        {%- if item.affiliate and item.url and item.image.url -%}
+          {{- separator -}}
+          {{ item.url | jsonify }}: {{ item.image.url | relative_url | jsonify }}
+          {%- assign separator = ',' -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+}

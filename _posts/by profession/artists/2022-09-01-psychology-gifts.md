@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title: "Why Psychology Students Keep Getting the Wrong Psychology Gifts"
 home-title: "Why Psychology Students Keep Getting the Wrong Gifts"
 search-title: "Why Psychology Students Keep Getting the Wrong Psychology Gifts"
@@ -21,6 +21,7 @@ schema-image: true
 excerpt: "Freud mugs, cartoon brains, and jokes about reading minds. Why psychology students keep receiving gifts that have little to do with what they actually study."
 
 display-excerpt: "Psychology students spend years learning how complicated human behavior is, only to receive another Freud mug for their birthday. A look at academic stereotypes, inside jokes, and why knowing someone's degree doesn't necessarily mean knowing their interests."
+legacy_layout: gift-guide
 ---
 
 

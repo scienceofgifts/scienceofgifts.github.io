@@ -1,0 +1,83 @@
+---
+layout: unified-base
+---
+{% assign editorial = page.approved_editorial %}
+{% assign picks = page.approved_picks %}
+{% assign final_parts = content | split: '<!--sog-guide-final-->' %}
+{% assign chunks = final_parts.first | split: '<!--sog-guide-block-->' %}
+{% include guide/navigation-data.html %}
+{% include unified/editorial-dates.html %}
+{% assign deck = page.display-excerpt | default: page.subtitle | default: page.excerpt %}
+{% assign hero = page.heroImage.url %}
+{% if hero == nil and page.alt-text %}
+  {% assign hero = page.url | remove: '/' | prepend: '/assets/' | append: '.jpg' %}
+{% endif %}
+<main id="main-content" class="ai-guide editorial-page" data-approved-guide>
+  <article data-save-guide>
+    <header class="editorial-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span class="breadcrumb-sep" aria-hidden="true">/</span><a href="{{ '/collections/' | relative_url }}">Gift Guides</a>{% if editorial.category %}<span class="breadcrumb-sep" aria-hidden="true">/</span><span>{{ editorial.category | escape }}</span>{% endif %}</nav>
+      <h1>{{ page.title | escape }}</h1>
+      {% if deck %}<p class="editorial-deck">{{ deck | strip_html | escape }}</p>{% endif %}
+      <div class="editorial-byline">
+        <div class="byline-facts">
+          {% if page.author %}{{ page.author | remove_first: 'By ' | replace: '<a ', '<a class="byline-author" ' }}{% endif %}
+          {% if display_date %}<span class="meta-sep" aria-hidden="true">·</span><span>Last Updated <time datetime="{{ display_date | date_to_xmlschema }}">{{ display_date | date: "%b %-d, %Y" }}</time></span>{% endif %}
+          {% assign minutes = page.readTimeMinutes | default: editorial.readTimeMinutes %}
+          {% if minutes %}<span class="meta-sep" aria-hidden="true">·</span><span>{{ minutes }} min read</span>{% endif %}
+          {% if picks.size > 0 %}<span class="meta-sep" aria-hidden="true">·</span><span>{{ picks.size }} curated picks</span>{% endif %}
+        </div>
+        {% if site.data.website.features.saved %}<button type="button" class="save-action" data-save data-title="{{ page.title | escape }}" data-url="{{ page.url | relative_url }}" {% if hero %}data-image="{{ hero | relative_url | escape }}"{% endif %} aria-pressed="false">{% include guide/icon.html name='heart' %}<span>Save guide</span></button>{% endif %}
+      </div>
+      {% if hero %}
+      {% assign hero_alt = page.heroImage.alt | default: page.alt-text %}
+      <figure class="editorial-hero">
+        <div class="editorial-hero-frame"><img src="{{ hero | relative_url | escape }}" alt="{{ hero_alt | escape }}" fetchpriority="high" loading="eager"></div>
+        {% assign caption = page.heroImage.caption | default: hero_alt %}{% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
+    </header>
+    <div class="editorial-layout">
+      <div class="editorial-main" data-editorial>
+        {% if page.approved_affiliate_disclosure or page.affiliateDisclosure %}
+        <p class="editorial-disclosure">{{ page.affiliateDisclosure | default: 'Some of the links on this website are affiliate links, meaning I may earn a commission if you make a purchase through those links, at no additional cost to you.' | escape }} <a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate disclosure</a>.</p>
+        {% endif %}
+        {% if page.approved_quote %}
+        <figure class="editorial-epigraph"><blockquote>“{{ page.approved_quote.text }}”</blockquote><figcaption>{{ page.approved_quote.author }}</figcaption></figure>
+        {% endif %}
+        {% if picks.size > 0 %}
+        <details class="guide-toc"><summary><span>Contents &amp; Index</span><span class="guide-toc-meta"><span>{{ picks.size }} picks{% if editorial.quickPicks.items.size > 0 %} · Quick Picks{% endif %}{% if page.approved_buyer %} · Buyer's Guide{% endif %}{% if page.approved_faq_id %} · FAQ{% endif %}</span>{% include guide/icon.html name='chevron' %}</span></summary><ul class="guide-toc-sections">{{ guide_links }}</ul><ol class="guide-toc-picks">{{ pick_links }}</ol></details>
+        {% endif %}
+        <div class="guide-intro prose">{{ page.intro | markdownify }}{{ chunks.first }}</div>
+        {% if picks.size > 0 %}
+        {% include guide/highlights.html %}
+        {% for note in page.curatorNotes %}
+          {% include guide/tip.html content=note %}
+        {% endfor %}
+        {% if page.curatorTip %}{% if page.curatorTip.body %}{% include guide/tip.html content=page.curatorTip.body heading=page.curatorTip.heading %}{% else %}{% include guide/tip.html content=page.curatorTip %}{% endif %}{% endif %}
+        <div class="picks-collection" data-picks-collection aria-label="Curated gift recommendations">
+          {% for item in picks %}
+            {% if item.sectionLead.title %}
+              <div class="section-intro-head" id="{{ item.sectionLead.id | escape }}"><h2>{{ item.sectionLead.title | escape }}</h2>{% if item.sectionLead.intro %}{{ item.sectionLead.intro | markdownify }}{% endif %}{% if item.sectionLead.curatorTip %}{% if item.sectionLead.curatorTip.body %}{% include guide/tip.html content=item.sectionLead.curatorTip.body heading=item.sectionLead.curatorTip.heading %}{% else %}{% include guide/tip.html content=item.sectionLead.curatorTip %}{% endif %}{% endif %}</div>
+            {% endif %}
+            {% if item.body %}{% assign prose = item.body | markdownify %}{% else %}{% assign prose = chunks[forloop.index] %}{% endif %}
+            {% include guide/recommendation.html pick=item prose=prose %}
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% include pilot/comparison.html %}
+        {% include guide/end-matter.html %}
+      </div>
+      {% if picks.size > 0 %}
+      <aside class="editorial-rail" aria-label="Guide navigation">
+        <div class="rail-section">
+          <div class="rail-heading"><span>In This Guide</span><span class="rail-progress-label" data-approved-progress>0%</span></div>
+          <ul class="rail-links">{{ rail_links }}</ul>
+          <details class="rail-picks-disclosure"{% if picks.size <= 19 %} open{% endif %}><summary><span>All {{ picks.size }} Picks</span>{% include guide/icon.html name='chevron' %}</summary><ol class="rail-picks-list">{{ pick_links }}</ol></details>
+        </div>
+        {% if site.data.website.features.saved %}<div class="rail-section"><div class="rail-heading"><span>Your Shortlist</span></div><div class="rail-saved-summary"><span><span data-guide-saved-count>0</span> saved</span><button type="button" class="rail-saved-btn" data-open="saved">Open drawer</button></div></div>{% endif %}
+      </aside>
+      {% endif %}
+    </div>
+    {% if page.relatedGuides.size > 0 %}{% include guide/related.html links=page.relatedGuides %}{% elsif page.suggested %}{% include unified/legacy-related.html approved=true links=editorial.relatedGuides %}{% elsif editorial.relatedGuides.size > 0 %}{% include guide/related.html links=editorial.relatedGuides %}{% endif %}
+  </article>
+</main>

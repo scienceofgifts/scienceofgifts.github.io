@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "Never Buy a Director a Lens: On the Impossible Art of Buying for Filmmakers"
 search-title: "Why Filmmakers Are So Hard to Buy For"
 permalink: "/filmmaker-gifts/"
@@ -22,6 +22,7 @@ excerpt: Buying gifts for filmmakers is harder than it looks. Skip the novelty p
 
 display-excerpt: Filmmakers are hard to buy for because the job looks nothing like the movies. Here is what crews and editors actually use, from the set to the edit bay.
 
+legacy_layout: gift-guide
 ---
 <div class="quote">
 	<div class="first-line">"Filmmaking is a chance to live many lifetimes.” 

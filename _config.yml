@@ -14,6 +14,34 @@ markdown: kramdown
 permalink:     none
 timezone:      null
 
+# Keep operational files out of all published builds, including previews.
+exclude:
+  - "AGENTS.md"
+  - "HANDOFF.md"
+  - "PROJECT_STATUS.md"
+  - "ROADMAP.md"
+  - "PRODUCTION-RELEASE.md"
+  - "CODEX-EDITORIAL-REPAIR-REPORT.md"
+  - "GIFT-GUIDE-AUTHORING.md"
+  - "GIFT-GUIDE-AUTHORING-STANDALONE.md"
+  - "scripts"
+  - "functions"
+  - "amazon-worker-secrets.json"
+  - "*.log"
+  - "**/*.log"
+  - "s3_website.yml"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "Gemfile~"
+  - ".env*"
+  - ".dev.vars*"
+  - ".aws"
+  - ".wrangler"
+  - "**/.env*"
+  - "**/.dev.vars*"
+  - "**/*.pem"
+  - "**/*.key"
+
 plugins:
   - jekyll-sitemap
   - jekyll-webp

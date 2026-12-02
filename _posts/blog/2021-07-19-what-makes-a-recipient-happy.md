@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Brain Rules - What Makes a Recipient Happy?"
 search-title: " What Kind of Gifts Make Recipients Happy"
 permalink: "/what-makes-a-recipient-happy/"
@@ -19,6 +19,7 @@ alt-text: A woman with her gift
 tags: [gifts, blog, guide, brain rules]
 excerpt: Research can help us get into the mind of the recipient. We discuss what makes a good gift in the recipient's mind and how it's different from the giver's instincts.  
 display-excerpt: What kind of gifts do recipients adore? What seperates them from gifts that they don't. Let's find out. 
+legacy_layout: article
 ---
 
 <div class="quote">

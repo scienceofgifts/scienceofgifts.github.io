@@ -1,0 +1,31 @@
+---
+layout: unified-base
+---
+<main id="main-content" class="sog-legacy"><article>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/collections/' | relative_url }}">Gift Guides</a></nav>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="byline">
+    {% if page.author %}<span>{{ page.author }}</span>{% endif %}
+    {% if page.meta %}<span>{{ page.meta }}</span>{% endif %}
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+    {% include unified/save.html label='gift' %}
+  </div>
+  <div class="legacy-product-intro">
+    {% if page.img %}<img src="{{ page.img | prepend: '/assets/products/' | append: '.jpg' | relative_url }}" alt="{{ page.alt-text | default: page.title | escape }}" width="400" height="400">{% endif %}
+    <div>
+      {% if page.excerpt %}<div class="deck">{{ page.excerpt }}</div>{% endif %}
+      {% include product/product-info.html %}
+      {% assign retailer_url = page.buy-link-amazon | default: page.buy-link-etsy | default: page.buy-link-zazzle | default: page.buy-link %}
+      {% if retailer_url %}
+        {% if page.buy-link-zazzle and retailer_url == page.buy-link-zazzle %}{% capture retailer_url %}{{ retailer_url }}{% include zazzle.html %}{% endcapture %}{% endif %}
+        <p><a class="buy-button" rel="sponsored nofollow" href="{{ retailer_url | escape }}">{{ page.buy-text | default: 'Shop Now' | escape }}</a></p>
+        <p class="disclosure">This page contains affiliate links. <a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate disclosure</a></p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="body" data-editorial>{{ content }}</div>
+  {% include unified/legacy-fit-list.html title='Ideal gift for' values=page.ideal_recipients field='to-gift-' %}
+  {% include unified/legacy-fit-list.html title='Don’t gift to' values=page.unsuitable_recipients field='not-to-gift-' %}
+  {% if page.newsletter %}{% include unified/legacy-newsletter.html %}{% endif %}
+  {% if page.suggested %}{% include unified/legacy-related.html product=true %}{% endif %}
+</article></main>

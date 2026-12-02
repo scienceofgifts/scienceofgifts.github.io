@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "What Makes a Gift Feel Personal (Even If It Isn’t Custom)" 
 search-title: "What Makes a Gift Feel Personal (Even Without Customization)"
 permalink: "/what-makes-a-gift-feel-personal/"
@@ -29,6 +29,7 @@ source1: "Zhang, Jia Wei, et al. [Damned if they do, damned if they don’t: Mat
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

@@ -1,0 +1,64 @@
+{% assign buyer = page.approved_buyer %}
+{% if buyer %}
+<section class="buyers-guide" id="{{ buyer.id | escape }}" aria-labelledby="heading-{{ buyer.id | escape }}">
+  <div class="section-intro-head">
+    <span class="kicker">Buyer’s Guide</span>
+    <h2 id="heading-{{ buyer.id | escape }}">{{ buyer.title | default: "Buyer’s Guide" | escape }}</h2>
+    {% if buyer.intro %}{{ buyer.intro | markdownify }}{% endif %}
+  </div>
+  {% if buyer.sections.size > 0 %}
+  <ol class="buyers-guide-pillars">
+    {% for section in buyer.sections %}
+    <li class="buyers-guide-pillar">
+      <div class="pillar-head"><span class="pillar-index" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><h3>{{ section.title | escape }}</h3></div>
+      {{ section.body | markdownify }}
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+  {% if buyer.ledgers.size > 0 %}
+  <div class="comparison-ledgers">
+    {% for ledger in buyer.ledgers %}
+    <div class="ledger-panel ledger-panel--{{ ledger.tone }}">
+      <div class="ledger-panel-head">{% if ledger.tone == 'caution' %}{% include guide/icon.html name='xCircle' %}{% else %}{% include guide/icon.html name='check' %}{% endif %}<span>{{ ledger.title | escape }}</span></div>
+      <div class="ledger-table-wrap">
+        <table class="ledger-table">
+          <thead><tr><th scope="col">{{ ledger.title | escape }}</th>{% if ledger.column %}<th scope="col">{{ ledger.column | escape }}</th>{% endif %}</tr></thead>
+          <tbody>
+            {% for row in ledger.rows %}
+            <tr><td{% if ledger.column and row.body == nil %} colspan="2"{% endif %}><span class="ledger-term"><span class="ledger-row-index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span>{{ row.label | markdownify | remove_first: '<p>' | remove_first: '</p>' }}</span></span></td>{% if ledger.column and row.body %}<td>{{ row.body | markdownify | remove_first: '<p>' | remove_first: '</p>' }}</td>{% endif %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+{% if page.approved_final_title %}
+<section class="final-thoughts" id="H3" aria-labelledby="heading-H3">
+  <div class="section-intro-head"><span class="kicker">Closing Perspective</span><h2 id="heading-H3">{{ page.approved_final_title | escape }}</h2></div>
+  <div class="prose">{{ final_parts.last }}</div>
+</section>
+{% endif %}
+{% if page.approved_faqs.size > 0 %}
+<section class="editorial-faq" id="{{ page.approved_faq_id }}" aria-labelledby="heading-{{ page.approved_faq_id }}">
+  <div class="section-intro-head"><span class="kicker">Common Questions</span><h2 id="heading-{{ page.approved_faq_id }}">Frequently Asked Questions</h2></div>
+  <div class="faq-list">
+    {% for faq in page.approved_faqs %}
+    <details class="faq-item" open>
+      <summary><span class="faq-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="faq-question-text">{{ faq.question }}</span><span class="faq-toggle-icon" aria-hidden="true">{% include guide/icon.html name='chevron' %}</span></summary>
+      <div class="faq-answer-body">
+        {{ faq.answer | markdownify }}
+        {% if faq.href %}<a class="faq-read-more" href="{{ faq.href | escape }}">Read More {% include guide/icon.html name='arrowRight' %}</a>{% endif %}
+        {% for link in faq.links %}<a class="faq-read-more" href="{{ link.href | relative_url | escape }}">{{ link.label | escape }} {% include guide/icon.html name='arrowRight' %}</a>{% endfor %}
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% if page.author %}{% include unified/legacy-author.html approved=true %}{% endif %}
+{% if page.newsletter %}{% include unified/legacy-newsletter.html approved=true %}{% endif %}

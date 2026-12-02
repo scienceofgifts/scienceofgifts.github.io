@@ -1,0 +1,10 @@
+<div class="gift-verdict">
+  {% if include.verdict.editorialAssessment %}<p class="gift-verdict-lead">{{ include.verdict.editorialAssessment | escape }}</p>{% endif %}
+  {% assign keys = 'standoutReason,recipientDelight,importantCaveat' | split: ',' %}
+  {% assign labels = 'What stands out,What the recipient may enjoy,Keep in mind' | split: ',' %}
+  {% assign icons = 'sparkles,heart,alert-circle' | split: ',' %}
+  {% capture cards %}{% for key in keys %}{% assign detail = include.verdict[key] %}{% if detail and detail != include.verdict.editorialAssessment %}
+    <div class="evaluation evaluation-{{ forloop.index }}"><dt>{% assign card_icon = icons[forloop.index0] %}{% include pilot/astro-icon.html name=card_icon %}<span>{{ labels[forloop.index0] }}</span></dt><dd>{{ detail | escape }}</dd></div>
+  {% endif %}{% endfor %}{% endcapture %}
+  {% assign card_content = cards | strip %}{% if card_content != '' %}<dl{% if include.verdict.editorialAssessment %} class="has-lead"{% endif %}>{{ cards }}</dl>{% endif %}
+</div>

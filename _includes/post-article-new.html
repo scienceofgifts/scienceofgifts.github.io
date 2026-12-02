@@ -1,3 +1,8 @@
+{% if page.layout == 'unified-article' or page.layout == 'unified-affiliate-guide' %}
+{% if page.author %}{% include unified/legacy-author.html %}{% endif %}
+{% if page.newsletter %}{% include unified/legacy-newsletter.html %}{% endif %}
+{% if page.suggested %}{% include unified/legacy-related.html %}{% endif %}
+{% else %}
 {% include author-bio.html %}
 <div class="newsletter">
 	{% if page.newsletter %}{% include newsletter.html %}{% endif %}
@@ -6,3 +11,5 @@
 
 
      
+
+{% endif %}

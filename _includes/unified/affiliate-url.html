@@ -1,0 +1,18 @@
+{%- assign destination = include.url | strip -%}
+{%- assign settings = site.data.website.retailers -%}
+{%- assign host_path = destination | remove_first: 'https://' -%}
+{%- assign host = host_path | split: '/' | first | downcase -%}
+{%- if destination contains 'https://' and include.retailer == 'etsy' -%}
+  {%- if host == 'etsy.com' or host == 'www.etsy.com' -%}
+    {{- settings.etsy.endpoint -}}?id={{ settings.etsy.publisher_id | url_encode }}&mid={{ settings.etsy.merchant_id | url_encode }}&murl={{ destination | url_encode }}
+  {%- else -%}{{- destination -}}{%- endif -%}
+{%- elsif destination contains 'https://' and include.retailer == 'amazon' -%}
+  {%- if host == 'amazon.com' or host == 'www.amazon.com' -%}
+    {%- unless destination contains 'tag=' -%}
+      {%- assign parts = destination | split: '#' -%}
+      {{- parts.first -}}{% if parts.first contains '?' %}&{% else %}?{% endif %}tag={{ settings.amazon.tracking_id | url_encode }}{% if parts.size > 1 %}#{{ parts.last }}{% endif %}
+    {%- else -%}{{- destination -}}{%- endunless -%}
+  {%- else -%}{{- destination -}}{%- endif -%}
+{%- else -%}
+  {{- destination -}}
+{%- endif -%}

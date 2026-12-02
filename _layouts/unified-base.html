@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% assign canonical = page.canonical_url | default: page.url | replace: 'index.html', '' | absolute_url %}
+  {% assign title = page.seo.seoTitle | default: page.search-title | default: page.title | default: site.title %}
+  {% assign description = page.seo.metaDescription | default: page.description | default: page.excerpt | default: page.subtitle | default: site.description | strip_html | normalize_whitespace %}
+  {% if page.legacy_layout %}
+    {% assign description = page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 %}
+    {% if page.legacy_layout == 'default-page' or page.legacy_layout == 'post' or page.legacy_layout == 'product-page' %}
+      {% assign title = page.title | default: site.title %}
+    {% endif %}
+  {% endif %}
+  {% include unified/editorial-dates.html %}
+  {% assign image = page.heroImage | default: page.images.first %}
+  {% assign image_url = image.url %}
+  {% if page.layout == 'unified-affiliate-product' and page.img %}
+    {% assign image_url = page.img | prepend: '/assets/products/' | append: '.jpg' %}
+  {% endif %}
+  {% unless image_url %}
+    {% if page.url != '/' and page.alt-text %}
+      {% assign image_url = page.url | remove: '/' | prepend: '/assets/' | append: '.jpg' %}
+      {% if page.schema-image %}{% assign image_url = page.url | remove: '/' | prepend: '/assets/' | append: '-large.jpg' %}{% endif %}
+    {% endif %}
+  {% endunless %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | escape }}</title>
+  {% if description != '' %}<meta name="description" content="{{ description | escape }}">{% endif %}
+  <link rel="canonical" href="{{ canonical | escape }}">
+  {% if page.collection == 'pilot_fixtures' or page.noindex %}<meta name="robots" content="noindex, follow">{% elsif page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% elsif page.schema-image %}<meta name="robots" content="max-image-preview:large">{% endif %}
+  <meta property="og:title" content="{{ page.title | default: title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ canonical | escape }}">
+  <meta property="og:type" content="{{ page.ogType | default: 'article' }}">
+  <meta property="og:site_name" content="{{ site.data.website.brand.name | escape }}">
+  {% if image_url %}<meta property="og:image" content="{{ image_url | absolute_url | escape }}">{% endif %}
+  {% if published_date %}<meta property="article:published_time" content="{{ published_date | date_to_xmlschema }}">{% endif %}
+  {% if modified_date %}<meta property="article:modified_time" content="{{ modified_date | date_to_xmlschema }}">{% endif %}
+  {% if page.layout == 'hybrid-gift-guide' or page.layout == 'merchandise-product' %}
+    {% include pilot/schema.html %}
+    <link rel="stylesheet" href="{{ '/assets/pilot/astro-reference.css' | relative_url }}">
+
+  {% else %}
+    {% include unified/metadata.html %}
+  {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/pilot/pilot.css' | relative_url }}">
+  {% include analytics.html %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {% if page.layout == 'approved-gift-guide' or page.layout == 'discovery-collection' %}
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,0..100,400..600;1,9..144,0..100,400..500&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  {% else %}
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/assets/unified/design.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/unified/compatibility.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/unified/components.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/unified/bulk.css' | relative_url }}">
+  {% if page.layout == 'approved-gift-guide' %}
+    <link rel="stylesheet" href="{{ '/assets/unified/approved-guide.css' | relative_url }}">
+    <script type="module" src="{{ '/assets/unified/approved-guide.js' | relative_url }}"></script>
+  {% elsif page.layout == 'discovery-collection' %}
+    <link rel="stylesheet" href="{{ '/assets/unified/approved-guide.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/unified/discovery.css' | relative_url }}">
+    <script type="module" src="{{ '/assets/unified/discovery.js' | relative_url }}"></script>
+  {% endif %}
+  <script type="module" src="{{ '/assets/unified/site.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/unified/amazon-offers.js' | relative_url }}"></script>
+  {% if site.data.website.features.cart %}<script type="module" src="{{ '/assets/pilot/pilot.js' | relative_url }}"></script>{% endif %}
+</head>
+<body class="sog-pilot{% if page.layout == 'approved-gift-guide' or page.layout == 'discovery-collection' %} approved-guide-page{% endif %}" data-page-slug="{{ page.page_slug | default: '' }}" data-search-index="{{ '/content-search.json' | relative_url }}"{% unless site.data.website.features.search %} data-search-disabled{% endunless %}{% unless site.data.website.features.saved %} data-saved-disabled{% endunless %}>
+  <a class="pilot-skip" href="#main-content">Skip to content</a>
+  {% include unified/header.html %}
+  {{ content }}
+  {% include unified/footer.html %}
+  {% include unified/dialogs.html %}
+  {% if site.data.website.features.cart %}{% include pilot/cart.html %}{% endif %}
+</body>
+</html>

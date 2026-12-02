@@ -1,0 +1,173 @@
+---
+layout: unified-base
+---
+{% assign recipient = page.idealRecipientProfile %}
+{% assign verdict = page.giftVerdict %}
+{% assign considerations = page.buyingConsiderationsList | default: page.buyingConsiderations %}
+{% assign best_fit = page.giftFit | where: 'label', 'Best for' | first %}
+{% assign best = page.bestForSummary | default: best_fit.value %}
+{% assign occasion_fit = page.giftFit | where: 'label', 'Gift occasion' | first %}
+{% assign browse_href = site.data.website.brand.browse_url | default: '/collections/' %}
+<main id="main-content" class="pilot-product">
+  <header id="product-hero" class="pilot-product-header">
+    <div class="pilot-product-width">
+      {% include pilot/breadcrumb.html %}
+      <div class="pilot-product-hero{% unless page.images.size > 0 %} no-gallery{% endunless %}">
+        <div class="pilot-product-title">
+          {% if page.calloutTag or page.category or page.vendor %}
+          <p class="profile-eyebrow">
+            {% if page.calloutTag %}<span class="profile-eyebrow-award">{% include pilot/astro-icon.html name='award' %}<span>{{ page.calloutTag | escape }}</span></span>{% endif %}
+            {% assign eyebrow_type = page.category | default: page.vendor %}
+            {% if eyebrow_type %}<span>{{ eyebrow_type | escape }}</span>{% endif %}
+          </p>
+          {% endif %}
+          <h1 class="theme-page-title">{{ page.title | escape }}</h1>
+          {% if page.subtitle %}<p class="theme-intro-text">{{ page.subtitle | escape }}</p>{% endif %}
+        </div>
+        {% include pilot/gallery.html %}
+        <div class="pilot-product-content">
+          {% if site.data.website.features.cart and page.storefrontSlug and page.commerceSnapshot.variants.size > 0 %}
+            {% include pilot/purchase.html %}
+          {% elsif site.data.website.features.saved %}
+            <div class="pilot-purchase pilot-purchase-save-only">
+              <button type="button" class="pilot-save-btn" data-save data-title="{{ page.title | escape }}" data-url="{{ page.url | relative_url }}" aria-label="Save Gift" aria-pressed="false">{% include pilot/astro-icon.html name='heart' %}<span>Save Gift</span></button>
+            </div>
+          {% endif %}
+          {% include pilot/merch-policy.html %}
+          {% if best %}<p class="profile-best"><strong>Best suited for</strong> {{ best | escape }}</p>{% endif %}
+        </div>
+      </div>
+      {% capture product_nav %}
+        {% if verdict.editorialAssessment or verdict.standoutReason or verdict.recipientDelight or verdict.importantCaveat %}{% include pilot/section-link.html id='gift-verdict' title='Gift verdict' icon='award' %}{% endif %}
+        {% if recipient.headline or recipient.narrative or recipient.lifestyleNotes.size > 0 or page.recipients.size > 0 or page.interests.size > 0 %}{% include pilot/section-link.html id='ideal-recipient' title='Ideal recipient' icon='user-round' %}{% endif %}
+        {% if page.extendedGiftRationale.size > 0 or page.whyToGiveIt or page.editorialProfile or content != '' %}{% include pilot/section-link.html id='why-it-works' title='Why it works' icon='lightbulb' %}{% endif %}
+        {% if considerations.size > 0 %}{% include pilot/section-link.html id='buying-considerations' title='Buying considerations' icon='scale' %}{% endif %}
+        {% if page.specifications.size > 0 or page.sizeGuide %}{% include pilot/section-link.html id='specifications' title='Product details' icon='package' %}{% endif %}
+        {% if page.occasionContextNotes.size > 0 or page.occasions.size > 0 or occasion_fit.value %}{% include pilot/section-link.html id='gift-occasions' title='Gift occasions' icon='gift' %}{% endif %}
+        {% if page.productFaqs.size > 0 %}{% include pilot/section-link.html id='faq' title='FAQs' icon='circle-help' %}{% endif %}
+        {% if page.similarGiftIdeas.size > 0 %}{% include pilot/section-link.html id='compare-similar-gifts' title='Similar gifts' icon='layers' %}{% endif %}
+        {% if page.relatedGuides.size > 0 %}{% include pilot/section-link.html id='featured-gift-guide' title='Gift guides' icon='book-open' %}{% endif %}
+      {% endcapture %}
+      {% assign nav_content = product_nav | strip %}
+      {% if nav_content != '' %}<nav class="profile-nav" aria-label="Gift profile sections">{{ product_nav }}</nav>{% endif %}
+    </div>
+  </header>
+
+  <div class="pilot-product-width pilot-product-body">
+    {% if verdict.editorialAssessment or verdict.standoutReason or verdict.recipientDelight or verdict.importantCaveat %}
+    <section class="pilot-product-section" id="gift-verdict" aria-labelledby="heading-gift-verdict">
+      {% include pilot/section-heading.html id='gift-verdict' title='The Gift Verdict' icon='award' %}
+      <div class="pilot-product-section-content">
+        {% include pilot/verdict.html verdict=verdict %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if recipient.headline or recipient.narrative or recipient.lifestyleNotes.size > 0 or page.recipients.size > 0 or page.interests.size > 0 %}
+    <section class="pilot-product-section" id="ideal-recipient" aria-labelledby="heading-ideal-recipient">
+      {% include pilot/section-heading.html id='ideal-recipient' title='Ideal Recipient' icon='user-round' %}
+      <div class="pilot-product-section-content">
+        <div class="profile-card">
+          {% if recipient.headline %}
+          <div class="recipient-headline">
+            <span class="recipient-headline-badge" aria-hidden="true">{% include pilot/astro-icon.html name='user-round' %}</span>
+            <h3 class="theme-subsection-heading">{{ recipient.headline | escape }}</h3>
+          </div>
+          {% endif %}
+          {% if recipient.narrative and recipient.narrative != recipient.headline %}<p class="recipient-narrative">{{ recipient.narrative | escape }}</p>{% endif %}
+          {% if recipient.lifestyleNotes.size > 0 %}
+          <ul class="recipient-notes">
+            {% for note in recipient.lifestyleNotes %}<li><span class="recipient-note-check" aria-hidden="true">{% include pilot/astro-icon.html name='check' %}</span><span>{{ note | escape }}</span></li>{% endfor %}
+          </ul>
+          {% endif %}
+          {% if page.recipients.size > 0 or page.interests.size > 0 %}
+          <nav class="recipient-tags{% if recipient.headline or recipient.narrative or recipient.lifestyleNotes.size > 0 %} has-divider{% endif %}" aria-label="Browse gifts for similar recipients and interests">
+            {% for tag in page.recipients %}<span class="recipient-tag">{% include pilot/astro-icon.html name='user-round' %}<span>{{ tag.label | default: tag | escape }}</span></span>{% endfor %}
+            {% for tag in page.interests %}<span class="recipient-tag is-interest">{% include pilot/astro-icon.html name='sparkles' %}<span>{{ tag.label | default: tag | escape }}</span></span>{% endfor %}
+          </nav>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page.extendedGiftRationale.size > 0 or page.whyToGiveIt or page.editorialProfile or content != '' %}
+    <section class="pilot-product-section" id="why-it-works" aria-labelledby="heading-why-it-works">
+      {% include pilot/section-heading.html id='why-it-works' title='Why It Makes a Great Gift' icon='lightbulb' %}
+      <div class="pilot-product-section-content">
+        <div class="profile-rationale pilot-copy">
+          {% for paragraph in page.extendedGiftRationale %}{{ paragraph | markdownify }}{% endfor %}
+          {% if page.whyToGiveIt and page.whyToGiveIt != verdict.editorialAssessment %}{{ page.whyToGiveIt | markdownify }}{% endif %}
+          {{ page.editorialProfile | markdownify }}
+          {{ content }}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if considerations.size > 0 %}
+    <section class="pilot-product-section" id="buying-considerations" aria-labelledby="heading-buying-considerations">
+      {% include pilot/section-heading.html id='buying-considerations' title='What to Consider Before Buying' icon='scale' %}
+      <div class="pilot-product-section-content">
+        <dl class="profile-considerations{% if considerations.size > 1 %} is-multi{% endif %}">
+          {% for item in considerations %}
+          <div>
+            <dt class="theme-info-heading">{% if forloop.first %}{% include pilot/astro-icon.html name='clipboard-check' %}{% else %}{% include pilot/astro-icon.html name='info' %}{% endif %}<span>{{ item.label | escape }}</span></dt>
+            <dd>{{ item.detail | default: item.body | markdownify }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </div>
+    </section>
+    {% endif %}
+
+    {% assign has_specs = false %}
+    {% if page.specifications.size > 0 or page.sizeGuide %}{% assign has_specs = true %}{% endif %}
+    {% assign has_occasions = false %}
+    {% if page.occasionContextNotes.size > 0 or page.occasions.size > 0 or occasion_fit.value %}{% assign has_occasions = true %}{% endif %}
+    {% if has_specs or has_occasions %}
+    <div class="profile-detail-grid{% if has_specs and has_occasions %} is-two-col{% else %} is-single-col{% endif %}">
+      {% include pilot/specs.html %}
+      {% if has_occasions %}
+      <section id="gift-occasions" aria-labelledby="heading-gift-occasions">
+        {% include pilot/section-heading.html id='gift-occasions' title='Gift Occasions' icon='gift' %}
+        <ul class="profile-occasions-list">
+          {% if occasion_fit.value %}
+          <li>
+            <p class="profile-occasion-title">{% include pilot/astro-icon.html name='gift' %}<span>Suitable occasions</span></p>
+            <p class="profile-occasion-note">{{ occasion_fit.value | escape }}</p>
+          </li>
+          {% endif %}
+          {% for item in page.occasionContextNotes %}
+          <li>
+            <p class="profile-occasion-title">{% include pilot/astro-icon.html name='gift' %}<span>{{ item.label | escape }}</span></p>
+            {% if item.note %}<p class="profile-occasion-note">{{ item.note | escape }}</p>{% endif %}
+          </li>
+          {% endfor %}
+          {% for occasion in page.occasions %}
+          <li>
+            <p class="profile-occasion-title">{% include pilot/astro-icon.html name='gift' %}<span>{{ occasion.label | default: occasion | escape }}</span></p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% include pilot/faq.html faqs=page.productFaqs product=true %}
+    {% include pilot/related.html links=page.similarGiftIdeas product=true id='compare-similar-gifts' title='Similar Gift Ideas' subtitle='More gifts for similar interests, occasions or recipients.' icon='layers' %}
+    {% include pilot/related.html links=page.relatedGuides product=true id='featured-gift-guide' title='Where This Gift Is Featured' icon='book-open' %}
+
+    <aside class="pilot-still-looking" aria-label="Browse gift guides">
+      <div>
+        <h2 class="theme-subsection-heading">Still looking?</h2>
+        <p>Narrow your search by recipient, occasion or category.</p>
+      </div>
+      <a class="pilot-still-looking-link" href="{{ browse_href | relative_url }}">
+        <span>Browse Gift Guides</span>
+        {% include pilot/astro-icon.html name='arrow-right' %}
+      </a>
+    </aside>
+  </div>
+</main>

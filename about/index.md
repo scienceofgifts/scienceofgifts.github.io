@@ -1,7 +1,9 @@
 ---
-layout: page
+layout: unified-page
 title: About Science of Gifts
 sitemap: false
+legacy_layout: page
+noindex: true
 ---
 <div class="profile">
 <img src="/assets/dattaraj.jpg" loading="lazy" width="260" height="260" alt="Author"/>

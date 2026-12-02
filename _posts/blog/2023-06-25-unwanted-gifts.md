@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "A Guide to Dealing With Unwanted Gifts"
 search-title: "How to Handle Unwanted Gifts Without Hurting Feelings"
 permalink: "/unwanted-gifts/"
@@ -69,6 +69,7 @@ bookmark4: Summary
 bookmark4-link: "#H11"
 bookmark5: FAQ
 bookmark5-link: "#H15"
+legacy_layout: article
 ---
 
 <div class="quote">

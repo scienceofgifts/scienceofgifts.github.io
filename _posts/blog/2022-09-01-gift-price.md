@@ -1,5 +1,5 @@
 ---
-layout: article
+layout: unified-article
 title:  "Price Matters - How Much to Spend on Gifts"
 search-title: "How Much to Spend on Gifts - Science of Gifts"
 permalink: "/how-much-to-spend-on-gifts/"
@@ -59,6 +59,7 @@ bookmark6: Tips on Saving Money
 bookmark6-link: "#H6"
 bookmark6: Summary
 bookmark6-link: "#H7"
+legacy_layout: article
 ---
 
 <div class="quote">

@@ -1,0 +1,3 @@
+{%- if include.doc.layout == 'merchandise-product' or include.doc.ogType == 'product' -%}Merchandise
+{%- elsif include.doc.layout == 'unified-article' or include.doc.layout == 'article' or include.doc.layout == 'gift-article' or include.doc.relative_path contains '_posts/blog/' -%}Stories
+{%- else -%}Gift guides{%- endif -%}

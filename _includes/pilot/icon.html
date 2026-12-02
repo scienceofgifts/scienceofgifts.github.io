@@ -1,0 +1,11 @@
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% case include.name %}
+{% when 'bag' %}<path d="M6 7h12l2 14H4L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+{% when 'close' %}<path d="m6 6 12 12M18 6 6 18"/>
+{% when 'prev' %}<path d="m15 18-6-6 6-6"/>
+{% when 'next' %}<path d="m9 18 6-6-6-6"/>
+{% when 'expand' %}<path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/>
+{% when 'search' %}<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>
+{% when 'note' %}<path d="M4 5h16v12H8l-4 4V5Zm4 4h8m-8 4h5"/>
+{% endcase %}</svg>
+

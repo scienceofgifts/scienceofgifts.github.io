@@ -1,5 +1,5 @@
 ---
-layout: gift-guide
+layout: unified-article
 title:  "How to Choose Gifts Based on Lifestyle (Not Just Interests)" 
 search-title: "How to Choose Gifts Based on Lifestyle"
 permalink: "/gift-based-on-lifestyle/"
@@ -32,6 +32,7 @@ source2: "Ungvarsky, Janine [Mere-exposure effect](https://www.ebsco.com/researc
 chart-1: false
 chart-2: false
 
+legacy_layout: gift-guide
 ---
 
 <div class="quote">

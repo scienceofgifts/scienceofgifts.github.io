@@ -1,0 +1,29 @@
+{% assign author_name = page.author | default: site.data.website.brand.name | strip_html | remove_first: 'By ' | strip %}
+{% assign og_image = image_url | absolute_url %}
+{% capture schema %}
+{"@context":"https://schema.org","@graph":[
+ {% unless page.url == '/' %}{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ '/' | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ page.title | default: title | jsonify }},"item":{{ canonical | jsonify }}}]},{% endunless %}
+ {"@type":{% case page.layout %}{% when 'unified-collection' %}"CollectionPage"{% when 'unified-article', 'unified-affiliate-guide', 'approved-gift-guide', 'unified-affiliate-product' %}"Article"{% else %}"WebPage"{% endcase %},
+ "headline":{{ page.title | default: title | jsonify }},"description":{{ description | jsonify }},"mainEntityOfPage":{{ canonical | jsonify }},
+ "publisher":{"@type":"Organization","name":{{ site.data.website.brand.name | jsonify }}}
+ {% if page.author %},"author":{"@type":"Person","name":{{ author_name | jsonify }}}{% endif %}
+ {% if image_url %},"image":{{ og_image | jsonify }}{% endif %}
+ {% if published_date %},"datePublished":{{ published_date | date_to_xmlschema | jsonify }}{% endif %}
+ {% if modified_date %},"dateModified":{{ modified_date | date_to_xmlschema | jsonify }}{% endif %}}
+]}
+{% endcapture %}
+<script type="application/ld+json">{{ schema | replace: '<', '\u003c' }}</script>
+{% if page.faq-schema %}
+  {% capture questions %}
+    {% assign comma = '' %}
+    {% for number in (1..3) %}
+      {% assign question = 'q' | append: number %}{% assign answer = 'a' | append: number %}
+      {% if page[question] and page[answer] %}
+        {{ comma }}{"@type":"Question","name":{{ page[question] | strip_html | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ page[answer] | strip_html | jsonify }}}}
+        {% assign comma = ',' %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign questions = questions | strip %}
+  {% if questions != '' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ questions | replace: '<', '\u003c' }}]}</script>{% endif %}
+{% endif %}

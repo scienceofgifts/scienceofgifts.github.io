@@ -1,0 +1,17 @@
+{% if page.recipients.size > 0 %}
+{% capture recipient_buttons %}
+  {% for recipient in page.recipients %}
+    {% if recipient.id and recipient.label %}
+    <button type="button" class="pilot-button recipient-btn" data-recipient-filter="{{ recipient.id | escape }}" aria-pressed="false">{{ recipient.label | escape }}</button>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign recipient_buttons = recipient_buttons | strip %}
+{% if recipient_buttons != '' %}
+<nav class="browse-recipients" aria-label="Browse by Recipient" data-recipient-nav>
+  <h2 class="theme-section-heading">Browse by Recipient</h2>
+  <button type="button" class="pilot-button recipient-btn" data-recipient-filter="all" aria-pressed="true">All Picks</button>
+  {{ recipient_buttons }}
+</nav>
+{% endif %}
+{% endif %}

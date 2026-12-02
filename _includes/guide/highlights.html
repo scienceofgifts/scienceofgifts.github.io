@@ -1,0 +1,62 @@
+{% assign lead = picks | where: 'id', editorial.editorsPick.anchorId | first %}
+{% if lead %}
+<section class="editors-pick" id="editors-pick" aria-labelledby="editors-pick-heading">
+  <div class="editors-pick-head"><span class="kicker">Editor's Pick</span>{% if editorial.editorsPick.editionLabel %}<span class="editors-pick-edition">{{ editorial.editorsPick.editionLabel | escape }}</span>{% endif %}</div>
+  <div class="editors-pick-grid"{% if lead.orientation %} data-media-orientation="{{ lead.orientation | escape }}"{% endif %}>
+    {% include guide/resolve-photo.html pick=lead %}
+    {% if has_resolved_photo %}<a class="editors-pick-media" href="{% if lead.link %}{{ lead.link | relative_url | escape }}{% else %}#{{ lead.id | escape }}{% endif %}">{% include guide/photo.html pick=lead loading='eager' %}</a>{% endif %}
+    <div class="editors-pick-body">
+      <h2 id="editors-pick-heading"><a href="#{{ lead.id | escape }}">{{ lead.headline | escape }}</a></h2>
+      {% if editorial.editorsPick.rationale %}<div class="editors-pick-rationale prose">{{ editorial.editorsPick.rationale | markdownify }}</div>{% endif %}
+      {% include guide/purchase.html pick=lead %}
+      <div class="editors-pick-links"><a class="text-link-arrow" href="#{{ lead.id | escape }}">Read full editorial entry {% include guide/icon.html name='arrowRight' %}</a>{% if lead.quickView %}{% include guide/quick-view-trigger.html item=lead %}{% endif %}</div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% capture quick_cards %}
+{% for quick in editorial.quickPicks.items %}
+  {% assign candidate = picks | where: 'id', quick.anchorId | first %}
+  {% if candidate %}
+  <li class="quick-pick-card">
+    {% include guide/resolve-photo.html pick=candidate %}
+    {% if has_resolved_photo %}<a class="quick-pick-media" href="#{{ candidate.id | escape }}">{% include guide/photo.html pick=candidate %}</a>{% endif %}
+    <div class="quick-pick-copy">
+      {% if quick.label %}<span class="quick-pick-label">{{ quick.label | escape }}</span>{% endif %}
+      <h3><a href="#{{ candidate.id | escape }}">{{ candidate.headline | escape }}</a></h3>
+      {% if quick.reason %}<p class="quick-pick-reason">{{ quick.reason | escape }}</p>{% endif %}
+      <div class="quick-pick-foot">
+        {% include guide/resolve-price.html pick=candidate %}
+        {% if candidate.source %}<span class="quick-pick-meta">{% if candidate.source == 'scienceofgifts' %}Science of Gifts Shop{% else %}{{ candidate.source | capitalize }}{% endif %}{% if resolved_price %} · <span class="gift-price">{{ resolved_price | escape }}</span>{% elsif resolved_asin %}<span hidden data-amazon-price-sep="{{ resolved_asin | escape }}"> · </span><span class="gift-price" hidden data-amazon-price-meta="{{ resolved_asin | escape }}"></span>{% endif %}</span>{% endif %}
+        <span class="quick-pick-actions">
+          {% if candidate.quickView %}<button type="button" class="quick-pick-qv" data-approved-quickview="{{ candidate.id | escape }}">Quick View</button>{% endif %}
+          <a class="quick-pick-jump" href="#{{ candidate.id | escape }}">Pick {{ candidate.rank | prepend: '0' | slice: -2, 2 }} {% include guide/icon.html name='arrowRight' %}</a>
+        </span>
+      </div>
+    </div>
+  </li>
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign quick_cards = quick_cards | strip %}
+{% if quick_cards != '' %}
+<section class="quick-picks" id="quick-picks" aria-labelledby="quick-picks-heading">
+  <div class="quick-picks-head"><span class="kicker">Quick Picks</span><h2 id="quick-picks-heading">{{ editorial.quickPicks.title | default: 'Quick Picks at a Glance' | escape }}</h2>{% if editorial.quickPicks.intro %}<p>{{ editorial.quickPicks.intro | escape }}</p>{% endif %}</div>
+  <ul class="quick-picks-grid">{{ quick_cards }}</ul>
+</section>
+{% endif %}
+{% capture recipient_buttons %}
+{% for recipient in editorial.recipients %}
+  {% assign count = 0 %}
+  {% for item in picks %}{% if item.recipients contains recipient.id %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
+  {% if count > 0 %}<button type="button" class="recipient-btn" data-recipient-filter="{{ recipient.id | escape }}" aria-pressed="false"><span>{{ recipient.label | escape }}</span><span class="recipient-count">{{ count }}</span></button>{% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign recipient_buttons = recipient_buttons | strip %}
+{% if recipient_buttons != '' %}
+<nav class="browse-recipients" id="browse-recipients" aria-label="Browse picks by recipient" data-recipient-nav>
+  <div class="browse-recipients-head"><span class="kicker">Browse by Recipient</span><span class="browse-recipients-hint">Filter recommendations by who you are shopping for</span></div>
+  <div class="recipient-controls"><button type="button" class="recipient-btn is-active" data-recipient-filter="all" aria-pressed="true"><span>All Picks</span><span class="recipient-count">{{ picks.size }}</span></button>{{ recipient_buttons }}</div>
+  <p class="recipient-status" data-recipient-status role="status" hidden></p>
+</nav>
+{% endif %}

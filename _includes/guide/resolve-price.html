@@ -1,0 +1,25 @@
+{% assign _p = include.pick %}
+{% assign resolved_price = nil %}
+{% assign resolved_shop_url = _p.link %}
+{% assign resolved_asin = _p.asin %}
+{% assign _single = nil %}
+{% if _p.retailers.size == 1 %}{% assign _single = _p.retailers.first %}{% endif %}
+{% if _single %}{% assign resolved_asin = _single.asin %}{% endif %}
+{% if _p.retailers.size > 1 %}
+  {% assign resolved_price = nil %}
+{% elsif _p.link and _p.source == 'scienceofgifts' or _p.link contains 'shop.scienceofgifts.com' or _single.url contains 'shop.scienceofgifts.com' %}
+  {% assign _products = site.pages | concat: site.posts %}
+  {% if site.pilot_fixtures %}{% assign _products = _products | concat: site.pilot_fixtures %}{% endif %}
+  {% assign _products = _products | where: 'layout', 'merchandise-product' %}
+  {% assign _store_a_url = _single.url | default: _p.link %}
+  {% assign _guide_product = _products | where: 'url', _store_a_url | first %}
+  {% if _guide_product == nil and _p.storefront_slug %}
+    {% assign _guide_product = _products | where: 'storefrontSlug', _p.storefront_slug | first %}
+  {% endif %}
+  {% assign _store_a_slug = _store_a_url | split: '/products/' | last | split: '?' | first | split: '/' | first %}
+  {% assign _store_a_entry = site.data.store_a_prices[_store_a_slug] %}
+  {% assign resolved_shop_url = _guide_product.url | default: _store_a_url %}
+  {% assign resolved_price = _store_a_entry.priceLabel | default: _single.priceLabel | default: _p.priceLabel | default: _guide_product.commerceSnapshot.priceLabel %}
+{% elsif resolved_asin == nil and _p.source != 'amazon' and _single.retailer != 'amazon' %}
+  {% assign resolved_price = _single.priceLabel | default: _p.priceLabel %}
+{% endif %}

@@ -1,0 +1,56 @@
+{% assign item = include.item %}
+{% assign target = item.url | relative_url %}
+{% assign recommendation_image = item.image %}
+{% if item.imageFromProduct %}
+  {% assign linked_product = site.pages | concat: site.posts | where: 'url', item.url | first %}
+  {% unless linked_product %}{% assign linked_product = site.pilot_fixtures | where: 'url', item.url | first %}{% endunless %}
+  {% assign recommendation_image = linked_product.images.first | default: item.image %}
+{% endif %}
+{% assign image_caption = item.image.caption | default: recommendation_image.caption %}
+{% if item.affiliate %}{% capture target %}{% include unified/affiliate-url.html url=item.url retailer=item.retailer %}{% endcapture %}{% assign target = target | strip %}{% endif %}
+<section class="pilot-recommendation{% if include.featured %} featured{% endif %}" id="{% if include.featured %}editors-pick{% else %}{{ item.id | escape }}{% endif %}" data-guide-recipient-pick="{{ item.recipients | join: ',' | escape }}">
+  <header><span>{% if include.featured %}{% include pilot/astro-icon.html name='award' %} Editor's Standout Pick{% else %}{{ item.label | escape }}{% endif %}</span>{% if item.priceLabel and item.retailer != "amazon" %}<strong>{{ item.priceLabel | escape }}</strong>{% endif %}</header>
+  <div class="pilot-card-body{% unless recommendation_image.url %} without-image{% endunless %}">
+    {% if recommendation_image.url %}<figure><a href="{{ target | escape }}"{% if item.affiliate %} rel="sponsored nofollow"{% endif %}>{% include pilot/image.html image=recommendation_image eager=include.featured %}</a>
+      {% if image_caption %}<figcaption>{{ image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+    <div>
+      {% if item.category %}<p class="theme-metadata">{{ item.category | escape }}</p>{% endif %}
+      {% if include.featured %}<h2 class="theme-product-title-featured"><a href="{{ target | escape }}">{{ item.title | escape }}</a></h2>
+      {% else %}<h3 class="theme-product-title-featured"><a href="{{ target | escape }}"{% if item.affiliate %} rel="sponsored nofollow"{% endif %}>{{ item.title | escape }}</a></h3>{% endif %}
+      {% if item.subtitle %}<p class="pilot-card-subtitle">{{ item.subtitle | escape }}</p>{% endif %}
+      <div class="pilot-copy">{{ item.description | markdownify }}</div>
+      {% if item.bestFor or item.consideration %}
+      <dl>{% if item.bestFor %}<div><dt>Best suited for</dt><dd>{{ item.bestFor | escape }}</dd></div>{% endif %}
+        {% if item.consideration %}<div><dt>Buying considerations</dt><dd>{{ item.consideration | escape }}</dd></div>{% endif %}</dl>
+      {% endif %}
+      <div class="recommendation-actions"><a href="{{ target | escape }}" class="pilot-button pilot-primary"{% if item.affiliate %} rel="sponsored nofollow"{% endif %}>{% if item.affiliate and item.retailer == 'amazon' and item.asin %}{{ item.button | default: 'Check Price' | escape }}{% elsif item.affiliate %}{{ item.button | default: 'View product' | escape }}{% else %}Shop Now{% endif %}</a>
+        {% if site.data.website.features.saved and item.url %}<button type="button" class="pilot-button save-toggle" data-save data-guide-item data-title="{{ item.title | escape }}" data-url="{{ item.url | relative_url | escape }}"{% if recommendation_image.url %} data-image="{{ recommendation_image.url | relative_url | escape }}"{% endif %} aria-pressed="false">{% include pilot/astro-icon.html name="heart" %}<span>Save Gift</span></button>{% endif %}</div>
+      {% if item.retailers.size > 0 %}
+      <div class="recommendation-actions" aria-label="Retailers">
+        {% for offer in item.retailers %}
+          {% if offer.url and offer.name %}
+            {% include unified/purchase.html url=offer.url retailer=offer.retailer asin=offer.asin label=offer.name %}
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% elsif item.affiliate and item.retailer == 'amazon' and item.asin %}
+        {% include unified/amazon-offer.html asin=item.asin %}
+      {% endif %}
+      {% if item.quickView.body %}
+      <button class="pilot-button quickview-trigger" type="button" data-guide-quickview>Quick View</button>
+      <dialog class="pilot-guide-quickview" aria-label="{{ item.title | escape }}">
+        <form method="dialog"><button class="pilot-button" type="submit">Close</button></form>
+        <h2 class="theme-product-title">{{ item.title | escape }}</h2>
+        {% include pilot/image.html image=recommendation_image %}
+        <div class="pilot-copy">{{ item.quickView.body | markdownify }}</div>
+        <a class="pilot-button" href="{{ target | escape }}"{% if item.affiliate %} rel="sponsored nofollow"{% endif %}>{% if item.affiliate %}{{ item.button | default: 'View Product' | escape }}{% else %}Shop Now{% endif %}</a>
+      </dialog>
+      {% endif %}
+      {% if item.specifications.size > 0 %}
+      <details><summary>Specifications</summary>
+        <dl>{% for spec in item.specifications %}{% if spec.label and spec.value %}<div><dt>{{ spec.label | escape }}</dt><dd>{{ spec.value | escape }}</dd></div>{% endif %}{% endfor %}</dl>
+      </details>
+      {% endif %}
+    </div>
+  </div>
+</section>

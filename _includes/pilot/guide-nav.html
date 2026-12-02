@@ -1,0 +1,7 @@
+{% if page.quickPicks.size > 0 %}{% include pilot/section-link.html id='quick-picks' title='Quick Picks' icon='list-checks' count=page.quickPicks.size %}{% endif %}
+{% if page.editorsPick %}{% include pilot/section-link.html id='editors-pick' title="Editor's Standout Pick" icon='award' %}{% endif %}
+{% for section in page.sections %}{% assign nav_title = section.shortNavTitle | default: section.title %}{% include pilot/section-link.html id=section.id title=nav_title icon='layers' count=section.recommendations.size %}{% endfor %}
+{% if page.comparison.rows.size > 0 %}{% include pilot/section-link.html id='gift-comparison' title='Compare the Gifts' icon='scale' %}{% endif %}
+{% if page.buyingAdvice.size > 0 %}{% include pilot/section-link.html id='buying-advice' title='Buying Advice' icon='sparkles' %}{% endif %}
+{% if page.faqs.size > 0 %}{% include pilot/section-link.html id='faq' title='Frequently Asked Questions' icon='circle-help' count=page.faqs.size %}{% endif %}
+{% if page.relatedGuides.size > 0 %}{% include pilot/section-link.html id='related-guides' title='Related Gift Guides' icon='compass' %}{% endif %}
