@@ -18,7 +18,7 @@
     </div>
   </header>
   <div class="gift-entry-grid"{% if item.orientation and has_resolved_photo %} data-media-orientation="{{ item.orientation | escape }}"{% endif %}>
-    {% if has_resolved_photo and item.link %}<a class="gift-plate" href="{{ item.link | relative_url | escape }}"{% unless item.source == 'scienceofgifts' %} rel="noopener nofollow"{% endunless %}>{% include guide/photo.html pick=item loading='lazy' sizes='(max-width: 760px) calc(100vw - 48px), 280px' %}</a>{% else %}<div class="gift-plate">{% include guide/photo.html pick=item loading='lazy' sizes='(max-width: 760px) calc(100vw - 48px), 280px' %}</div>{% endif %}
+    {% if has_resolved_photo and item.link %}<a class="gift-plate" href="{{ item.link | relative_url | escape }}" rel="{% if item.source == 'scienceofgifts' %}noopener{% elsif item.is_affiliate %}sponsored nofollow noopener{% else %}nofollow noopener{% endif %}">{% include guide/photo.html pick=item loading='lazy' sizes='(max-width: 760px) calc(100vw - 48px), 280px' %}</a>{% else %}<div class="gift-plate">{% include guide/photo.html pick=item loading='lazy' sizes='(max-width: 760px) calc(100vw - 48px), 280px' %}</div>{% endif %}
     <div class="gift-editorial-body">
       <div class="prose">{{ include.prose }}</div>
       {% if item.curatorTip %}{% if item.curatorTip.body %}{% include guide/tip.html content=item.curatorTip.body heading=item.curatorTip.heading %}{% else %}{% include guide/tip.html content=item.curatorTip %}{% endif %}{% endif %}

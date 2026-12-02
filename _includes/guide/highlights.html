@@ -4,7 +4,7 @@
   <div class="editors-pick-head"><span class="kicker">Editor's Pick</span>{% if editorial.editorsPick.editionLabel %}<span class="editors-pick-edition">{{ editorial.editorsPick.editionLabel | escape }}</span>{% endif %}</div>
   {% include guide/resolve-photo.html pick=lead %}
   <div class="editors-pick-grid"{% if lead.orientation and has_resolved_photo %} data-media-orientation="{{ lead.orientation | escape }}"{% endif %}>
-    {% if has_resolved_photo %}<a class="editors-pick-media" href="{% if lead.link %}{{ lead.link | relative_url | escape }}{% else %}#{{ lead.id | escape }}{% endif %}">{% include guide/photo.html pick=lead loading='lazy' sizes='(max-width: 760px) calc(100vw - 48px), 280px' %}</a>{% else %}<div class="editors-pick-media">{% include guide/photo.html pick=lead loading='lazy' %}</div>{% endif %}
+    {% if has_resolved_photo %}<a class="editors-pick-media" href="{% if lead.link %}{{ lead.link | relative_url | escape }}{% else %}#{{ lead.id | escape }}{% endif %}"{% if lead.link %} rel="{% if lead.source == 'scienceofgifts' %}noopener{% elsif lead.is_affiliate %}sponsored nofollow noopener{% else %}nofollow noopener{% endif %}"{% endif %}>{% include guide/photo.html pick=lead loading='lazy' sizes='(max-width: 760px) calc(100vw - 48px), 280px' %}</a>{% else %}<div class="editors-pick-media">{% include guide/photo.html pick=lead loading='lazy' %}</div>{% endif %}
     <div class="editors-pick-body">
       <h2 id="editors-pick-heading"><a href="#{{ lead.id | escape }}">{{ lead.headline | escape }}</a></h2>
       {% if editorial.editorsPick.rationale %}<div class="editors-pick-rationale prose">{{ editorial.editorsPick.rationale | markdownify }}</div>{% endif %}

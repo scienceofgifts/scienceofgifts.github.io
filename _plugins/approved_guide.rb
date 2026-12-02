@@ -76,21 +76,34 @@ module ApprovedGuide
     asin if explicit.nil? || explicit.to_s.strip.upcase == asin
   end
 
+  def self.affiliate_link?(link, explicit, retailer)
+    return true if explicit == true
+    return false if retailer == "scienceofgifts"
+    return true if retailer == "amazon"
+    uri = product_uri(link)
+    return false unless uri
+    return true if amazon_asin(link, nil)
+    uri.host&.downcase == "click.linksynergy.com" || uri.query.to_s.include?("tag=scienceofgift-20")
+  end
+
   def self.commerce(item)
     uri = product_uri(item["link"])
     slug = uri.path[%r{\A/products/([a-z0-9]+(?:-[a-z0-9]+)*)/?\z}, 1] if uri&.host == "shop.scienceofgifts.com"
     asin = amazon_asin(item["link"], item["asin"])
     is_amazon = !asin.nil? || item["source"] == "amazon"
+    is_affiliate = affiliate_link?(item["link"], item["affiliate"], item["source"])
     price_label = is_amazon ? nil : (item["priceLabel"] || format_price_value(item["price"]))
     item.merge(
       "storefront_slug" => item["source"] == "scienceofgifts" ? slug : nil,
       "asin" => asin,
+      "is_affiliate" => is_affiliate,
       "priceLabel" => price_label,
       "retailers" => Array(item["retailers"]).map do |offer|
         offer_asin = amazon_asin(offer["url"], offer["asin"])
         offer_is_amazon = !offer_asin.nil? || offer["retailer"] == "amazon"
+        offer_is_affiliate = affiliate_link?(offer["url"], offer["affiliate"], offer["retailer"])
         offer_price = offer_is_amazon ? nil : (offer["priceLabel"] || format_price_value(offer["price"]))
-        offer.merge("asin" => offer_asin, "priceLabel" => offer_price)
+        offer.merge("asin" => offer_asin, "is_affiliate" => offer_is_affiliate, "priceLabel" => offer_price)
       end
     )
   end
@@ -340,6 +353,7 @@ module ApprovedGuide
         "id" => item.fetch("id"), "rank" => index + 1,
         "headline" => item["title"], "link" => item["url"],
         "source" => item["retailer"] || (item["affiliate"] ? nil : "scienceofgifts"),
+        "affiliate" => item["affiliate"],
         "description" => item["subtitle"], "body" => body, "sectionLead" => item["sectionLead"],
         "gg" => item["consideration"], "ideal" => item["bestFor"],
         "photo" => image["url"], "img-alt" => image["alt"],

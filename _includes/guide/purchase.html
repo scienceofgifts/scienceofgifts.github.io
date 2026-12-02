@@ -22,7 +22,7 @@
       <div class="retailer-identity"><div class="retailer-name-line"><span class="retailer-name">{{ offer.name | escape }}</span>{% if offer.note %}<span class="meta-sep" aria-hidden="true">·</span><span class="retailer-note">{{ offer.note | escape }}</span>{% endif %}{% if offer_price_label %}<span class="meta-sep" aria-hidden="true">·</span><span class="retailer-price">{{ offer_price_label | escape }}</span>{% endif %}</div></div>
       <div class="retailer-offer-actions{% if offer.asin %} guide-price-actions{% endif %}">
         {% if offer.asin %}{% include unified/amazon-offer.html asin=offer.asin compact=true %}{% endif %}
-        {% if offer.url %}<a class="retailer-cta retailer-cta--{% if forloop.first %}primary{% else %}secondary{% endif %}" href="{{ offer.url | escape }}" rel="sponsored nofollow noopener">{% if offer.asin or offer.retailer == "amazon" %}<span{% if offer.asin %} data-amazon-cta{% endif %}>Check Price</span>{% elsif offer_price_label %}<span>{{ offer.label | default: 'View' | escape }} · {{ offer_price_label | escape }}</span>{% else %}{{ offer.label | default: 'Check Price' | escape }}{% endif %} {% include guide/icon.html name='external' %}</a>{% endif %}
+        {% if offer.url %}<a class="retailer-cta retailer-cta--{% if forloop.first %}primary{% else %}secondary{% endif %}" href="{{ offer.url | escape }}" rel="{% if offer.retailer == 'scienceofgifts' or offer.url contains 'shop.scienceofgifts.com' %}noopener{% elsif offer.is_affiliate %}sponsored nofollow noopener{% else %}nofollow noopener{% endif %}">{% if offer.asin or offer.retailer == "amazon" %}<span{% if offer.asin %} data-amazon-cta{% endif %}>Check Price</span>{% elsif offer_price_label %}<span>{{ offer.label | default: 'View' | escape }} · {{ offer_price_label | escape }}</span>{% else %}{{ offer.label | default: 'Check Price' | escape }}{% endif %} {% include guide/icon.html name='external' %}</a>{% endif %}
       </div>
     </li>
   {% endfor %}
@@ -48,7 +48,7 @@
     {% if offer_pick.description and include.compact != true %}<div class="gift-listing-ref">{{ offer_pick.description | escape }}</div>{% endif %}
   </div>
   {% if offer_asin %}<div class="retailer-offer-actions guide-price-actions">{% include unified/amazon-offer.html asin=offer_asin compact=true %}{% endif %}
-  <a class="gift-buy-cta" href="{{ offer_url | relative_url | escape }}" rel="sponsored nofollow noopener">
+  <a class="gift-buy-cta" href="{{ offer_url | relative_url | escape }}" rel="{% if offer_pick.is_affiliate %}sponsored nofollow noopener{% else %}nofollow noopener{% endif %}">
     <span{% if offer_asin %} data-amazon-cta{% endif %}>{% if offer_asin or offer_retailer == "amazon" %}Check Price{% elsif resolved_price %}{% if offer_button %}{{ offer_button | escape }}{% elsif offer_source %}View on {{ offer_source | capitalize | escape }}{% else %}Check Price{% endif %} · {{ resolved_price | escape }}{% elsif offer_button %}{{ offer_button | escape }}{% else %}Check Price{% endif %}</span>
     {% include guide/icon.html name='external' %}
   </a>
