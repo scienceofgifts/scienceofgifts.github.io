@@ -3354,6 +3354,11 @@ dialog:not([open]),
     align-items: flex-start;
   }
 
+  .retailer-identity {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
   .retailer-offer-actions,
   .ai-guide .retailer-offer-actions.guide-price-actions {
     width: 100%;
